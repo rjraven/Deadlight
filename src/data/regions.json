@@ -1,0 +1,415 @@
+{
+ "regions": [
+  {
+   "id": "ashen",
+   "name": "Ashen Fields",
+   "sub": "Burned farmland \u00b7 embers never quite go out",
+   "lvl": [6, 10],
+   "color": "#c8703a",
+   "area": {
+    "type": "poly",
+    "pts": [
+     [84, -84],
+     [96, -92],
+     [218, -92],
+     [218, 118],
+     [118, 118],
+     [84, 84]
+    ]
+   },
+   "gate": [86, -5],
+   "npc": [93, -10],
+   "landmarks": [
+    {
+     "id": "creaking_mill",
+     "name": "The Creaking Mill",
+     "x": 124.5,
+     "z": -25.5
+    },
+    {
+     "id": "collapsed_windmill",
+     "name": "Collapsed Windmill",
+     "x": 185,
+     "z": -39.5
+    },
+    {
+     "id": "burned_chapel",
+     "name": "Burned Chapel",
+     "x": 164.5,
+     "z": 104
+    },
+    {
+     "id": "smouldering_granary",
+     "name": "Smouldering Granary",
+     "x": 141,
+     "z": -41
+    },
+    {
+     "id": "harrow_farm",
+     "name": "Harrow Farmstead",
+     "x": 120,
+     "z": 28
+    },
+    {
+     "id": "dry_well",
+     "name": "The Dry Well",
+     "x": 143.5,
+     "z": 18.5
+    }
+   ],
+   "camps": [
+    { "x": 104, "z": -20, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [6, 7], "respawn": 65, "night_only": false, "variant": "ashen" },
+    { "x": 116, "z": -61, "r": 8, "types": [ "ghoul" ], "count": 5, "lvl": [7, 8], "respawn": 70, "night_only": false, "variant": "ashen" },
+    { "x": 167, "z": -17, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [7, 8], "respawn": 65, "night_only": false, "variant": "ashen" },
+    { "x": 154, "z": 48, "r": 8, "types": [ "ghoul", "revenant" ], "count": 4, "lvl": [8, 9], "respawn": 80, "night_only": false, "variant": "ashen" },
+    { "x": 112, "z": 100, "r": 9, "types": [ "ghoul", "wraith" ], "count": 4, "lvl": [8, 9], "respawn": 65, "night_only": false, "variant": "ashen" },
+    { "x": 193, "z": 75, "r": 9, "types": [ "ghoul", "revenant" ], "count": 5, "lvl": [9, 10], "respawn": 85, "night_only": false, "variant": "ashen" }
+   ],
+   "anchors": {
+    "breach": [
+     [128, -12],
+     [160, 66],
+     [206, 50],
+     [146, -74]
+    ],
+    "champion": [
+     [176, 14],
+     [138, 106],
+     [210, -56]
+    ],
+    "chest": [
+     [125.5, -36],
+     [118, 43.5],
+     [183.5, 52],
+     [212, 112]
+    ]
+   },
+   "boss": null
+  },
+  {
+   "id": "mire",
+   "name": "The Drowned Mire",
+   "sub": "Black water, rotten boards, things that float",
+   "lvl": [10, 15],
+   "color": "#6a9a6a",
+   "area": {
+    "type": "poly",
+    "pts": [
+     [-218, 118],
+     [-118, 118],
+     [-84, 84],
+     [84, 84],
+     [118, 118],
+     [218, 118],
+     [218, 218],
+     [-218, 218]
+    ]
+   },
+   "gate": [0, 88],
+   "npc": [4.5, 95],
+   "landmarks": [
+    {
+     "id": "sunken_shrine",
+     "name": "Sunken Shrine",
+     "x": -102.5,
+     "z": 156.5
+    },
+    {
+     "id": "hermit_hut",
+     "name": "Hermit's Stilt Hut",
+     "x": 61,
+     "z": 133.5
+    },
+    {
+     "id": "drowned_bell",
+     "name": "Drowned Bell Tower",
+     "x": 144,
+     "z": 184
+    },
+    {
+     "id": "greywater_landing",
+     "name": "Greywater Landing",
+     "x": -177.5,
+     "z": 170.5
+    },
+    {
+     "id": "black_pool",
+     "name": "The Black Pool",
+     "x": 27,
+     "z": 104
+    }
+   ],
+   "camps": [
+    { "x": -24, "z": 118, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [10, 11], "respawn": 65, "night_only": false, "variant": "drowned" },
+    { "x": 30, "z": 150, "r": 9, "types": [ "ghoul", "wraith" ], "count": 4, "lvl": [11, 12], "respawn": 65, "night_only": false, "variant": "drowned" },
+    { "x": -64, "z": 128, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [12, 13], "respawn": 65, "night_only": false, "variant": "drowned" },
+    { "x": 0, "z": 196, "r": 9, "types": [ "ghoul", "revenant" ], "count": 5, "lvl": [12, 13], "respawn": 85, "night_only": false, "variant": "drowned" },
+    { "x": 120, "z": 190, "r": 9, "types": [ "wraith", "ghoul" ], "count": 4, "lvl": [13, 14], "respawn": 65, "night_only": false, "variant": "drowned" },
+    { "x": -150, "z": 140, "r": 8, "types": [ "revenant", "ghoul" ], "count": 5, "lvl": [14, 15], "respawn": 85, "night_only": false, "variant": "drowned" }
+   ],
+   "anchors": {
+    "breach": [
+     [10, 128],
+     [-80, 202],
+     [142, 204],
+     [-192, 160]
+    ],
+    "champion": [
+     [60, 198],
+     [-128, 152],
+     [202, 182]
+    ],
+    "chest": [
+     [-65, 144],
+     [85, 180],
+     [194, 202],
+     [-208, 208]
+    ]
+   },
+   "boss": null
+  },
+  {
+   "id": "deepwood",
+   "name": "Hollowpine Deepwood",
+   "sub": "The old pines keep their own night",
+   "lvl": [14, 20],
+   "color": "#3f7a5a",
+   "area": {
+    "type": "poly",
+    "pts": [
+     [-218, -218],
+     [96, -218],
+     [96, -92],
+     [84, -84],
+     [-84, -84],
+     [-130, -130],
+     [-218, -130]
+    ]
+   },
+   "gate": [4, -87],
+   "npc": [0.5, -95],
+   "landmarks": [
+    {
+     "id": "standing_stones",
+     "name": "The Standing Stones",
+     "x": -10,
+     "z": -146
+    },
+    {
+     "id": "hollowpine",
+     "name": "The Hollowpine",
+     "x": -65.5,
+     "z": -184.5
+    },
+    {
+     "id": "hunter_camp",
+     "name": "Hunter's Camp Ruins",
+     "x": 56.5,
+     "z": -111
+    },
+    {
+     "id": "witchlight_glade",
+     "name": "Witchlight Glade",
+     "x": -150,
+     "z": -152.5
+    },
+    {
+     "id": "old_ford",
+     "name": "The Old Ford",
+     "x": 21,
+     "z": -137
+    }
+   ],
+   "camps": [
+    { "x": -24, "z": -104, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [14, 15], "respawn": 65, "night_only": false, "variant": "deep" },
+    { "x": 36, "z": -104, "r": 8, "types": [ "ghoul", "wraith" ], "count": 4, "lvl": [15, 16], "respawn": 65, "night_only": false, "variant": "deep" },
+    { "x": -48, "z": -130, "r": 8, "types": [ "ghoul" ], "count": 4, "lvl": [16, 17], "respawn": 65, "night_only": false, "variant": "deep" },
+    { "x": -104, "z": -142, "r": 9, "types": [ "ghoul", "revenant" ], "count": 5, "lvl": [17, 18], "respawn": 85, "night_only": false, "variant": "deep" },
+    { "x": 40, "z": -190, "r": 9, "types": [ "wraith", "ghoul" ], "count": 4, "lvl": [18, 19], "respawn": 65, "night_only": false, "variant": "deep" },
+    { "x": -140, "z": -202, "r": 9, "types": [ "revenant", "wraith" ], "count": 5, "lvl": [19, 20], "respawn": 85, "night_only": false, "variant": "deep" }
+   ],
+   "anchors": {
+    "breach": [
+     [14, -170],
+     [-64, -110],
+     [-160, -140],
+     [76, -102]
+    ],
+    "champion": [
+     [-10, -150],
+     [-70, -183],
+     [-200, -206]
+    ],
+    "chest": [
+     [53, -121.5],
+     [-206, -140],
+     [88, -210],
+     [-118, -212]
+    ]
+   },
+   "boss": null
+  },
+  {
+   "id": "cathedral",
+   "name": "Cathedral of Ash",
+   "sub": "The bells fell first \u00b7 the choir never left",
+   "lvl": [20, 28],
+   "color": "#b8b0c8",
+   "area": {
+    "type": "poly",
+    "pts": [
+     [-218, -130],
+     [-130, -130],
+     [-84, -84],
+     [-84, 84],
+     [-118, 118],
+     [-218, 118]
+    ]
+   },
+   "gate": [-88, 5],
+   "npc": [-93, 10.5],
+   "landmarks": [
+    {
+     "id": "nave",
+     "name": "The Nave",
+     "x": -160,
+     "z": -6
+    },
+    {
+     "id": "crypt_stair",
+     "name": "Crypt Stair",
+     "x": -181,
+     "z": -19
+    },
+    {
+     "id": "high_altar",
+     "name": "The High Altar",
+     "x": -199,
+     "z": -6
+    },
+    {
+     "id": "fallen_bell",
+     "name": "The Fallen Bell",
+     "x": -134.5,
+     "z": 15.5
+    },
+    {
+     "id": "bell_tower_stump",
+     "name": "Bell Tower Stump",
+     "x": -139.5,
+     "z": -25
+    },
+    {
+     "id": "pilgrims_rest",
+     "name": "Pilgrims' Rest",
+     "x": -155.5,
+     "z": 58
+    }
+   ],
+   "camps": [
+    { "x": -112, "z": -24, "r": 7, "types": [ "ghoul" ], "count": 4, "lvl": [20, 22], "respawn": 65, "night_only": false, "variant": "ash" },
+    { "x": -122, "z": 29, "r": 7, "types": [ "ghoul", "wraith" ], "count": 4, "lvl": [21, 23], "respawn": 65, "night_only": false, "variant": "ash" },
+    { "x": -170, "z": 35, "r": 8, "types": [ "ghoul", "wraith" ], "count": 4, "lvl": [23, 25], "respawn": 65, "night_only": false, "variant": "ash" },
+    { "x": -160, "z": -55, "r": 8, "types": [ "revenant", "ghoul" ], "count": 5, "lvl": [24, 26], "respawn": 85, "night_only": false, "variant": "ash" },
+    { "x": -190, "z": -99, "r": 8, "types": [ "revenant", "wraith" ], "count": 5, "lvl": [26, 28], "respawn": 85, "night_only": false, "variant": "ash" },
+    { "x": -160, "z": -6, "r": 7, "types": [ "revenant", "wraith" ], "count": 5, "lvl": [27, 28], "respawn": 85, "night_only": false, "variant": "ash" }
+   ],
+   "anchors": {
+    "breach": [
+     [-104, -48],
+     [-108, 60],
+     [-180, 104],
+     [-206, -122]
+    ],
+    "champion": [
+     [-132, -24],
+     [-186, 81],
+     [-150, -100]
+    ],
+    "chest": [
+     [-209, 14],
+     [-212, 104],
+     [-213, -42]
+    ]
+   },
+   "boss": { "x": -181, "z": -6, "name": "The Ashen Bishop", "lvl": 30 }
+  },
+  {
+   "id": "quarry",
+   "name": "The Pale Quarry",
+   "sub": "They dug for stone and found the buried",
+   "lvl": [28, 36],
+   "color": "#e0d8c0",
+   "area": {
+    "type": "poly",
+    "pts": [
+     [96, -218],
+     [218, -218],
+     [218, -92],
+     [96, -92]
+    ]
+   },
+   "gate": [160, -93],
+   "npc": [155.5, -100],
+   "landmarks": [
+    {
+     "id": "crane_platform",
+     "name": "Crane Platform",
+     "x": 150.5,
+     "z": -165
+    },
+    {
+     "id": "bone_pit",
+     "name": "The Bone Pit",
+     "x": 111,
+     "z": -106.5
+    },
+    {
+     "id": "foreman_hut",
+     "name": "Foreman's Hut",
+     "x": 167,
+     "z": -137.5
+    },
+    {
+     "id": "ossuary_breach",
+     "name": "Ossuary Breach",
+     "x": 150,
+     "z": -207
+    },
+    {
+     "id": "woodcutters_gate",
+     "name": "Woodcutters' Gate",
+     "x": 102,
+     "z": -150
+    }
+   ],
+   "camps": [
+    { "x": 146, "z": -106, "r": 7, "types": [ "ghoul", "revenant" ], "count": 4, "lvl": [28, 30], "respawn": 80, "night_only": false, "variant": "pale" },
+    { "x": 176, "z": -106, "r": 7, "types": [ "revenant" ], "count": 3, "lvl": [29, 31], "respawn": 75, "night_only": false, "variant": "pale" },
+    { "x": 140, "z": -146, "r": 7, "types": [ "revenant", "ghoul" ], "count": 4, "lvl": [31, 33], "respawn": 80, "night_only": false, "variant": "pale" },
+    { "x": 206, "z": -150, "r": 7, "types": [ "wraith", "revenant" ], "count": 4, "lvl": [32, 34], "respawn": 80, "night_only": false, "variant": "pale" },
+    { "x": 171, "z": -196, "r": 7, "types": [ "revenant" ], "count": 5, "lvl": [34, 36], "respawn": 85, "night_only": false, "variant": "pale" },
+    { "x": 106, "z": -207, "r": 7, "types": [ "revenant", "wraith" ], "count": 5, "lvl": [35, 36], "respawn": 85, "night_only": false, "variant": "pale" }
+   ],
+   "anchors": {
+    "breach": [
+     [150, -128],
+     [168, -186],
+     [112, -140],
+     [206, -134]
+    ],
+    "champion": [
+     [158, -166],
+     [120, -154],
+     [200, -162]
+    ],
+    "chest": [
+     [101, -213],
+     [212, -212],
+     [212, -98]
+    ]
+   },
+   "boss": null
+  }
+ ]
+}

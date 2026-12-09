@@ -1,0 +1,4361 @@
+{
+ "items": [
+  {
+   "id": "rusty_sword",
+   "name": "Rusty Sword",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 2.4,
+   "stack": 1,
+   "value": 6,
+   "icon": "sword",
+   "color": "#8a6a55",
+   "color2": "#5c4a3e",
+   "desc": "Mostly rust, partly sword. Still sharper than your excuses.",
+   "weapon": {
+    "weaponType": "sword",
+    "twoHanded": false,
+    "atk": 12,
+    "matk": 0,
+    "aspd": 1.1,
+    "range": 1.6,
+    "element": "neutral",
+    "mesh": "sword",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "iron_sword",
+   "name": "Iron Sword",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 2.6,
+   "stack": 1,
+   "value": 55,
+   "icon": "sword",
+   "color": "#8d949b",
+   "color2": "#5b4a3a",
+   "desc": "Honest iron at an honest price. The smith is very proud of it.",
+   "weapon": {
+    "weaponType": "sword",
+    "twoHanded": false,
+    "atk": 20,
+    "matk": 0,
+    "aspd": 1.1,
+    "range": 1.7,
+    "element": "neutral",
+    "mesh": "sword",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "gravesilver_blade",
+   "name": "Gravesilver Blade",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 480,
+   "icon": "sword",
+   "color": "#aab4bd",
+   "color2": "#5b6b82",
+   "desc": "Silvered steel. Ghouls take it personally.",
+   "weapon": {
+    "weaponType": "sword",
+    "twoHanded": false,
+    "atk": 40,
+    "matk": 6,
+    "aspd": 1.05,
+    "range": 1.9,
+    "element": "holy",
+    "mesh": "longsword",
+    "statusOnHit": {
+     "id": "weakened",
+     "chance": 0.2,
+     "duration": 6
+    }
+   }
+  },
+  {
+   "id": "dawnbreaker",
+   "name": "Dawnbreaker",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "epic",
+   "weight": 3.4,
+   "stack": 1,
+   "value": 1900,
+   "icon": "sword",
+   "color": "#c2ad72",
+   "color2": "#8f95a3",
+   "desc": "Forged in the first light after the long night. The dead sulk.",
+   "weapon": {
+    "weaponType": "sword",
+    "twoHanded": false,
+    "atk": 60,
+    "matk": 14,
+    "aspd": 1.1,
+    "range": 2.0,
+    "element": "holy",
+    "mesh": "longsword",
+    "statusOnHit": {
+     "id": "stunned",
+     "chance": 0.12,
+     "duration": 1.2
+    }
+   }
+  },
+  {
+   "id": "pitted_claymore",
+   "name": "Pitted Claymore",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "uncommon",
+   "weight": 7.5,
+   "stack": 1,
+   "value": 190,
+   "icon": "greatsword",
+   "color": "#7d858c",
+   "color2": "#4a3b30",
+   "desc": "Heavy, pitted, and unsubtle. Like most heroes.",
+   "weapon": {
+    "weaponType": "greatsword",
+    "twoHanded": true,
+    "atk": 32,
+    "matk": 0,
+    "aspd": 0.7,
+    "range": 2.3,
+    "element": "neutral",
+    "mesh": "greatsword",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "headsmans_blade",
+   "name": "Headsman's Blade",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 8.5,
+   "stack": 1,
+   "value": 640,
+   "icon": "greatsword",
+   "color": "#5e646b",
+   "color2": "#7b3c3a",
+   "desc": "Retired from public service. Not from service.",
+   "weapon": {
+    "weaponType": "greatsword",
+    "twoHanded": true,
+    "atk": 46,
+    "matk": 0,
+    "aspd": 0.68,
+    "range": 2.4,
+    "element": "neutral",
+    "mesh": "greatsword",
+    "statusOnHit": {
+     "id": "bleeding",
+     "chance": 0.3,
+     "duration": 8
+    }
+   }
+  },
+  {
+   "id": "oathkeeper",
+   "name": "Oathkeeper",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "epic",
+   "weight": 9.0,
+   "stack": 1,
+   "value": 2100,
+   "icon": "greatsword",
+   "color": "#bfc6cc",
+   "color2": "#b09a5a",
+   "desc": "Sworn on a deathbed. Kept anyway, out of spite.",
+   "weapon": {
+    "weaponType": "greatsword",
+    "twoHanded": true,
+    "atk": 66,
+    "matk": 10,
+    "aspd": 0.72,
+    "range": 2.5,
+    "element": "holy",
+    "mesh": "greatsword",
+    "statusOnHit": {
+     "id": "stunned",
+     "chance": 0.15,
+     "duration": 1.5
+    }
+   }
+  },
+  {
+   "id": "hunting_bow",
+   "name": "Hunting Bow",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 1.2,
+   "stack": 1,
+   "value": 70,
+   "icon": "bow",
+   "color": "#7a5a3a",
+   "color2": "#b8a98a",
+   "desc": "Has bagged more rabbits than reputations.",
+   "weapon": {
+    "weaponType": "bow",
+    "twoHanded": true,
+    "atk": 16,
+    "matk": 0,
+    "aspd": 1.0,
+    "range": 24,
+    "element": "neutral",
+    "mesh": "bow",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "yew_longbow",
+   "name": "Yew Longbow",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "uncommon",
+   "weight": 1.6,
+   "stack": 1,
+   "value": 230,
+   "icon": "bow",
+   "color": "#6b4f33",
+   "color2": "#a39270",
+   "desc": "Taller than you, and it knows it.",
+   "weapon": {
+    "weaponType": "bow",
+    "twoHanded": true,
+    "atk": 28,
+    "matk": 0,
+    "aspd": 0.8,
+    "range": 32,
+    "element": "neutral",
+    "mesh": "longbow",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "rimewood_bow",
+   "name": "Rimewood Bow",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 620,
+   "icon": "bow",
+   "color": "#6f8a9a",
+   "color2": "#c5d0d6",
+   "desc": "Strung with frozen sinew. Arrows arrive pre-chilled.",
+   "weapon": {
+    "weaponType": "bow",
+    "twoHanded": true,
+    "atk": 38,
+    "matk": 8,
+    "aspd": 0.9,
+    "range": 30,
+    "element": "frost",
+    "mesh": "longbow",
+    "statusOnHit": {
+     "id": "chilled",
+     "chance": 0.25,
+     "duration": 5
+    }
+   }
+  },
+  {
+   "id": "leather_quiver",
+   "name": "Leather Quiver",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 40,
+   "icon": "quiver",
+   "color": "#7a5a3a",
+   "color2": "#4c3a2c",
+   "desc": "Twenty arrows and a faint smell of rain.",
+   "weapon": {
+    "weaponType": "quiver",
+    "twoHanded": false,
+    "atk": 3,
+    "matk": 0,
+    "aspd": 1.0,
+    "range": 24,
+    "element": "neutral",
+    "mesh": "quiver",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "ember_quiver",
+   "name": "Ember Quiver",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "uncommon",
+   "weight": 0.9,
+   "stack": 1,
+   "value": 260,
+   "icon": "quiver",
+   "color": "#8a4a2f",
+   "color2": "#d48a3c",
+   "desc": "Pitch-dipped arrows. Lights up the night, and the target.",
+   "weapon": {
+    "weaponType": "quiver",
+    "twoHanded": false,
+    "atk": 8,
+    "matk": 0,
+    "aspd": 1.0,
+    "range": 24,
+    "element": "fire",
+    "mesh": "quiver",
+    "statusOnHit": {
+     "id": "burning",
+     "chance": 0.3,
+     "duration": 4
+    }
+   }
+  },
+  {
+   "id": "rime_quiver",
+   "name": "Rime Quiver",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "rare",
+   "weight": 0.9,
+   "stack": 1,
+   "value": 580,
+   "icon": "quiver",
+   "color": "#5e7a8a",
+   "color2": "#b5c6d0",
+   "desc": "Every shaft frosted over. Handle with mittens.",
+   "weapon": {
+    "weaponType": "quiver",
+    "twoHanded": false,
+    "atk": 10,
+    "matk": 0,
+    "aspd": 1.0,
+    "range": 24,
+    "element": "frost",
+    "mesh": "quiver",
+    "statusOnHit": {
+     "id": "chilled",
+     "chance": 0.35,
+     "duration": 5
+    }
+   }
+  },
+  {
+   "id": "oak_staff",
+   "name": "Oak Staff",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 2.0,
+   "stack": 1,
+   "value": 50,
+   "icon": "staff",
+   "color": "#7a5a3a",
+   "color2": "#b8a98a",
+   "desc": "A walking stick with ambitions.",
+   "weapon": {
+    "weaponType": "staff",
+    "twoHanded": true,
+    "atk": 6,
+    "matk": 14,
+    "aspd": 1.0,
+    "range": 12,
+    "element": "neutral",
+    "mesh": "staff",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "shepherds_crook",
+   "name": "Shepherd's Crook",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "uncommon",
+   "weight": 2.2,
+   "stack": 1,
+   "value": 210,
+   "icon": "staff",
+   "color": "#8a7a5a",
+   "color2": "#5c6b47",
+   "desc": "For wayward sheep and wayward spirits.",
+   "weapon": {
+    "weaponType": "staff",
+    "twoHanded": true,
+    "atk": 8,
+    "matk": 24,
+    "aspd": 0.95,
+    "range": 12,
+    "element": "holy",
+    "mesh": "crook_staff",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "emberheart_staff",
+   "name": "Emberheart Staff",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 2.6,
+   "stack": 1,
+   "value": 700,
+   "icon": "staff",
+   "color": "#6a4636",
+   "color2": "#d9822e",
+   "desc": "The orb is warm. Do not use as a pillow.",
+   "weapon": {
+    "weaponType": "staff",
+    "twoHanded": true,
+    "atk": 6,
+    "matk": 40,
+    "aspd": 0.9,
+    "range": 14,
+    "element": "fire",
+    "mesh": "staff",
+    "statusOnHit": {
+     "id": "burning",
+     "chance": 0.3,
+     "duration": 5
+    }
+   }
+  },
+  {
+   "id": "apprentice_primer",
+   "name": "Apprentice's Primer",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 80,
+   "icon": "tome",
+   "color": "#5b4a6b",
+   "color2": "#b8a98a",
+   "desc": "Chapter one: do not set the book on fire.",
+   "weapon": {
+    "weaponType": "tome",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 14,
+    "aspd": 1.0,
+    "range": 12,
+    "element": "neutral",
+    "mesh": "tome",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "ember_codex",
+   "name": "Ember Codex",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "uncommon",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 280,
+   "icon": "tome",
+   "color": "#8a4a3a",
+   "color2": "#d19a4a",
+   "desc": "Pages smoulder on their own. A hazard to libraries.",
+   "weapon": {
+    "weaponType": "tome",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 24,
+    "aspd": 0.95,
+    "range": 14,
+    "element": "fire",
+    "mesh": "tome",
+    "statusOnHit": {
+     "id": "burning",
+     "chance": 0.2,
+     "duration": 4
+    }
+   }
+  },
+  {
+   "id": "rime_psalter",
+   "name": "Rime Psalter",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 640,
+   "icon": "tome",
+   "color": "#4f6b80",
+   "color2": "#c5d0d6",
+   "desc": "Cold to the touch and colder in tone.",
+   "weapon": {
+    "weaponType": "tome",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 36,
+    "aspd": 0.95,
+    "range": 14,
+    "element": "frost",
+    "mesh": "tome",
+    "statusOnHit": {
+     "id": "chilled",
+     "chance": 0.25,
+     "duration": 5
+    }
+   }
+  },
+  {
+   "id": "stormcaller_folio",
+   "name": "Stormcaller Folio",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 680,
+   "icon": "tome",
+   "color": "#4a4f7a",
+   "color2": "#b8b070",
+   "desc": "Smells of ozone and bad decisions.",
+   "weapon": {
+    "weaponType": "tome",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 38,
+    "aspd": 0.95,
+    "range": 14,
+    "element": "storm",
+    "mesh": "tome",
+    "statusOnHit": {
+     "id": "shocked",
+     "chance": 0.25,
+     "duration": 3
+    }
+   }
+  },
+  {
+   "id": "litany_of_dawn",
+   "name": "Litany of Dawn",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "epic",
+   "weight": 1.2,
+   "stack": 1,
+   "value": 1700,
+   "icon": "tome",
+   "color": "#b8a870",
+   "color2": "#d9d2b8",
+   "desc": "A prayer book that argues back at the dead.",
+   "weapon": {
+    "weaponType": "tome",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 56,
+    "aspd": 0.9,
+    "range": 15,
+    "element": "holy",
+    "mesh": "tome",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "iron_knuckles",
+   "name": "Iron Knuckles",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 1.5,
+   "stack": 1,
+   "value": 60,
+   "icon": "gauntlet",
+   "color": "#7d858c",
+   "color2": "#4a3b30",
+   "desc": "Settles arguments. Strictly one argument per pair.",
+   "weapon": {
+    "weaponType": "gauntlet",
+    "twoHanded": false,
+    "atk": 14,
+    "matk": 0,
+    "aspd": 1.5,
+    "range": 1.1,
+    "element": "neutral",
+    "mesh": "gauntlet",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "spellweave_glove",
+   "name": "Spellweave Glove",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "uncommon",
+   "weight": 0.7,
+   "stack": 1,
+   "value": 240,
+   "icon": "gauntlet",
+   "color": "#5b4a6b",
+   "color2": "#a79bb8",
+   "desc": "Runes in the palm. Spells carry further, and so does gossip.",
+   "weapon": {
+    "weaponType": "gauntlet",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 12,
+    "aspd": 1.0,
+    "range": 10,
+    "element": "neutral",
+    "mesh": "gauntlet",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "ember_gauntlet",
+   "name": "Ember Gauntlet",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "rare",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 620,
+   "icon": "gauntlet",
+   "color": "#7a4a36",
+   "color2": "#d9822e",
+   "desc": "Warm fingers, warmer spells. Shake hands carefully.",
+   "weapon": {
+    "weaponType": "gauntlet",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 28,
+    "aspd": 1.0,
+    "range": 10,
+    "element": "fire",
+    "mesh": "gauntlet",
+    "statusOnHit": {
+     "id": "burning",
+     "chance": 0.2,
+     "duration": 4
+    }
+   }
+  },
+  {
+   "id": "tempest_gauntlet",
+   "name": "Tempest Gauntlet",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "epic",
+   "weight": 1.6,
+   "stack": 1,
+   "value": 1650,
+   "icon": "gauntlet",
+   "color": "#4a5578",
+   "color2": "#b8b070",
+   "desc": "Storms gather in the knuckles. Do not clap.",
+   "weapon": {
+    "weaponType": "gauntlet",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 46,
+    "aspd": 1.0,
+    "range": 12,
+    "element": "storm",
+    "mesh": "gauntlet",
+    "statusOnHit": {
+     "id": "shocked",
+     "chance": 0.3,
+     "duration": 3
+    }
+   }
+  },
+  {
+   "id": "wooden_buckler",
+   "name": "Wooden Buckler",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "common",
+   "weight": 1.5,
+   "stack": 1,
+   "value": 25,
+   "icon": "shield",
+   "color": "#8a6a4a",
+   "color2": "#5c4a3e",
+   "desc": "A plank with delusions of protection.",
+   "weapon": {
+    "weaponType": "shield",
+    "twoHanded": false,
+    "atk": 2,
+    "matk": 0,
+    "aspd": 1.2,
+    "range": 1.0,
+    "element": "neutral",
+    "mesh": "buckler",
+    "statusOnHit": null
+   },
+   "armor": {
+    "def": 4,
+    "mdef": 1,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "round_shield",
+   "name": "Round Shield",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "common",
+   "weight": 3.5,
+   "stack": 1,
+   "value": 90,
+   "icon": "shield",
+   "color": "#7d858c",
+   "color2": "#7a5a3a",
+   "desc": "Iron boss, oak heart. Dented in all the right places.",
+   "weapon": {
+    "weaponType": "shield",
+    "twoHanded": false,
+    "atk": 4,
+    "matk": 0,
+    "aspd": 1.0,
+    "range": 1.0,
+    "element": "neutral",
+    "mesh": "shield_round",
+    "statusOnHit": null
+   },
+   "armor": {
+    "def": 8,
+    "mdef": 2,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.02,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "kite_shield",
+   "name": "Steel Kite Shield",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "uncommon",
+   "weight": 5.0,
+   "stack": 1,
+   "value": 340,
+   "icon": "shield",
+   "color": "#8d949b",
+   "color2": "#7b3c3a",
+   "desc": "Wide enough to hide a regret behind.",
+   "weapon": {
+    "weaponType": "shield",
+    "twoHanded": false,
+    "atk": 5,
+    "matk": 0,
+    "aspd": 0.95,
+    "range": 1.0,
+    "element": "neutral",
+    "mesh": "shield_kite",
+    "statusOnHit": null
+   },
+   "armor": {
+    "def": 14,
+    "mdef": 5,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.025,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "dawnward_aegis",
+   "name": "Dawnward Aegis",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "epic",
+   "weight": 5.5,
+   "stack": 1,
+   "value": 1800,
+   "icon": "shield",
+   "color": "#c2ad72",
+   "color2": "#8f95a3",
+   "desc": "Gleams faintly. The dead find somewhere else to look.",
+   "weapon": {
+    "weaponType": "shield",
+    "twoHanded": false,
+    "atk": 8,
+    "matk": 0,
+    "aspd": 0.95,
+    "range": 1.0,
+    "element": "holy",
+    "mesh": "shield_kite",
+    "statusOnHit": {
+     "id": "stunned",
+     "chance": 0.15,
+     "duration": 1.0
+    }
+   },
+   "armor": {
+    "def": 22,
+    "mdef": 16,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.25
+    }
+   }
+  },
+  {
+   "id": "butchers_knife",
+   "name": "Butcher's Knife",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 30,
+   "icon": "dagger",
+   "color": "#8d949b",
+   "color2": "#7a5a3a",
+   "desc": "Meant for pork. Open to interpretation.",
+   "weapon": {
+    "weaponType": "dagger",
+    "twoHanded": false,
+    "atk": 10,
+    "matk": 0,
+    "aspd": 1.5,
+    "range": 1.1,
+    "element": "neutral",
+    "mesh": "dagger",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "cutpurse_stiletto",
+   "name": "Cutpurse Stiletto",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "uncommon",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 200,
+   "icon": "dagger",
+   "color": "#9aa0a6",
+   "color2": "#44506a",
+   "desc": "Thin, quick, and morally flexible.",
+   "weapon": {
+    "weaponType": "dagger",
+    "twoHanded": false,
+    "atk": 17,
+    "matk": 0,
+    "aspd": 1.55,
+    "range": 1.1,
+    "element": "neutral",
+    "mesh": "dagger",
+    "statusOnHit": {
+     "id": "bleeding",
+     "chance": 0.25,
+     "duration": 6
+    }
+   }
+  },
+  {
+   "id": "nightrunners_fang",
+   "name": "Nightrunner's Fang",
+   "type": "weapon",
+   "slot": "main",
+   "rarity": "rare",
+   "weight": 0.7,
+   "stack": 1,
+   "value": 600,
+   "icon": "dagger",
+   "color": "#4a4f5a",
+   "color2": "#7a6a9a",
+   "desc": "Drinks the dark. Leaves you with less of it.",
+   "weapon": {
+    "weaponType": "dagger",
+    "twoHanded": false,
+    "atk": 30,
+    "matk": 8,
+    "aspd": 1.6,
+    "range": 1.2,
+    "element": "shadow",
+    "mesh": "dagger",
+    "statusOnHit": {
+     "id": "cursed",
+     "chance": 0.2,
+     "duration": 6
+    }
+   }
+  },
+  {
+   "id": "brass_handbell",
+   "name": "Brass Handbell",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 90,
+   "icon": "bell",
+   "color": "#9a7a42",
+   "color2": "#5c4a3e",
+   "desc": "Its chime summons something. Mostly attention.",
+   "weapon": {
+    "weaponType": "summon_focus",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 10,
+    "aspd": 1.0,
+    "range": 8,
+    "element": "neutral",
+    "mesh": "bell",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "chapel_handbell",
+   "name": "Chapel Handbell",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "uncommon",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 300,
+   "icon": "bell",
+   "color": "#a89a6a",
+   "color2": "#8f95a3",
+   "desc": "Rung at funerals. Rings louder now.",
+   "weapon": {
+    "weaponType": "summon_focus",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 22,
+    "aspd": 1.0,
+    "range": 8,
+    "element": "holy",
+    "mesh": "bell",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "bone_totem",
+   "name": "Bone Totem",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "rare",
+   "weight": 1.1,
+   "stack": 1,
+   "value": 650,
+   "icon": "totem",
+   "color": "#b9b29a",
+   "color2": "#4a3b4f",
+   "desc": "Knucklebones on a cord. Something in the dark answers.",
+   "weapon": {
+    "weaponType": "summon_focus",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 34,
+    "aspd": 0.95,
+    "range": 9,
+    "element": "shadow",
+    "mesh": "totem",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "wisp_lantern",
+   "name": "Wisp Lantern",
+   "type": "weapon",
+   "slot": "sub",
+   "rarity": "epic",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 1500,
+   "icon": "totem",
+   "color": "#9bb0c0",
+   "color2": "#4a5a6a",
+   "desc": "A bottled will-o'-wisp. It sulks when you shake it.",
+   "weapon": {
+    "weaponType": "summon_focus",
+    "twoHanded": false,
+    "atk": 0,
+    "matk": 50,
+    "aspd": 0.95,
+    "range": 10,
+    "element": "frost",
+    "mesh": "lantern_focus",
+    "statusOnHit": null
+   }
+  },
+  {
+   "id": "patched_tunic",
+   "name": "Patched Tunic",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "common",
+   "weight": 1.2,
+   "stack": 1,
+   "value": 8,
+   "icon": "tunic",
+   "color": "#7b6a52",
+   "color2": "#8a5a4a",
+   "desc": "More patch than tunic. Each has a story, mostly about thorns.",
+   "armor": {
+    "def": 2,
+    "mdef": 0,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms"
+    ],
+    "pattern": "patched",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "worn_trousers",
+   "name": "Worn Trousers",
+   "type": "clothing",
+   "slot": "legs",
+   "rarity": "common",
+   "weight": 0.9,
+   "stack": 1,
+   "value": 6,
+   "icon": "pants",
+   "color": "#6e6558",
+   "color2": "#4f483e",
+   "desc": "Knees gone shiny with honest toil.",
+   "armor": {
+    "def": 1,
+    "mdef": 0,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "worn_boots",
+   "name": "Worn Boots",
+   "type": "clothing",
+   "slot": "feet",
+   "rarity": "common",
+   "weight": 1.1,
+   "stack": 1,
+   "value": 8,
+   "icon": "boots",
+   "color": "#5c4636",
+   "color2": "#3e3028",
+   "desc": "Resoled so often they are mostly resoles.",
+   "armor": {
+    "def": 1,
+    "mdef": 0,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "straw_hat",
+   "name": "Straw Hat",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "common",
+   "weight": 0.4,
+   "stack": 1,
+   "value": 6,
+   "icon": "hat",
+   "color": "#b8a26a",
+   "color2": "#8a7448",
+   "desc": "Keeps off the rain. Mostly.",
+   "armor": {
+    "def": 0,
+    "mdef": 0,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": "straw_hat"
+   }
+  },
+  {
+   "id": "frayed_cape",
+   "name": "Frayed Cape",
+   "type": "clothing",
+   "slot": "cape",
+   "rarity": "common",
+   "weight": 0.5,
+   "stack": 1,
+   "value": 7,
+   "icon": "cape",
+   "color": "#6a5a48",
+   "color2": "#4f483e",
+   "desc": "Frayed edges, firm opinions.",
+   "armor": {
+    "def": 1,
+    "mdef": 0,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": "cape_short"
+   }
+  },
+  {
+   "id": "leather_jerkin",
+   "name": "Leather Jerkin",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 2.5,
+   "stack": 1,
+   "value": 70,
+   "icon": "armor",
+   "color": "#7a5a3a",
+   "color2": "#4c3a2c",
+   "desc": "Boiled leather. Smells of adventure and cow.",
+   "armor": {
+    "def": 6,
+    "mdef": 1,
+    "regions": [
+     "torso",
+     "upper_arms"
+    ],
+    "pattern": "leather",
+    "thickness": 0.012,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "traveler_breeches",
+   "name": "Traveler Breeches",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "common",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 45,
+   "icon": "pants",
+   "color": "#6b5a3e",
+   "color2": "#4c3a2c",
+   "desc": "Double-stitched at the knee. You will be kneeling.",
+   "armor": {
+    "def": 4,
+    "mdef": 1,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "leather",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "traveler_boots",
+   "name": "Traveler Boots",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "common",
+   "weight": 1.5,
+   "stack": 1,
+   "value": 50,
+   "icon": "boots",
+   "color": "#6a4c34",
+   "color2": "#3e3028",
+   "desc": "Broken in over three roads and one dispute.",
+   "armor": {
+    "def": 3,
+    "mdef": 0,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "traveler_hood",
+   "name": "Traveler Hood",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "common",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 40,
+   "icon": "hood",
+   "color": "#5a6648",
+   "color2": "#3e4a34",
+   "desc": "Deep enough to hide a frown, or a face.",
+   "armor": {
+    "def": 2,
+    "mdef": 2,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": "hood"
+   }
+  },
+  {
+   "id": "road_cloak",
+   "name": "Road Cloak",
+   "type": "clothing",
+   "slot": "cape",
+   "rarity": "uncommon",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 95,
+   "icon": "cape",
+   "color": "#5a6648",
+   "color2": "#3e4a34",
+   "desc": "Oiled wool. The rain files a complaint.",
+   "armor": {
+    "def": 2,
+    "mdef": 3,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": "cloak_hooded",
+    "resist": {
+     "frost": 0.1
+    }
+   }
+  },
+  {
+   "id": "squire_gambeson",
+   "name": "Squire Gambeson",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 3.5,
+   "stack": 1,
+   "value": 160,
+   "icon": "armor",
+   "color": "#b8a98a",
+   "color2": "#8a4a3f",
+   "desc": "Quilted, stuffed, mildly itchy. Standard-issue bravery.",
+   "armor": {
+    "def": 11,
+    "mdef": 2,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms"
+    ],
+    "pattern": "quilted",
+    "thickness": 0.016,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "squire_hose",
+   "name": "Squire Hose",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "weight": 2.0,
+   "stack": 1,
+   "value": 110,
+   "icon": "pants",
+   "color": "#8a4a3f",
+   "color2": "#b8a98a",
+   "desc": "Parti-coloured to look dashing. Half the mission accomplished.",
+   "armor": {
+    "def": 7,
+    "mdef": 1,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "checker",
+    "thickness": 0.014,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "squire_boots",
+   "name": "Squire Boots",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "uncommon",
+   "weight": 1.8,
+   "stack": 1,
+   "value": 90,
+   "icon": "boots",
+   "color": "#6a4c34",
+   "color2": "#8a4a3f",
+   "desc": "Sturdy, strapped, squeaky.",
+   "armor": {
+    "def": 5,
+    "mdef": 0,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.012,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "squire_kettle",
+   "name": "Squire Kettle Hat",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 2.0,
+   "stack": 1,
+   "value": 120,
+   "icon": "helm",
+   "color": "#8d949b",
+   "color2": "#5b4a3a",
+   "desc": "A wide brim to keep off rain and unsolicited advice.",
+   "armor": {
+    "def": 8,
+    "mdef": 1,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.02,
+    "metal": true,
+    "mesh": "kettle_hat"
+   }
+  },
+  {
+   "id": "mail_hauberk",
+   "name": "Mail Hauberk",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 8.0,
+   "stack": 1,
+   "value": 330,
+   "icon": "armor",
+   "color": "#8d949b",
+   "color2": "#4a4f55",
+   "desc": "Ten thousand rings. Someone counted. Briefly.",
+   "armor": {
+    "def": 20,
+    "mdef": 3,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck"
+    ],
+    "pattern": "chain",
+    "thickness": 0.02,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "mail_coif",
+   "name": "Mail Coif",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 1.5,
+   "stack": 1,
+   "value": 140,
+   "icon": "helm",
+   "color": "#8d949b",
+   "color2": "#4a4f55",
+   "desc": "Chain hood. Fine against blows, hard on the hair.",
+   "armor": {
+    "def": 8,
+    "mdef": 2,
+    "regions": [],
+    "pattern": "chain",
+    "thickness": 0.02,
+    "metal": true,
+    "mesh": "coif"
+   }
+  },
+  {
+   "id": "dawn_cuirass",
+   "name": "Dawn Cuirass",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "epic",
+   "weight": 11.0,
+   "stack": 1,
+   "value": 1500,
+   "icon": "armor",
+   "color": "#aab2b8",
+   "color2": "#c2ad72",
+   "desc": "Polished until the moon gave up. Gold at the seams.",
+   "armor": {
+    "def": 34,
+    "mdef": 12,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck"
+    ],
+    "pattern": "plate",
+    "thickness": 0.036,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.15
+    }
+   }
+  },
+  {
+   "id": "dawn_greaves",
+   "name": "Dawn Greaves",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "epic",
+   "weight": 6.0,
+   "stack": 1,
+   "value": 1100,
+   "icon": "pants",
+   "color": "#aab2b8",
+   "color2": "#c2ad72",
+   "desc": "Articulated plate. You will clank. Embrace the clank.",
+   "armor": {
+    "def": 22,
+    "mdef": 8,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "plate",
+    "thickness": 0.034,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "dawn_sabatons",
+   "name": "Dawn Sabatons",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "epic",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 800,
+   "icon": "boots",
+   "color": "#aab2b8",
+   "color2": "#c2ad72",
+   "desc": "Pointed toes, an affectation of the order.",
+   "armor": {
+    "def": 14,
+    "mdef": 5,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "dawn_gauntlets",
+   "name": "Dawn Gauntlets",
+   "type": "armor",
+   "slot": "hands",
+   "rarity": "epic",
+   "weight": 2.0,
+   "stack": 1,
+   "value": 800,
+   "icon": "gloves",
+   "color": "#aab2b8",
+   "color2": "#c2ad72",
+   "desc": "Gilt knuckles. Ideal for shaking hands with destiny.",
+   "armor": {
+    "def": 12,
+    "mdef": 5,
+    "regions": [
+     "hands",
+     "lower_arms"
+    ],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "dawn_helm",
+   "name": "Dawnwatch Helm",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "epic",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 1000,
+   "icon": "helm",
+   "color": "#aab2b8",
+   "color2": "#c2ad72",
+   "desc": "Open-faced, so the dawn can see who you are.",
+   "armor": {
+    "def": 16,
+    "mdef": 8,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": "helm_open"
+   }
+  },
+  {
+   "id": "dawn_mantle",
+   "name": "Dawn Mantle",
+   "type": "armor",
+   "slot": "cape",
+   "rarity": "epic",
+   "weight": 1.8,
+   "stack": 1,
+   "value": 700,
+   "icon": "cape",
+   "color": "#d9d2b8",
+   "color2": "#c2ad72",
+   "desc": "White wool, gold trim. Hard to keep clean, easy to trust.",
+   "armor": {
+    "def": 4,
+    "mdef": 10,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": "cape_long",
+    "resist": {
+     "shadow": 0.15
+    }
+   }
+  },
+  {
+   "id": "warden_coat",
+   "name": "Warden Coat",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "rare",
+   "weight": 5.0,
+   "stack": 1,
+   "value": 520,
+   "icon": "armor",
+   "color": "#3d4048",
+   "color2": "#b9b29a",
+   "desc": "Blackened plates over oiled leather. Funerals are a profession.",
+   "armor": {
+    "def": 20,
+    "mdef": 8,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck"
+    ],
+    "pattern": "plate",
+    "thickness": 0.024,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "warden_leggings",
+   "name": "Warden Leggings",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "rare",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 380,
+   "icon": "pants",
+   "color": "#3d4048",
+   "color2": "#4a3b30",
+   "desc": "Leather cuisses, graveyard mud, and no regrets.",
+   "armor": {
+    "def": 13,
+    "mdef": 5,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "leather",
+    "thickness": 0.016,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "warden_boots",
+   "name": "Warden Boots",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "rare",
+   "weight": 2.2,
+   "stack": 1,
+   "value": 300,
+   "icon": "boots",
+   "color": "#3d4048",
+   "color2": "#6a5a48",
+   "desc": "Tread softly. The ground has neighbours.",
+   "armor": {
+    "def": 9,
+    "mdef": 3,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.014,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "warden_gloves",
+   "name": "Warden Gloves",
+   "type": "armor",
+   "slot": "hands",
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 260,
+   "icon": "gloves",
+   "color": "#3d4048",
+   "color2": "#b9b29a",
+   "desc": "Gravedigger's grip, reinforced with bone-white studs.",
+   "armor": {
+    "def": 6,
+    "mdef": 4,
+    "regions": [
+     "hands",
+     "lower_arms"
+    ],
+    "pattern": "leather",
+    "thickness": 0.012,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "warden_bascinet",
+   "name": "Warden Bascinet",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "rare",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 480,
+   "icon": "helm",
+   "color": "#3d4048",
+   "color2": "#b9b29a",
+   "desc": "Pointed visor, no sense of humour.",
+   "armor": {
+    "def": 14,
+    "mdef": 6,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.025,
+    "metal": true,
+    "mesh": "helm_bascinet",
+    "resist": {
+     "shadow": 0.1
+    }
+   }
+  },
+  {
+   "id": "warden_cloak",
+   "name": "Warden Cloak",
+   "type": "armor",
+   "slot": "cape",
+   "rarity": "rare",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 360,
+   "icon": "cape",
+   "color": "#34363d",
+   "color2": "#b9b29a",
+   "desc": "Grey wool sewn with grave-salt. Smells accordingly.",
+   "armor": {
+    "def": 3,
+    "mdef": 8,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": "cloak_hooded",
+    "resist": {
+     "shadow": 0.15
+    }
+   }
+  },
+  {
+   "id": "witch_robe",
+   "name": "Hedge Witch Robe",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 2.0,
+   "stack": 1,
+   "value": 210,
+   "icon": "robe",
+   "color": "#5b4369",
+   "color2": "#5c6b47",
+   "desc": "Mud-hemmed and moss-stitched. Authenticity is the point.",
+   "armor": {
+    "def": 4,
+    "mdef": 14,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "embroidered",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "witch_skirt",
+   "name": "Hedge Witch Skirt",
+   "type": "clothing",
+   "slot": "legs",
+   "rarity": "uncommon",
+   "weight": 1.5,
+   "stack": 1,
+   "value": 140,
+   "icon": "pants",
+   "color": "#5b4369",
+   "color2": "#3f4a34",
+   "desc": "Layered skirts, many pockets, most of them hexed.",
+   "armor": {
+    "def": 3,
+    "mdef": 8,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "embroidered",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "witch_boots",
+   "name": "Hedge Witch Boots",
+   "type": "clothing",
+   "slot": "feet",
+   "rarity": "uncommon",
+   "weight": 1.2,
+   "stack": 1,
+   "value": 110,
+   "icon": "boots",
+   "color": "#4a3a50",
+   "color2": "#5c6b47",
+   "desc": "Curled toes. Excellent for kicking thresholds.",
+   "armor": {
+    "def": 2,
+    "mdef": 5,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "witch_hat",
+   "name": "Hedge Witch Hat",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 160,
+   "icon": "hat",
+   "color": "#4a3a58",
+   "color2": "#5c6b47",
+   "desc": "Floppy brim, secret pockets, a rumoured toad.",
+   "armor": {
+    "def": 1,
+    "mdef": 10,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": "wizard_hat"
+   }
+  },
+  {
+   "id": "wizard_robe",
+   "name": "Wizard Robe",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "rare",
+   "weight": 2.4,
+   "stack": 1,
+   "value": 480,
+   "icon": "robe",
+   "color": "#46557a",
+   "color2": "#b8a870",
+   "desc": "Starry hem, patched elbows. A scholar's armour.",
+   "armor": {
+    "def": 5,
+    "mdef": 22,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "embroidered",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "priest_vestments",
+   "name": "Priest Vestments",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 2.6,
+   "stack": 1,
+   "value": 260,
+   "icon": "robe",
+   "color": "#d9d2b8",
+   "color2": "#7b3c3a",
+   "desc": "White cassock, rust-red stole. Hard to stain with sin.",
+   "armor": {
+    "def": 5,
+    "mdef": 16,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "stripes",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.1
+    }
+   }
+  },
+  {
+   "id": "priest_circlet",
+   "name": "Priest Circlet",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 0.5,
+   "stack": 1,
+   "value": 190,
+   "icon": "helm",
+   "color": "#b8a870",
+   "color2": "#d9d2b8",
+   "desc": "A thin band of silver-gilt. Holy, mostly decorative.",
+   "armor": {
+    "def": 1,
+    "mdef": 9,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": true,
+    "mesh": "circlet"
+   }
+  },
+  {
+   "id": "night_jerkin",
+   "name": "Nightrunner Jerkin",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "rare",
+   "weight": 2.8,
+   "stack": 1,
+   "value": 420,
+   "icon": "armor",
+   "color": "#34363d",
+   "color2": "#44506a",
+   "desc": "Dark leather. Quiet on rooftops, quieter on stairs.",
+   "armor": {
+    "def": 12,
+    "mdef": 4,
+    "regions": [
+     "torso",
+     "upper_arms"
+    ],
+    "pattern": "leather",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "night_leggings",
+   "name": "Nightrunner Leggings",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "rare",
+   "weight": 1.6,
+   "stack": 1,
+   "value": 300,
+   "icon": "pants",
+   "color": "#34363d",
+   "color2": "#44506a",
+   "desc": "Cut for climbing, sneaking, and sudden departures.",
+   "armor": {
+    "def": 8,
+    "mdef": 3,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "leather",
+    "thickness": 0.009,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "night_boots",
+   "name": "Nightrunner Boots",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "rare",
+   "weight": 1.4,
+   "stack": 1,
+   "value": 260,
+   "icon": "boots",
+   "color": "#2f3138",
+   "color2": "#44506a",
+   "desc": "Soles soft as a rumour.",
+   "armor": {
+    "def": 6,
+    "mdef": 2,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "leather",
+    "thickness": 0.01,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "night_gloves",
+   "name": "Nightrunner Gloves",
+   "type": "armor",
+   "slot": "hands",
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 220,
+   "icon": "gloves",
+   "color": "#34363d",
+   "color2": "#44506a",
+   "desc": "Fingertips bare. For locks, not for show.",
+   "armor": {
+    "def": 4,
+    "mdef": 2,
+    "regions": [
+     "hands"
+    ],
+    "pattern": "leather",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "night_hood",
+   "name": "Nightrunner Hood",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 280,
+   "icon": "hood",
+   "color": "#34363d",
+   "color2": "#44506a",
+   "desc": "Hides the face, not the swagger.",
+   "armor": {
+    "def": 4,
+    "mdef": 4,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": "hood"
+   }
+  },
+  {
+   "id": "night_cloak",
+   "name": "Nightrunner Cloak",
+   "type": "clothing",
+   "slot": "cape",
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 330,
+   "icon": "cape",
+   "color": "#2f3138",
+   "color2": "#44506a",
+   "desc": "Half cloak, half shadow, entirely rude.",
+   "armor": {
+    "def": 3,
+    "mdef": 5,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.008,
+    "metal": false,
+    "mesh": "cloak_hooded",
+    "resist": {
+     "shadow": 0.1
+    }
+   }
+  },
+  {
+   "id": "hunter_coat",
+   "name": "Hunter's Coat",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 3.5,
+   "stack": 1,
+   "value": 190,
+   "icon": "armor",
+   "color": "#6a5a3c",
+   "color2": "#b8a98a",
+   "desc": "Fur-trimmed. Smells of the hunter, not the hunted.",
+   "armor": {
+    "def": 10,
+    "mdef": 3,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms"
+    ],
+    "pattern": "fur",
+    "thickness": 0.016,
+    "metal": false,
+    "mesh": null,
+    "resist": {
+     "frost": 0.15
+    }
+   }
+  },
+  {
+   "id": "hunter_boots",
+   "name": "Hunter's Boots",
+   "type": "armor",
+   "slot": "feet",
+   "rarity": "uncommon",
+   "weight": 1.8,
+   "stack": 1,
+   "value": 120,
+   "icon": "boots",
+   "color": "#5c4a34",
+   "color2": "#b8a98a",
+   "desc": "Fur-lined for long vigils in short tempers.",
+   "armor": {
+    "def": 5,
+    "mdef": 1,
+    "regions": [
+     "feet"
+    ],
+    "pattern": "fur",
+    "thickness": 0.012,
+    "metal": false,
+    "mesh": null,
+    "resist": {
+     "frost": 0.1
+    }
+   }
+  },
+  {
+   "id": "ragged_shirt",
+   "name": "Ragged Shirt",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 1,
+   "value": 2,
+   "icon": "tunic",
+   "color": "#7d7a5c",
+   "color2": "#5a4e3e",
+   "desc": "Rotted through. The wearer is not fussy.",
+   "armor": {
+    "def": 1,
+    "mdef": 0,
+    "regions": [
+     "torso",
+     "upper_arms"
+    ],
+    "pattern": "patched",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "burial_shroud",
+   "name": "Burial Shroud",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "common",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 3,
+   "icon": "robe",
+   "color": "#b8b09a",
+   "color2": "#7d7a5c",
+   "desc": "Wrapped for eternity. Eternity ran shorter than advertised.",
+   "armor": {
+    "def": 1,
+    "mdef": 2,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "solid",
+    "thickness": 0.007,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "sackcloth_hood",
+   "name": "Sackcloth Hood",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 2,
+   "icon": "hood",
+   "color": "#8a7a5a",
+   "color2": "#5a4e3e",
+   "desc": "Eyeholes cut by a hurried hand.",
+   "armor": {
+    "def": 0,
+    "mdef": 0,
+    "regions": [],
+    "pattern": "patched",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": "hood"
+   }
+  },
+  {
+   "id": "rusted_hauberk",
+   "name": "Rusted Hauberk",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "common",
+   "weight": 7.0,
+   "stack": 1,
+   "value": 60,
+   "icon": "armor",
+   "color": "#6b5a4a",
+   "color2": "#5a5f66",
+   "desc": "Chain of rust, with a little mail still holding on.",
+   "armor": {
+    "def": 14,
+    "mdef": 1,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms"
+    ],
+    "pattern": "chain",
+    "thickness": 0.02,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "rusted_cuirass",
+   "name": "Rusted Cuirass",
+   "type": "armor",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 10.0,
+   "stack": 1,
+   "value": 120,
+   "icon": "armor",
+   "color": "#6b4a38",
+   "color2": "#5a5f66",
+   "desc": "Dented plate. Whatever dented it was heavier.",
+   "armor": {
+    "def": 22,
+    "mdef": 2,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "neck"
+    ],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "rusted_greaves",
+   "name": "Rusted Greaves",
+   "type": "armor",
+   "slot": "legs",
+   "rarity": "common",
+   "weight": 5.0,
+   "stack": 1,
+   "value": 70,
+   "icon": "pants",
+   "color": "#6b4a38",
+   "color2": "#5a5f66",
+   "desc": "Rust-red shin plates. They squeak when the dead walk.",
+   "armor": {
+    "def": 11,
+    "mdef": 1,
+    "regions": [
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "plate",
+    "thickness": 0.026,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "rusted_helm",
+   "name": "Rusted Great Helm",
+   "type": "armor",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 3.0,
+   "stack": 1,
+   "value": 90,
+   "icon": "helm",
+   "color": "#6b4a38",
+   "color2": "#5a5f66",
+   "desc": "Ruined hinge. The vision slit has seen things.",
+   "armor": {
+    "def": 12,
+    "mdef": 2,
+    "regions": [],
+    "pattern": "plate",
+    "thickness": 0.03,
+    "metal": true,
+    "mesh": "helm_great"
+   }
+  },
+  {
+   "id": "pale_robe",
+   "name": "Pale Robe",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "uncommon",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 90,
+   "icon": "robe",
+   "color": "#b8c0cc",
+   "color2": "#8c94a8",
+   "desc": "Cold as fog and not much heavier.",
+   "armor": {
+    "def": 0,
+    "mdef": 16,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.2
+    }
+   }
+  },
+  {
+   "id": "tattered_shroud",
+   "name": "Tattered Shroud",
+   "type": "clothing",
+   "slot": "body",
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 70,
+   "icon": "robe",
+   "color": "#9aa2b4",
+   "color2": "#6e7690",
+   "desc": "More tatters than shroud, more draught than tatter.",
+   "armor": {
+    "def": 0,
+    "mdef": 10,
+    "regions": [
+     "torso",
+     "upper_arms",
+     "lower_arms",
+     "neck",
+     "hips",
+     "thighs",
+     "shins"
+    ],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "wraith_hood",
+   "name": "Wraith Hood",
+   "type": "clothing",
+   "slot": "head",
+   "rarity": "uncommon",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 80,
+   "icon": "hood",
+   "color": "#a7afc0",
+   "color2": "#6e7690",
+   "desc": "Empty inside, which is rather the problem.",
+   "armor": {
+    "def": 0,
+    "mdef": 10,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": "hood"
+   }
+  },
+  {
+   "id": "tin_signet",
+   "name": "Tin Signet Ring",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "common",
+   "weight": 0.1,
+   "stack": 1,
+   "value": 25,
+   "icon": "ring",
+   "color": "#9a9a94",
+   "color2": "#6a6a64",
+   "desc": "Bears the crest of nobody in particular.",
+   "armor": {
+    "def": 1,
+    "mdef": 1,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null
+   }
+  },
+  {
+   "id": "wolf_tooth",
+   "name": "Wolf-Tooth Amulet",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "common",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 60,
+   "icon": "amulet",
+   "color": "#b8a98a",
+   "color2": "#6a5a48",
+   "desc": "A tooth on a cord. The wolf did not consent.",
+   "armor": {
+    "def": 5,
+    "mdef": 0,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": false,
+    "mesh": null
+   }
+  },
+  {
+   "id": "cinder_ring",
+   "name": "Cinder Ring",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "uncommon",
+   "weight": 0.1,
+   "stack": 1,
+   "value": 220,
+   "icon": "ring",
+   "color": "#8a4a2f",
+   "color2": "#d48a3c",
+   "desc": "A coal that never goes out. Neither does the itch.",
+   "armor": {
+    "def": 1,
+    "mdef": 4,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "fire": 0.2
+    }
+   }
+  },
+  {
+   "id": "winter_locket",
+   "name": "Winter Locket",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "uncommon",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 220,
+   "icon": "amulet",
+   "color": "#5e7a8a",
+   "color2": "#c5d0d6",
+   "desc": "Holds a snowflake. Do not open indoors.",
+   "armor": {
+    "def": 1,
+    "mdef": 4,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "frost": 0.2
+    }
+   }
+  },
+  {
+   "id": "stormglass_pin",
+   "name": "Stormglass Pin",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "uncommon",
+   "weight": 0.1,
+   "stack": 1,
+   "value": 230,
+   "icon": "ring",
+   "color": "#4a4f7a",
+   "color2": "#b8b070",
+   "desc": "A shard of lightning, politely contained.",
+   "armor": {
+    "def": 1,
+    "mdef": 4,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "storm": 0.2
+    }
+   }
+  },
+  {
+   "id": "saint_medal",
+   "name": "Saint's Medal",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "rare",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 420,
+   "icon": "amulet",
+   "color": "#b8a870",
+   "color2": "#8f95a3",
+   "desc": "Blessed by a saint of dubious paperwork. Works anyway.",
+   "armor": {
+    "def": 2,
+    "mdef": 8,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.2
+    }
+   }
+  },
+  {
+   "id": "warden_pendant",
+   "name": "Warden's Pendant",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "epic",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 1100,
+   "icon": "amulet",
+   "color": "#3d4048",
+   "color2": "#b9b29a",
+   "desc": "Grave-iron on a bone chain. The dead tip their hats.",
+   "armor": {
+    "def": 4,
+    "mdef": 12,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "shadow": 0.35,
+     "frost": 0.2
+    }
+   }
+  },
+  {
+   "id": "dawn_signet",
+   "name": "Dawn Signet",
+   "type": "accessory",
+   "slot": "charm",
+   "rarity": "epic",
+   "weight": 0.1,
+   "stack": 1,
+   "value": 1200,
+   "icon": "ring",
+   "color": "#c2ad72",
+   "color2": "#d9d2b8",
+   "desc": "A sunrise in ring form. Wear it to dawn-ish occasions.",
+   "armor": {
+    "def": 3,
+    "mdef": 10,
+    "regions": [],
+    "pattern": "solid",
+    "thickness": 0.006,
+    "metal": true,
+    "mesh": null,
+    "resist": {
+     "fire": 0.2,
+     "holy": 0.2,
+     "storm": 0.15
+    }
+   }
+  },
+  {
+   "id": "minor_hp_potion",
+   "name": "Minor Health Potion",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 10,
+   "value": 15,
+   "icon": "potion_red",
+   "color": "#9a4a4a",
+   "color2": "#6a3030",
+   "desc": "Tastes of cherries and bad news. Restores a little HP.",
+   "use": {
+    "hp": 40,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "hp_potion",
+   "name": "Health Potion",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.4,
+   "stack": 10,
+   "value": 45,
+   "icon": "potion_red",
+   "color": "#a04040",
+   "color2": "#6a3030",
+   "desc": "Warm, red, and faintly medicinal. Restores a fair bit of HP.",
+   "use": {
+    "hp": 90,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "grand_hp_potion",
+   "name": "Grand Health Potion",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.5,
+   "stack": 10,
+   "value": 150,
+   "icon": "potion_red",
+   "color": "#a83a3a",
+   "color2": "#c2ad72",
+   "desc": "Thick as syrup, loud as a trumpet. Restores a great deal of HP.",
+   "use": {
+    "hp": 180,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "minor_mp_potion",
+   "name": "Minor Mana Potion",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 10,
+   "value": 20,
+   "icon": "potion_blue",
+   "color": "#5a6ea0",
+   "color2": "#3a4a70",
+   "desc": "Blue and fizzy. Restores a little MP.",
+   "use": {
+    "hp": 0,
+    "mp": 35,
+    "stamina": 0,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "mp_potion",
+   "name": "Mana Potion",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.4,
+   "stack": 10,
+   "value": 65,
+   "icon": "potion_blue",
+   "color": "#4a62a0",
+   "color2": "#3a4a70",
+   "desc": "Bottled thought. Restores a good measure of MP.",
+   "use": {
+    "hp": 0,
+    "mp": 80,
+    "stamina": 0,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "stamina_tonic",
+   "name": "Stamina Tonic",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 10,
+   "value": 35,
+   "icon": "potion_green",
+   "color": "#6a8a5a",
+   "color2": "#4a5a3a",
+   "desc": "Bitter herbs and a kick. Restores stamina.",
+   "use": {
+    "hp": 0,
+    "mp": 0,
+    "stamina": 70,
+    "cure": [],
+    "buff": null
+   }
+  },
+  {
+   "id": "antidote_tincture",
+   "name": "Antidote Tincture",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.3,
+   "stack": 10,
+   "value": 40,
+   "icon": "potion_green",
+   "color": "#7a9a5a",
+   "color2": "#4a5a3a",
+   "desc": "Cures the lingering rot: weakness, sluggishness, bleeding.",
+   "use": {
+    "hp": 0,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [
+     "weakened",
+     "slowed",
+     "bleeding"
+    ],
+    "buff": null
+   }
+  },
+  {
+   "id": "purging_draught",
+   "name": "Purging Draught",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.4,
+   "stack": 10,
+   "value": 90,
+   "icon": "flask",
+   "color": "#8a8a5a",
+   "color2": "#5a5a3a",
+   "desc": "Foul, effective, and best swallowed quickly. Lifts curses and shocks.",
+   "use": {
+    "hp": 0,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [
+     "cursed",
+     "blinded",
+     "shocked"
+    ],
+    "buff": null
+   }
+  },
+  {
+   "id": "ironhide_tonic",
+   "name": "Ironhide Tonic",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.4,
+   "stack": 10,
+   "value": 110,
+   "icon": "flask",
+   "color": "#7a7a82",
+   "color2": "#4a4a52",
+   "desc": "Tastes like a coin. Hardens your hide for a while.",
+   "use": {
+    "hp": 0,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [],
+    "buff": {
+     "def": 12,
+     "duration": 90
+    }
+   }
+  },
+  {
+   "id": "swiftfoot_tonic",
+   "name": "Swiftfoot Tonic",
+   "type": "consumable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.3,
+   "stack": 10,
+   "value": 100,
+   "icon": "potion_green",
+   "color": "#7aa07a",
+   "color2": "#4a6a4a",
+   "desc": "Lighter feet, shorter excuses. Run speed up for a while.",
+   "use": {
+    "hp": 0,
+    "mp": 0,
+    "stamina": 0,
+    "cure": [],
+    "buff": {
+     "moveSpeed": 0.2,
+     "duration": 60
+    }
+   }
+  },
+  {
+   "id": "holy_water",
+   "name": "Holy Water",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.4,
+   "stack": 10,
+   "value": 70,
+   "icon": "flask",
+   "color": "#b8c8d0",
+   "color2": "#8f95a3",
+   "desc": "Blessed, bottled, thrown. Undead take it as a personal insult.",
+   "throw": {
+    "radius": 2.5,
+    "status": {
+     "id": "weakened",
+     "chance": 0.6,
+     "duration": 8
+    },
+    "damage": 45,
+    "element": "holy"
+   }
+  },
+  {
+   "id": "oil_flask",
+   "name": "Oil Flask",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.6,
+   "stack": 10,
+   "value": 30,
+   "icon": "flask",
+   "color": "#8a7a3a",
+   "color2": "#5a4a2a",
+   "desc": "Slick and flammable. Douses a foe in oil, for later regret.",
+   "throw": {
+    "radius": 3.0,
+    "status": {
+     "id": "oiled",
+     "chance": 1.0,
+     "duration": 20
+    },
+    "damage": 4,
+    "element": "neutral"
+   }
+  },
+  {
+   "id": "frost_bomb",
+   "name": "Frost Bomb",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.7,
+   "stack": 10,
+   "value": 95,
+   "icon": "bomb",
+   "color": "#6a8aa0",
+   "color2": "#c5d0d6",
+   "desc": "Winter in a clay shell. Chills everything nearby.",
+   "throw": {
+    "radius": 3.5,
+    "status": {
+     "id": "chilled",
+     "chance": 0.8,
+     "duration": 8
+    },
+    "damage": 25,
+    "element": "frost"
+   }
+  },
+  {
+   "id": "smoke_bomb",
+   "name": "Smoke Bomb",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.5,
+   "stack": 10,
+   "value": 55,
+   "icon": "bomb",
+   "color": "#6a6a70",
+   "color2": "#4a4a52",
+   "desc": "A cloud of grey. Foes stumble blindly, so do you.",
+   "throw": {
+    "radius": 5.0,
+    "status": {
+     "id": "blinded",
+     "chance": 0.5,
+     "duration": 8
+    },
+    "damage": 0,
+    "element": "neutral"
+   }
+  },
+  {
+   "id": "flash_powder",
+   "name": "Flash Powder",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.2,
+   "stack": 10,
+   "value": 80,
+   "icon": "misc",
+   "color": "#c8c0a0",
+   "color2": "#8a7a5a",
+   "desc": "A bright pop and a very bad day. Blinds those nearby.",
+   "throw": {
+    "radius": 3.0,
+    "status": {
+     "id": "blinded",
+     "chance": 0.9,
+     "duration": 5
+    },
+    "damage": 0,
+    "element": "neutral"
+   }
+  },
+  {
+   "id": "firepot",
+   "name": "Firepot",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.8,
+   "stack": 10,
+   "value": 85,
+   "icon": "bomb",
+   "color": "#8a4a2f",
+   "color2": "#d9822e",
+   "desc": "Pitch, rags and optimism. Sets targets ablaze.",
+   "throw": {
+    "radius": 3.0,
+    "status": {
+     "id": "burning",
+     "chance": 0.8,
+     "duration": 6
+    },
+    "damage": 55,
+    "element": "fire"
+   }
+  },
+  {
+   "id": "stormglass_jar",
+   "name": "Stormglass Jar",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 10,
+   "value": 160,
+   "icon": "flask",
+   "color": "#4a4f7a",
+   "color2": "#b8b070",
+   "desc": "Trapped lightning in a jar. Do not shake.",
+   "throw": {
+    "radius": 3.5,
+    "status": {
+     "id": "shocked",
+     "chance": 0.7,
+     "duration": 5
+    },
+    "damage": 45,
+    "element": "storm"
+   }
+  },
+  {
+   "id": "caltrop_pouch",
+   "name": "Caltrop Pouch",
+   "type": "throwable",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 10,
+   "value": 45,
+   "icon": "misc",
+   "color": "#7d858c",
+   "color2": "#5a4a3a",
+   "desc": "Small, spiky and nasty. Slows pursuers, bless them.",
+   "throw": {
+    "radius": 3.0,
+    "status": {
+     "id": "slowed",
+     "chance": 0.9,
+     "duration": 8
+    },
+    "damage": 8,
+    "element": "neutral"
+   }
+  },
+  {
+   "id": "summon_bell",
+   "name": "Summoning Bell",
+   "type": "tool",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 1,
+   "value": 500,
+   "icon": "bell",
+   "color": "#a89a6a",
+   "color2": "#4a3b4f",
+   "desc": "Ring it and the spirits of the faithful come running. Faithful-ish.",
+   "tool": {
+    "kind": "summon_bell",
+    "effect": "Calls a spectral ally for 30s"
+   }
+  },
+  {
+   "id": "horse_whistle",
+   "name": "Horse Whistle",
+   "type": "tool",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.1,
+   "stack": 1,
+   "value": 120,
+   "icon": "misc",
+   "color": "#b8a98a",
+   "color2": "#6a5a48",
+   "desc": "One shrill note and your horse arrives, offended.",
+   "tool": {
+    "kind": "whistle",
+    "effect": "Calls your horse to your side"
+   }
+  },
+  {
+   "id": "hand_lantern",
+   "name": "Hand Lantern",
+   "type": "tool",
+   "slot": null,
+   "rarity": "common",
+   "weight": 1.2,
+   "stack": 1,
+   "value": 80,
+   "icon": "misc",
+   "color": "#a8864a",
+   "color2": "#5c4a3e",
+   "desc": "A horn-paned lantern. Lights the dark and attracts the moths.",
+   "tool": {
+    "kind": "lantern",
+    "effect": "Lights a 12m radius; eases wraith dread"
+   }
+  },
+  {
+   "id": "lockpick_set",
+   "name": "Lockpick Set",
+   "type": "tool",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.2,
+   "stack": 5,
+   "value": 90,
+   "icon": "key",
+   "color": "#8d949b",
+   "color2": "#5c4a3e",
+   "desc": "Bent wire and patience. Opens locks that were not yours.",
+   "tool": {
+    "kind": "lockpick",
+    "effect": "Opens simple locks, may snap"
+   }
+  },
+  {
+   "id": "pitch_torch",
+   "name": "Pitch Torch",
+   "type": "tool",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.8,
+   "stack": 5,
+   "value": 12,
+   "icon": "misc",
+   "color": "#8a5a2a",
+   "color2": "#d9822e",
+   "desc": "A stick on fire. The dawn of technology.",
+   "tool": {
+    "kind": "torch",
+    "effect": "Burns 5 min; ignites oil and brush"
+   }
+  },
+  {
+   "id": "hemp_rope",
+   "name": "Hemp Rope",
+   "type": "tool",
+   "slot": null,
+   "rarity": "common",
+   "weight": 1.5,
+   "stack": 3,
+   "value": 18,
+   "icon": "misc",
+   "color": "#b8a26a",
+   "color2": "#8a7448",
+   "desc": "Thirty feet of hope. Climb ledges and cross gaps.",
+   "tool": {
+    "kind": "rope",
+    "effect": "Climb ledges and cross short gaps"
+   }
+  },
+  {
+   "id": "bone_shard",
+   "name": "Bone Shard",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.2,
+   "stack": 20,
+   "value": 4,
+   "icon": "bone",
+   "color": "#c8c0a8",
+   "color2": "#8a8270",
+   "desc": "A sliver of someone. Useful for crafting, not for thinking about."
+  },
+  {
+   "id": "grave_dust",
+   "name": "Grave Dust",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.1,
+   "stack": 20,
+   "value": 10,
+   "icon": "misc",
+   "color": "#8a8478",
+   "color2": "#5a5448",
+   "desc": "Grey, fine, and everywhere. Alchemists adore it."
+  },
+  {
+   "id": "iron_ore",
+   "name": "Iron Ore",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 1.5,
+   "stack": 20,
+   "value": 12,
+   "icon": "ore",
+   "color": "#7a6a60",
+   "color2": "#4a4038",
+   "desc": "Rock with a good attitude. The smith will have it."
+  },
+  {
+   "id": "silver_ingot",
+   "name": "Silver Ingot",
+   "type": "material",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 1.0,
+   "stack": 20,
+   "value": 140,
+   "icon": "ore",
+   "color": "#b8c0c8",
+   "color2": "#8a929a",
+   "desc": "Cold, bright and loathed by the dead."
+  },
+  {
+   "id": "linen_bolt",
+   "name": "Linen Bolt",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.6,
+   "stack": 20,
+   "value": 10,
+   "icon": "cloth",
+   "color": "#c8bea0",
+   "color2": "#8a8270",
+   "desc": "Plain cloth for bandages, shrouds and patched tunics."
+  },
+  {
+   "id": "tanned_hide",
+   "name": "Tanned Hide",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 1.0,
+   "stack": 20,
+   "value": 14,
+   "icon": "cloth",
+   "color": "#8a6a4a",
+   "color2": "#5a4030",
+   "desc": "Cured leather. Smells exactly as expected."
+  },
+  {
+   "id": "grave_moss",
+   "name": "Grave Moss",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 0.1,
+   "stack": 20,
+   "value": 8,
+   "icon": "herb",
+   "color": "#5c6b47",
+   "color2": "#3f4a34",
+   "desc": "Grows where the ground is unhappy. Brews a decent tonic."
+  },
+  {
+   "id": "wraith_essence",
+   "name": "Wraith Essence",
+   "type": "material",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.1,
+   "stack": 20,
+   "value": 45,
+   "icon": "flask",
+   "color": "#a7afc0",
+   "color2": "#6e7690",
+   "desc": "A cold wisp in a vial. It hums when nobody is talking."
+  },
+  {
+   "id": "rusted_scrap",
+   "name": "Rusted Scrap",
+   "type": "material",
+   "slot": null,
+   "rarity": "common",
+   "weight": 1.0,
+   "stack": 20,
+   "value": 5,
+   "icon": "ore",
+   "color": "#6b4a38",
+   "color2": "#4a3a30",
+   "desc": "Flaking iron from dead knights. Reforges, with effort."
+  },
+  {
+   "id": "ghoul_fang",
+   "name": "Ghoul Fang",
+   "type": "material",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.1,
+   "stack": 20,
+   "value": 18,
+   "icon": "bone",
+   "color": "#b8b090",
+   "color2": "#7d7a5c",
+   "desc": "Yellow, cracked, and still somehow sharp."
+  },
+  {
+   "id": "tome_spark",
+   "name": "Primer of Sparks",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 250,
+   "icon": "scroll",
+   "color": "#5b4a6b",
+   "color2": "#b8b070",
+   "desc": "Teaches a snap of lightning. Rubber gloves not included.",
+   "teaches": "arcana:spark"
+  },
+  {
+   "id": "tome_frost_nova",
+   "name": "Rime Lecture",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 600,
+   "icon": "scroll",
+   "color": "#4f6b80",
+   "color2": "#c5d0d6",
+   "desc": "A cold lecture on a colder burst of frost.",
+   "teaches": "arcana:frost_nova"
+  },
+  {
+   "id": "tome_mending",
+   "name": "Psalm of Mending",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 320,
+   "icon": "scroll",
+   "color": "#b8a870",
+   "color2": "#d9d2b8",
+   "desc": "A short prayer that closes wounds, and occasionally ears.",
+   "teaches": "holy:mending"
+  },
+  {
+   "id": "tome_whirlwind",
+   "name": "Sellsword's Manual",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 550,
+   "icon": "scroll",
+   "color": "#7a5a3a",
+   "color2": "#8d949b",
+   "desc": "Chapter four: spinning, and why it works.",
+   "teaches": "blade:whirlwind"
+  },
+  {
+   "id": "tome_volley",
+   "name": "Hunter's Almanac",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 550,
+   "icon": "scroll",
+   "color": "#6a5a3c",
+   "color2": "#b8a98a",
+   "desc": "Includes weather, moon phases, and a very rude volley.",
+   "teaches": "ranger:volley"
+  },
+  {
+   "id": "tome_call_spirit",
+   "name": "Bell-Ringer's Notes",
+   "type": "skill_tome",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 700,
+   "icon": "scroll",
+   "color": "#4a3b4f",
+   "color2": "#b9b29a",
+   "desc": "How to ring up an ally from beyond. Tips appreciated.",
+   "teaches": "summon:call_spirit"
+  },
+  {
+   "id": "chapel_cellar_key",
+   "name": "Chapel Cellar Key",
+   "type": "key",
+   "slot": null,
+   "rarity": "uncommon",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 0,
+   "icon": "key",
+   "color": "#8a7a5a",
+   "color2": "#4a3b30",
+   "desc": "Heavy iron key, smelling of damp and old candles."
+  },
+  {
+   "id": "manor_gate_key",
+   "name": "Manor Gate Key",
+   "type": "key",
+   "slot": null,
+   "rarity": "rare",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 0,
+   "icon": "key",
+   "color": "#a89a6a",
+   "color2": "#4a4038",
+   "desc": "Ornate and ominous. The manor still wants visitors, oddly."
+  }
+ ],
+ "lootTables": {
+  "village": [
+   {
+    "id": "minor_hp_potion",
+    "w": 14
+   },
+   {
+    "id": "worn_boots",
+    "w": 6
+   },
+   {
+    "id": "patched_tunic",
+    "w": 6
+   },
+   {
+    "id": "straw_hat",
+    "w": 5
+   },
+   {
+    "id": "oak_staff",
+    "w": 3
+   },
+   {
+    "id": "hemp_rope",
+    "w": 6
+   },
+   {
+    "id": "pitch_torch",
+    "w": 8
+   },
+   {
+    "id": "tin_signet",
+    "w": 3
+   },
+   {
+    "id": "oil_flask",
+    "w": 6
+   },
+   {
+    "id": "lockpick_set",
+    "w": 3
+   },
+   {
+    "id": "butchers_knife",
+    "w": 6
+   },
+   {
+    "id": "hp_potion",
+    "w": 4
+   },
+   {
+    "id": "linen_bolt",
+    "w": 6
+   }
+  ],
+  "farm": [
+   {
+    "id": "butchers_knife",
+    "w": 8
+   },
+   {
+    "id": "hunting_bow",
+    "w": 4
+   },
+   {
+    "id": "leather_quiver",
+    "w": 4
+   },
+   {
+    "id": "straw_hat",
+    "w": 8
+   },
+   {
+    "id": "patched_tunic",
+    "w": 6
+   },
+   {
+    "id": "worn_trousers",
+    "w": 6
+   },
+   {
+    "id": "tanned_hide",
+    "w": 8
+   },
+   {
+    "id": "hemp_rope",
+    "w": 8
+   },
+   {
+    "id": "oil_flask",
+    "w": 5
+   },
+   {
+    "id": "minor_hp_potion",
+    "w": 8
+   },
+   {
+    "id": "pitch_torch",
+    "w": 6
+   },
+   {
+    "id": "horse_whistle",
+    "w": 2
+   },
+   {
+    "id": "rusty_sword",
+    "w": 5
+   }
+  ],
+  "grave": [
+   {
+    "id": "bone_shard",
+    "w": 16
+   },
+   {
+    "id": "grave_dust",
+    "w": 14
+   },
+   {
+    "id": "grave_moss",
+    "w": 8
+   },
+   {
+    "id": "rusted_scrap",
+    "w": 10
+   },
+   {
+    "id": "ghoul_fang",
+    "w": 4
+   },
+   {
+    "id": "burial_shroud",
+    "w": 3
+   },
+   {
+    "id": "rusty_sword",
+    "w": 5
+   },
+   {
+    "id": "wolf_tooth",
+    "w": 3
+   },
+   {
+    "id": "wraith_essence",
+    "w": 2
+   },
+   {
+    "id": "holy_water",
+    "w": 5
+   },
+   {
+    "id": "silver_ingot",
+    "w": 2
+   },
+   {
+    "id": "tin_signet",
+    "w": 3
+   }
+  ],
+  "market": [
+   {
+    "id": "minor_hp_potion",
+    "w": 10
+   },
+   {
+    "id": "hp_potion",
+    "w": 8
+   },
+   {
+    "id": "minor_mp_potion",
+    "w": 6
+   },
+   {
+    "id": "stamina_tonic",
+    "w": 6
+   },
+   {
+    "id": "oil_flask",
+    "w": 6
+   },
+   {
+    "id": "smoke_bomb",
+    "w": 4
+   },
+   {
+    "id": "caltrop_pouch",
+    "w": 4
+   },
+   {
+    "id": "hemp_rope",
+    "w": 6
+   },
+   {
+    "id": "pitch_torch",
+    "w": 6
+   },
+   {
+    "id": "hand_lantern",
+    "w": 4
+   },
+   {
+    "id": "lockpick_set",
+    "w": 3
+   },
+   {
+    "id": "leather_jerkin",
+    "w": 3
+   },
+   {
+    "id": "traveler_breeches",
+    "w": 4
+   },
+   {
+    "id": "traveler_boots",
+    "w": 4
+   },
+   {
+    "id": "traveler_hood",
+    "w": 4
+   },
+   {
+    "id": "road_cloak",
+    "w": 3
+   },
+   {
+    "id": "hunting_bow",
+    "w": 3
+   },
+   {
+    "id": "leather_quiver",
+    "w": 4
+   },
+   {
+    "id": "wolf_tooth",
+    "w": 3
+   },
+   {
+    "id": "linen_bolt",
+    "w": 5
+   },
+   {
+    "id": "tanned_hide",
+    "w": 5
+   },
+   {
+    "id": "horse_whistle",
+    "w": 2
+   }
+  ],
+  "smith": [
+   {
+    "id": "iron_ore",
+    "w": 14
+   },
+   {
+    "id": "rusted_scrap",
+    "w": 8
+   },
+   {
+    "id": "iron_sword",
+    "w": 8
+   },
+   {
+    "id": "round_shield",
+    "w": 6
+   },
+   {
+    "id": "kite_shield",
+    "w": 3
+   },
+   {
+    "id": "mail_hauberk",
+    "w": 3
+   },
+   {
+    "id": "mail_coif",
+    "w": 4
+   },
+   {
+    "id": "pitted_claymore",
+    "w": 3
+   },
+   {
+    "id": "iron_knuckles",
+    "w": 5
+   },
+   {
+    "id": "squire_kettle",
+    "w": 3
+   },
+   {
+    "id": "squire_gambeson",
+    "w": 3
+   },
+   {
+    "id": "silver_ingot",
+    "w": 2
+   },
+   {
+    "id": "butchers_knife",
+    "w": 5
+   },
+   {
+    "id": "firepot",
+    "w": 3
+   }
+  ],
+  "chapel": [
+   {
+    "id": "holy_water",
+    "w": 14
+   },
+   {
+    "id": "saint_medal",
+    "w": 3
+   },
+   {
+    "id": "priest_vestments",
+    "w": 3
+   },
+   {
+    "id": "priest_circlet",
+    "w": 3
+   },
+   {
+    "id": "chapel_handbell",
+    "w": 3
+   },
+   {
+    "id": "litany_of_dawn",
+    "w": 1
+   },
+   {
+    "id": "mp_potion",
+    "w": 5
+   },
+   {
+    "id": "hp_potion",
+    "w": 6
+   },
+   {
+    "id": "purging_draught",
+    "w": 4
+   },
+   {
+    "id": "tome_mending",
+    "w": 2
+   },
+   {
+    "id": "shepherds_crook",
+    "w": 2
+   },
+   {
+    "id": "chapel_cellar_key",
+    "w": 2
+   },
+   {
+    "id": "linen_bolt",
+    "w": 5
+   }
+  ],
+  "house": [
+   {
+    "id": "minor_hp_potion",
+    "w": 12
+   },
+   {
+    "id": "linen_bolt",
+    "w": 8
+   },
+   {
+    "id": "patched_tunic",
+    "w": 6
+   },
+   {
+    "id": "worn_trousers",
+    "w": 6
+   },
+   {
+    "id": "worn_boots",
+    "w": 5
+   },
+   {
+    "id": "lockpick_set",
+    "w": 3
+   },
+   {
+    "id": "oil_flask",
+    "w": 5
+   },
+   {
+    "id": "pitch_torch",
+    "w": 6
+   },
+   {
+    "id": "tin_signet",
+    "w": 3
+   },
+   {
+    "id": "apprentice_primer",
+    "w": 2
+   },
+   {
+    "id": "butchers_knife",
+    "w": 5
+   },
+   {
+    "id": "frayed_cape",
+    "w": 4
+   }
+  ],
+  "tavern": [
+   {
+    "id": "minor_hp_potion",
+    "w": 10
+   },
+   {
+    "id": "hp_potion",
+    "w": 8
+   },
+   {
+    "id": "stamina_tonic",
+    "w": 8
+   },
+   {
+    "id": "swiftfoot_tonic",
+    "w": 3
+   },
+   {
+    "id": "butchers_knife",
+    "w": 5
+   },
+   {
+    "id": "straw_hat",
+    "w": 4
+   },
+   {
+    "id": "smoke_bomb",
+    "w": 4
+   },
+   {
+    "id": "flash_powder",
+    "w": 3
+   },
+   {
+    "id": "lockpick_set",
+    "w": 3
+   },
+   {
+    "id": "cutpurse_stiletto",
+    "w": 2
+   },
+   {
+    "id": "traveler_hood",
+    "w": 3
+   },
+   {
+    "id": "hunter_coat",
+    "w": 2
+   },
+   {
+    "id": "hunter_boots",
+    "w": 2
+   },
+   {
+    "id": "tome_whirlwind",
+    "w": 1
+   }
+  ],
+  "apothecary": [
+   {
+    "id": "minor_hp_potion",
+    "w": 12
+   },
+   {
+    "id": "hp_potion",
+    "w": 10
+   },
+   {
+    "id": "grand_hp_potion",
+    "w": 2
+   },
+   {
+    "id": "minor_mp_potion",
+    "w": 8
+   },
+   {
+    "id": "mp_potion",
+    "w": 5
+   },
+   {
+    "id": "stamina_tonic",
+    "w": 6
+   },
+   {
+    "id": "antidote_tincture",
+    "w": 8
+   },
+   {
+    "id": "purging_draught",
+    "w": 4
+   },
+   {
+    "id": "ironhide_tonic",
+    "w": 3
+   },
+   {
+    "id": "swiftfoot_tonic",
+    "w": 3
+   },
+   {
+    "id": "holy_water",
+    "w": 5
+   },
+   {
+    "id": "frost_bomb",
+    "w": 3
+   },
+   {
+    "id": "grave_moss",
+    "w": 8
+   },
+   {
+    "id": "witch_robe",
+    "w": 1
+   },
+   {
+    "id": "witch_hat",
+    "w": 1
+   },
+   {
+    "id": "tome_spark",
+    "w": 1
+   }
+  ],
+  "manor": [
+   {
+    "id": "hp_potion",
+    "w": 8
+   },
+   {
+    "id": "grand_hp_potion",
+    "w": 3
+   },
+   {
+    "id": "mp_potion",
+    "w": 6
+   },
+   {
+    "id": "kite_shield",
+    "w": 3
+   },
+   {
+    "id": "gravesilver_blade",
+    "w": 2
+   },
+   {
+    "id": "rimewood_bow",
+    "w": 2
+   },
+   {
+    "id": "rime_quiver",
+    "w": 2
+   },
+   {
+    "id": "ember_codex",
+    "w": 3
+   },
+   {
+    "id": "stormcaller_folio",
+    "w": 2
+   },
+   {
+    "id": "emberheart_staff",
+    "w": 2
+   },
+   {
+    "id": "wizard_robe",
+    "w": 3
+   },
+   {
+    "id": "squire_gambeson",
+    "w": 3
+   },
+   {
+    "id": "saint_medal",
+    "w": 3
+   },
+   {
+    "id": "cinder_ring",
+    "w": 3
+   },
+   {
+    "id": "winter_locket",
+    "w": 3
+   },
+   {
+    "id": "stormglass_pin",
+    "w": 3
+   },
+   {
+    "id": "manor_gate_key",
+    "w": 2
+   },
+   {
+    "id": "silver_ingot",
+    "w": 4
+   },
+   {
+    "id": "tome_frost_nova",
+    "w": 1
+   },
+   {
+    "id": "tome_volley",
+    "w": 1
+   },
+   {
+    "id": "summon_bell",
+    "w": 1
+   }
+  ],
+  "barn": [
+   {
+    "id": "hemp_rope",
+    "w": 10
+   },
+   {
+    "id": "tanned_hide",
+    "w": 8
+   },
+   {
+    "id": "oil_flask",
+    "w": 8
+   },
+   {
+    "id": "pitch_torch",
+    "w": 8
+   },
+   {
+    "id": "horse_whistle",
+    "w": 3
+   },
+   {
+    "id": "hunting_bow",
+    "w": 4
+   },
+   {
+    "id": "leather_quiver",
+    "w": 5
+   },
+   {
+    "id": "butchers_knife",
+    "w": 5
+   },
+   {
+    "id": "straw_hat",
+    "w": 6
+   },
+   {
+    "id": "firepot",
+    "w": 3
+   },
+   {
+    "id": "minor_hp_potion",
+    "w": 8
+   },
+   {
+    "id": "caltrop_pouch",
+    "w": 3
+   },
+   {
+    "id": "iron_ore",
+    "w": 3
+   }
+  ],
+  "ghoul": [
+   {
+    "id": "ghoul_fang",
+    "w": 12
+   },
+   {
+    "id": "bone_shard",
+    "w": 14
+   },
+   {
+    "id": "grave_dust",
+    "w": 8
+   },
+   {
+    "id": "rusted_scrap",
+    "w": 6
+   },
+   {
+    "id": "minor_hp_potion",
+    "w": 6
+   },
+   {
+    "id": "rusty_sword",
+    "w": 3
+   },
+   {
+    "id": "patched_tunic",
+    "w": 4
+   },
+   {
+    "id": "worn_boots",
+    "w": 3
+   },
+   {
+    "id": "tin_signet",
+    "w": 2
+   },
+   {
+    "id": "grave_moss",
+    "w": 5
+   }
+  ],
+  "revenant": [
+   {
+    "id": "rusted_scrap",
+    "w": 20
+   },
+   {
+    "id": "iron_ore",
+    "w": 8
+   },
+   {
+    "id": "bone_shard",
+    "w": 6
+   },
+   {
+    "id": "mail_hauberk",
+    "w": 3
+   },
+   {
+    "id": "mail_coif",
+    "w": 3
+   },
+   {
+    "id": "iron_sword",
+    "w": 6
+   },
+   {
+    "id": "pitted_claymore",
+    "w": 3
+   },
+   {
+    "id": "round_shield",
+    "w": 3
+   },
+   {
+    "id": "hp_potion",
+    "w": 5
+   },
+   {
+    "id": "gravesilver_blade",
+    "w": 1
+   },
+   {
+    "id": "silver_ingot",
+    "w": 2
+   },
+   {
+    "id": "rusted_greaves",
+    "w": 3
+   },
+   {
+    "id": "rusted_helm",
+    "w": 2
+   },
+   {
+    "id": "headsmans_blade",
+    "w": 1
+   }
+  ],
+  "wraith": [
+   {
+    "id": "wraith_essence",
+    "w": 20
+   },
+   {
+    "id": "grave_dust",
+    "w": 12
+   },
+   {
+    "id": "mp_potion",
+    "w": 8
+   },
+   {
+    "id": "minor_mp_potion",
+    "w": 8
+   },
+   {
+    "id": "bone_totem",
+    "w": 2
+   },
+   {
+    "id": "wisp_lantern",
+    "w": 1
+   },
+   {
+    "id": "wolf_tooth",
+    "w": 3
+   },
+   {
+    "id": "saint_medal",
+    "w": 1
+   },
+   {
+    "id": "witch_hat",
+    "w": 2
+   },
+   {
+    "id": "tome_call_spirit",
+    "w": 1
+   },
+   {
+    "id": "pale_robe",
+    "w": 2
+   },
+   {
+    "id": "nightrunners_fang",
+    "w": 1
+   }
+  ]
+ },
+ "startingLoadouts": {
+  "wanderer_male": [
+   "patched_tunic",
+   "worn_trousers",
+   "worn_boots",
+   "rusty_sword",
+   "wooden_buckler",
+   "minor_hp_potion",
+   "minor_hp_potion"
+  ],
+  "wanderer_female": [
+   "patched_tunic",
+   "worn_trousers",
+   "worn_boots",
+   "rusty_sword",
+   "wooden_buckler",
+   "minor_hp_potion",
+   "minor_hp_potion"
+  ]
+ },
+ "enemyOutfits": {
+  "ghoul": [
+   [
+    "ragged_shirt",
+    "worn_trousers"
+   ],
+   [
+    "burial_shroud"
+   ],
+   [
+    "patched_tunic",
+    "worn_trousers",
+    "sackcloth_hood"
+   ],
+   [
+    "ragged_shirt",
+    "worn_trousers",
+    "sackcloth_hood",
+    "worn_boots"
+   ]
+  ],
+  "revenant": [
+   [
+    "rusted_cuirass",
+    "rusted_greaves",
+    "rusted_helm"
+   ],
+   [
+    "rusted_hauberk",
+    "mail_coif",
+    "rusted_greaves"
+   ],
+   [
+    "rusted_hauberk",
+    "rusted_helm",
+    "frayed_cape"
+   ],
+   [
+    "rusted_cuirass",
+    "squire_kettle",
+    "rusted_greaves",
+    "worn_boots"
+   ]
+  ],
+  "wraith": [
+   [
+    "pale_robe"
+   ],
+   [
+    "pale_robe",
+    "wraith_hood"
+   ],
+   [
+    "tattered_shroud"
+   ],
+   [
+    "tattered_shroud",
+    "wraith_hood"
+   ]
+  ]
+ },
+ "sets": [
+  {
+   "id": "squire",
+   "name": "Squire",
+   "pieces": [
+    "squire_gambeson",
+    "squire_hose",
+    "squire_boots",
+    "squire_kettle"
+   ],
+   "bonus": "2pc: +10% stamina regen. 4pc: blocking costs 20% less stamina."
+  },
+  {
+   "id": "knight_of_the_dawn",
+   "name": "Knight of the Dawn",
+   "pieces": [
+    "dawn_cuirass",
+    "dawn_greaves",
+    "dawn_sabatons",
+    "dawn_gauntlets",
+    "dawn_helm",
+    "dawn_mantle"
+   ],
+   "bonus": "3pc: +20% holy damage. 6pc: dawn aura heals 2 HP/s, undead take holy burn."
+  },
+  {
+   "id": "grave_warden",
+   "name": "Grave-Warden",
+   "pieces": [
+    "warden_coat",
+    "warden_leggings",
+    "warden_boots",
+    "warden_gloves",
+    "warden_bascinet",
+    "warden_cloak"
+   ],
+   "bonus": "3pc: +25% damage vs undead. 6pc: wraith touch no longer curses you."
+  },
+  {
+   "id": "hedge_witch",
+   "name": "Hedge Witch",
+   "pieces": [
+    "witch_robe",
+    "witch_skirt",
+    "witch_boots",
+    "witch_hat"
+   ],
+   "bonus": "2pc: +15% max MP. 4pc: potions also restore 10% MP."
+  },
+  {
+   "id": "nightrunner",
+   "name": "Nightrunner",
+   "pieces": [
+    "night_jerkin",
+    "night_leggings",
+    "night_boots",
+    "night_gloves",
+    "night_hood",
+    "night_cloak"
+   ],
+   "bonus": "3pc: +12% move speed. 6pc: first hit from stealth crits and applies bleeding."
+  }
+ ]
+}

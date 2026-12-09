@@ -1,0 +1,5073 @@
+{
+  "version": 1,
+  "progression": {
+    "start_class": "Wanderer",
+    "start_state": {
+      "level": 1,
+      "sp": 2,
+      "learned": [
+        "wd_first_aid"
+      ],
+      "note": "Everyone starts as a Wanderer with First Aid at level 1 and 2 SP. There are no classes: all trees are open from level 1."
+    },
+    "sp_per_level": 2,
+    "sp_bonus": {
+      "every_n_levels": 5,
+      "amount": 1
+    },
+    "sp_total_at_cap": 44,
+    "level_cap_prototype": 20,
+    "xp_curve": {
+      "formula": "xp_to_next(L) = round(40 * L^1.6 + 60)",
+      "xp_to_next_levels_1_to_20": [
+        100,
+        181,
+        292,
+        428,
+        585,
+        763,
+        960,
+        1174,
+        1405,
+        1652,
+        1915,
+        2192,
+        2483,
+        2788,
+        3107,
+        3438,
+        3782,
+        4138,
+        4507,
+        4887
+      ],
+      "enemy_xp": {
+        "ghoul": 12,
+        "wraith": 22,
+        "revenant": 40,
+        "boss_multiplier": 10
+      }
+    },
+    "stat_points": {
+      "per_level": 2,
+      "attributes": [
+        "might",
+        "mind",
+        "vigor",
+        "agility",
+        "focus"
+      ],
+      "base_value": 5,
+      "cap_prototype": 40,
+      "rule": "All five attributes start at 5. Gain 2 points per level (38 by level 20) and spend them freely. Respec at the village shrine for coin."
+    },
+    "tree_rank_sp_required": {
+      "1": 0,
+      "2": 4,
+      "3": 10
+    },
+    "prereq_min_level": 3,
+    "rules": [
+      "tree_rank N unlocks when SP spent in THAT tree >= tree_rank_sp_required[N].",
+      "A skill with prereq ids also needs each listed skill at level >= prereq_min_level.",
+      "Raising a skill by one level costs unlock.sp_per_level SP, up to level_max.",
+      "weapon_req is 'any' or a list; the skill works if ANY listed type is equipped as main or sub. Learned skills never vanish; unmet weapon_req greys out the slot (actives) or switches off the bonus (passives).",
+      "Passives never take a hotbar slot. shape.duration -1 means permanent while weapon_req is met."
+    ],
+    "skill_level_scaling": {
+      "note": "All skill numbers in this file are LEVEL 1 values. For skill level L multiply by 1 + k*(L-1).",
+      "damage_base_and_ratio_k": 0.1,
+      "heal_amount_k": 0.12,
+      "buff_and_toggle_stat_k": 0.1,
+      "summon_duration_k": 0.1,
+      "status_chance_add_per_level": 5,
+      "status_chance_cap": 100,
+      "mp_cost_k": 0.05,
+      "cooldown_k": 0,
+      "passive_rule": "Passive stat values are PER LEVEL: total = value * skill_level. Fractional caps (summon_cap, trap_cap) are floored."
+    }
+  },
+  "stats": {
+    "attributes": {
+      "might": "+1 ATK per point for sword, greatsword, gauntlet(half). +1% stagger power per point.",
+      "mind": "+1 MATK per point. +3 max MP per point. +0.5 MDEF per point.",
+      "vigor": "+8 max HP per point. +0.5 DEF per point.",
+      "agility": "+0.6% attack speed per point. +2 max stamina per point.",
+      "focus": "+1 ATK per point for bow. +0.3% crit, +0.8% cast speed, +0.4% status chance per point."
+    },
+    "resources": {
+      "max_hp": "120 + 8*(vigor-5) + 6*(level-1)",
+      "max_mp": "60 + 3*(mind-5) + 2*(level-1)",
+      "max_stamina": "100 + 2*(agility-5)"
+    },
+    "atk": {
+      "formula": "weapon_atk + sub_atk + A + 0.5*level",
+      "A_by_main": {
+        "sword": "might",
+        "greatsword": "might",
+        "bow": "focus",
+        "gauntlet": "0.5*might + 0.5*mind",
+        "staff": "0.5*might",
+        "tome": "0.5*might"
+      }
+    },
+    "matk": {
+      "formula": "weapon_matk + sub_matk + mind + 0.5*level"
+    },
+    "def": {
+      "formula": "armor_def + sub_def + 0.5*vigor"
+    },
+    "mdef": {
+      "formula": "armor_mdef + 0.5*mind"
+    },
+    "aspd": {
+      "formula": "interval = base_interval / (1 + aspd_pct/100); aspd_pct = 0.6*(agility-5) + bonuses",
+      "cap_pct": 60
+    },
+    "cspd": {
+      "formula": "cast_time_final = cast_time / (1 + cspd_pct/100); cspd_pct = 0.8*(focus-5) + bonuses",
+      "cap_pct": 60
+    },
+    "crit": {
+      "formula": "crit_pct = 5 + 0.3*(focus-5) + bonuses",
+      "cap_pct": 60,
+      "crit_dmg_pct_base": 150
+    },
+    "damage_formula": {
+      "raw": "damage.base + damage.ratio * S, where S = ATK if scale 'atk', MATK if 'matk', 0.6*ATK + 0.6*MATK if 'both'",
+      "mitigation": "final = raw * 100 / (100 + D * (1 - armor_pierce_pct/100)); D = DEF for 'atk', MDEF for 'matk', average of both for 'both'",
+      "order": "raw -> skill level scaling -> combo tag multipliers -> reaction multipliers -> passives/buffs (additive with each other) -> crit -> mitigation -> family modifiers",
+      "backstab": "Hits landing within 60 degrees of the target's back deal +25% damage (plus backstab_dmg_pct).",
+      "sub_hand_casting": "A skill whose weapon_req is satisfied only by the SUB item (tome or gauntlet in the off hand) deals 85% damage.",
+      "multi_hit": "Beam damage is per tick. Projectile count > 1 deals damage per projectile; one target can be hit by at most 3 projectiles of a single cast."
+    },
+    "weapons_main_starter": {
+      "sword": {
+        "atk": 10,
+        "matk": 3,
+        "basic_interval": 0.5,
+        "basic_ratio": 1.0,
+        "basic_scale": "atk",
+        "mp_on_basic_hit": 4,
+        "two_handed": false,
+        "rmb": "block 40%"
+      },
+      "greatsword": {
+        "atk": 15,
+        "matk": 0,
+        "basic_interval": 0.95,
+        "basic_ratio": 1.7,
+        "basic_scale": "atk",
+        "mp_on_basic_hit": 8,
+        "two_handed": true,
+        "rmb": "block 50%",
+        "heavy": true
+      },
+      "bow": {
+        "atk": 9,
+        "matk": 2,
+        "basic_interval": 0.7,
+        "basic_ratio": 0.9,
+        "basic_scale": "atk",
+        "mp_on_basic_hit": 4,
+        "two_handed": true,
+        "rmb": "aim",
+        "allowed_sub": [
+          "quiver",
+          "none"
+        ]
+      },
+      "staff": {
+        "atk": 3,
+        "matk": 12,
+        "basic_interval": 0.8,
+        "basic_ratio": 0.8,
+        "basic_scale": "matk",
+        "mp_on_basic_hit": 3,
+        "two_handed": true,
+        "rmb": "aim",
+        "note": "basic attack is a short-range neutral bolt"
+      },
+      "tome": {
+        "atk": 2,
+        "matk": 9,
+        "basic_interval": 0.65,
+        "basic_ratio": 0.7,
+        "basic_scale": "matk",
+        "mp_on_basic_hit": 3,
+        "two_handed": false,
+        "rmb": "aim"
+      },
+      "gauntlet": {
+        "atk": 7,
+        "matk": 7,
+        "basic_interval": 0.36,
+        "basic_ratio": 0.6,
+        "basic_scale": "both",
+        "mp_on_basic_hit": 2.5,
+        "two_handed": false,
+        "rmb": "block 40%"
+      }
+    },
+    "weapons_sub_starter": {
+      "shield": {
+        "def": 6,
+        "effect": "RMB block reduces frontal damage by 70%"
+      },
+      "dagger": {
+        "atk": 3,
+        "effect": "every 3rd basic attack adds an off-hand stab for 40% ATK"
+      },
+      "quiver": {
+        "atk": 2,
+        "effect": "bow only; +1 MP per basic hit"
+      },
+      "tome": {
+        "matk": 5,
+        "effect": "enables staff/tome skills at 85% damage"
+      },
+      "gauntlet": {
+        "atk": 3,
+        "matk": 3,
+        "effect": "enables gauntlet skills at 85% damage"
+      },
+      "summon_focus": {
+        "matk": 3,
+        "effect": "enables Conjury summons; summons gain +10% damage"
+      },
+      "none": {
+        "effect": "two-handed mains: +10% basic attack damage"
+      }
+    },
+    "mp": {
+      "passive_regen_per_s": 0.6,
+      "out_of_combat_regen_per_s": 3,
+      "out_of_combat_after_s": 5,
+      "basic_attack_charge": "Each basic attack swing that hits restores the main weapon's mp_on_basic_hit, +1 per extra enemy hit (max +2), plus any mp_on_basic_hit bonuses. This is the main way to refill MP mid-fight: weave basics between skills.",
+      "perfect_dodge_mp": 6,
+      "block_mp": 2,
+      "note": "Skills never refund MP by themselves except via combo 'afterglow' and counter on_success.mp_restore."
+    },
+    "stamina": {
+      "regen_per_s": 20,
+      "regen_delay_s": 0.8,
+      "dodge_cost": 22,
+      "dodge_iframes_s": 0.3,
+      "sprint_cost_per_s": 9,
+      "block_cost": "30% of the damage blocked",
+      "basic_attack_cost": 0,
+      "empty_penalty": "at 0 stamina: no dodge/sprint/block until 25 is regained"
+    },
+    "caps": {
+      "summon_cap_base": 2,
+      "trap_cap_base": 2
+    },
+    "stat_keys": [
+      "atk_pct",
+      "matk_pct",
+      "def_pct",
+      "mdef_pct",
+      "aspd_pct",
+      "cspd_pct",
+      "crit_pct",
+      "crit_dmg_pct",
+      "move_speed_pct",
+      "max_hp_pct",
+      "max_mp_pct",
+      "max_stamina_pct",
+      "hp_regen_per_s",
+      "mp_regen_per_s",
+      "stamina_regen_pct",
+      "mp_on_basic_hit",
+      "mp_on_kill",
+      "dodge_stamina_cost_pct",
+      "dodge_iframes_s",
+      "sprint_stamina_cost_pct",
+      "block_stamina_cost_pct",
+      "block_dmg_reduction_pct",
+      "dmg_taken_pct",
+      "dmg_vs_ghoul_pct",
+      "dmg_vs_revenant_pct",
+      "dmg_vs_wraith_pct",
+      "dmg_vs_boss_pct",
+      "dmg_vs_statused_pct",
+      "backstab_dmg_pct",
+      "stealth",
+      "stealth_strike_dmg_pct",
+      "threat_pct",
+      "status_chance_pct",
+      "status_resist_pct",
+      "element_dmg_holy_pct",
+      "basic_element",
+      "mp_cost_pct",
+      "item_cooldown_pct",
+      "item_potency_pct",
+      "summon_dmg_pct",
+      "summon_hp_pct",
+      "summon_duration_pct",
+      "summon_cap",
+      "trap_dmg_pct",
+      "trap_cap",
+      "chain_window_s",
+      "finisher_dmg_pct",
+      "reaction_dmg_pct",
+      "armor_pierce_pct",
+      "heal_power_pct",
+      "knockback_resist_pct",
+      "projectile_speed_pct",
+      "range_pct"
+    ],
+    "stat_key_notes": {
+      "basic_element": "string: one of the six elements, or 'last_used' = element of the last elemental skill/item used (neutral if none)",
+      "stealth": "1 = enemies lose you beyond 3 m; any damage dealt or taken ends it",
+      "pct_rule": "*_pct keys of the same name add together, then apply once"
+    },
+    "heal_formula": "heal = shape.amount * level scaling * (1 + heal_power_pct/100) + 0.25*MATK. Heals with radius > 0 also heal allies and summons. Heals remove bleeding.",
+    "shape_notes": {
+      "units": "distance m, time s, angle degrees, speed m/s, chance %",
+      "dash": "hit_width 0 = no damage and passes through enemies; negative distance = backward. Damaging dashes pass through enemies and end behind the first one hit.",
+      "aoe_target": "cast_range is the max distance to cursor/locked target.",
+      "counter": "window starts on key press; on a blocked hit the damage field is dealt to the attacker and on_success applies.",
+      "trap": "placed at the caster's feet; triggers on the first enemy entering radius after arm_time.",
+      "buff_area": "centered where cast; affects player, allies and summons. A status listed on heal/buff shapes is applied to allies, on all other shapes to enemies.",
+      "toggle": "press again to end; ends at 0 MP; toggles and passives are not combo steps."
+    },
+    "status_defs": {
+      "wet": {
+        "default_duration": 8,
+        "effect": "Fire damage taken -25%, storm damage taken +25%, burning duration x0.5. Rain keeps it applied to everyone outdoors, including the player."
+      },
+      "oiled": {
+        "default_duration": 10,
+        "effect": "Fire damage taken +30%, move speed -10%. Duration x0.6 in rain."
+      },
+      "burning": {
+        "default_duration": 5,
+        "effect": "Fire damage each second: 4 + 0.15 * source MATK (or ATK if higher). Removes chilled."
+      },
+      "chilled": {
+        "default_duration": 4,
+        "effect": "Move and attack speed -25%."
+      },
+      "frozen": {
+        "default_duration": 2.5,
+        "effect": "Cannot act or phase. Bosses are chilled for double duration instead."
+      },
+      "shocked": {
+        "default_duration": 3,
+        "effect": "0.3 s flinch every 1 s; storm damage taken +15%."
+      },
+      "stunned": {
+        "default_duration": 1,
+        "effect": "Cannot act. Bosses: half duration, then 8 s immunity."
+      },
+      "bleeding": {
+        "default_duration": 5,
+        "max_stacks": 3,
+        "effect": "Neutral damage each second per stack: 3 + 0.10 * source ATK. Ignores DEF."
+      },
+      "blinded": {
+        "default_duration": 4,
+        "effect": "Detection range x0.3 and 50% of its attacks miss."
+      },
+      "slowed": {
+        "default_duration": 4,
+        "effect": "Move speed -40%."
+      },
+      "weakened": {
+        "default_duration": 5,
+        "effect": "Deals -25% damage, takes +15% damage, DEF halved."
+      },
+      "blessed": {
+        "default_duration": 10,
+        "effect": "Ally only: +10% damage dealt, +2 HP/s, basic attacks add 15% as holy. Removes and blocks cursed."
+      },
+      "cursed": {
+        "default_duration": 6,
+        "effect": "No healing or regeneration; holy and shadow damage taken +20%. On the player: healing and MP regen halved instead."
+      }
+    },
+    "enemy_families": {
+      "ghoul": {
+        "hp": 60,
+        "def": 5,
+        "mdef": 5,
+        "xp": 12,
+        "traits": "fast, weak, attacks in packs; no resistances"
+      },
+      "revenant": {
+        "hp": 220,
+        "def": 40,
+        "mdef": 10,
+        "xp": 40,
+        "traits": "armored, slow, hits hard; bleeding chance halved; knockback halved; frozen duration x0.6"
+      },
+      "wraith": {
+        "hp": 90,
+        "def": 0,
+        "mdef": 20,
+        "xp": 22,
+        "traits": "floats and phases: neutral 'atk' damage x0.4 while phasing; immune to bleeding and oiled; holy +50%"
+      },
+      "boss": {
+        "hp_multiplier": 8,
+        "traits": "flag on any family: stun halved with 8 s immunity, frozen becomes chilled, pull and knockback ignored"
+      },
+      "level_scaling": "enemy hp and damage x (1 + 0.20*(enemy_level-1)); def and mdef + 1 per level"
+    },
+    "summons": {
+      "familiar_wisp": {
+        "hp": 40,
+        "attack": "holy projectile, 5 + 0.5*MATK every 1.2 s, range 12",
+        "note": "follows the player; cannot be targeted while the player is in stealth"
+      },
+      "skeleton_squire": {
+        "hp": 110,
+        "attack": "melee, 6 + 0.5*MATK every 1.4 s",
+        "note": "taunts enemies within 5 m every 6 s; blocks 40% frontal damage"
+      },
+      "spirit_wolf": {
+        "hp": 70,
+        "attack": "melee, 7 + 0.6*MATK (or ATK if higher) every 0.8 s, 30% bleeding 4 s",
+        "note": "fast; leaps to the player's last target"
+      },
+      "totem_ward": {
+        "hp": 80,
+        "attack": "none",
+        "note": "stationary; pulse every 2 s in 5 m: slowed 2.5 s on enemies, +2 MP to the player"
+      }
+    }
+  },
+  "trees": [
+    {
+      "id": "wanderer",
+      "name": "Wanderer",
+      "fantasy": "The road teaches everyone the same first lessons: keep moving, patch yourself up, carry a light.",
+      "weapon_bound": [],
+      "skills": [
+        {
+          "id": "wd_nimble_roll",
+          "name": "Nimble Roll",
+          "type": "passive",
+          "desc": "Dodge-roll costs less stamina and its invulnerable window grows slightly.",
+          "icon_hint": "boot_roll",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "dodge_stamina_cost_pct": -5,
+              "dodge_iframes_s": 0.02
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "wd_first_aid",
+          "name": "First Aid",
+          "type": "active",
+          "desc": "Wrap your wounds: heals over 3 seconds. Taking a hit stops the bandaging.",
+          "icon_hint": "bandage",
+          "shape": {
+            "type": "heal",
+            "amount": 28,
+            "radius": 0
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 15,
+          "cooldown": 20,
+          "cast_time": 1.2,
+          "combo_tags": [
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "bandage"
+        },
+        {
+          "id": "wd_long_road",
+          "name": "Long Road",
+          "type": "passive",
+          "desc": "Sprinting drains less stamina and stamina recovers faster.",
+          "icon_hint": "boot_wing",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "sprint_stamina_cost_pct": -6,
+              "stamina_regen_pct": 4
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "wd_shoulder_rush",
+          "name": "Shoulder Rush",
+          "type": "active",
+          "desc": "Charge until you hit someone, then bowl them over: the first enemy is knocked down and shoved back.",
+          "icon_hint": "shoulder",
+          "shape": {
+            "type": "dash",
+            "distance": 4,
+            "hit_width": 1.2
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 8,
+            "scale": "atk",
+            "ratio": 0.6,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 2,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 18,
+          "cooldown": 6,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "tackle"
+        },
+        {
+          "id": "wd_flung_stone",
+          "name": "Flung Stone",
+          "type": "active",
+          "desc": "A skipping stone that stuns the first enemy and ricochets to up to 2 more nearby.",
+          "icon_hint": "stone",
+          "shape": {
+            "type": "projectile",
+            "speed": 22,
+            "range": 16,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0.3,
+            "homing": 0
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 5,
+            "scale": "both",
+            "ratio": 0.4,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 20,
+              "duration": 0.6,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 8,
+          "cooldown": 4,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "ricochet",
+          "look": "stone"
+        },
+        {
+          "id": "wd_pack_rat",
+          "name": "Pack Rat",
+          "type": "passive",
+          "desc": "Hotbar items recharge faster and hit or heal harder.",
+          "icon_hint": "satchel",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "item_cooldown_pct": -5,
+              "item_potency_pct": 5
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "wd_steady_breath",
+          "name": "Steady Breath",
+          "type": "active",
+          "desc": "Catch your breath: stamina and MP recover much faster for a short time.",
+          "icon_hint": "breath",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "stamina_regen_pct": 60,
+              "mp_regen_per_s": 2
+            },
+            "duration": 8
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 25,
+          "cast_time": 0,
+          "combo_tags": [
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "wd_road_hardened",
+          "name": "Road-Hardened",
+          "type": "passive",
+          "desc": "More max HP and better resistance to harmful statuses.",
+          "icon_hint": "heart_scar",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "max_hp_pct": 3,
+              "status_resist_pct": 4
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "wd_lantern_vigil",
+          "name": "Lantern Vigil",
+          "type": "active",
+          "desc": "Raise your lantern: wraiths near you are easier to hurt and you resist the dark. Drains MP.",
+          "icon_hint": "lantern",
+          "shape": {
+            "type": "toggle",
+            "stats": {
+              "dmg_vs_wraith_pct": 12,
+              "status_resist_pct": 10
+            },
+            "mp_drain": 1.5
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 3,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "fantasy": "Knightly swordplay: clean arcs, committed thrusts and one decisive finishing blow.",
+      "weapon_bound": [
+        "sword",
+        "greatsword"
+      ],
+      "skills": [
+        {
+          "id": "bl_crescent_cut",
+          "name": "Crescent Cut",
+          "type": "active",
+          "desc": "A wide cut. Enemies caught by the very tip of the blade take +60% damage and bleed.",
+          "icon_hint": "sword_arc",
+          "shape": {
+            "type": "melee_arc",
+            "range": 2.4,
+            "angle": 120
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 12,
+            "scale": "atk",
+            "ratio": 1.1,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 8,
+          "stamina_cost": 0,
+          "cooldown": 3,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "sweetspot"
+        },
+        {
+          "id": "bl_piercing_lunge",
+          "name": "Piercing Lunge",
+          "type": "active",
+          "desc": "Lunge straight through the enemy line and come out behind it, cutting everyone you pass.",
+          "icon_hint": "sword_thrust",
+          "shape": {
+            "type": "thrust",
+            "range": 4.5,
+            "width": 1.0
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "atk",
+            "ratio": 1.3,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "bleeding",
+              "chance": 35,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 5,
+          "cast_time": 0,
+          "combo_tags": [
+            "quick",
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "passthrough"
+        },
+        {
+          "id": "bl_edge_mastery",
+          "name": "Edge Mastery",
+          "type": "passive",
+          "desc": "Raises attack while a sword or greatsword is in hand.",
+          "icon_hint": "sword_star",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "atk_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bl_keen_edge",
+          "name": "Keen Edge",
+          "type": "passive",
+          "desc": "Sharper instincts with any weapon: more critical chance and critical damage.",
+          "icon_hint": "edge_glint",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "crit_pct": 2,
+              "crit_dmg_pct": 4
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bl_blade_parry",
+          "name": "Blade Parry",
+          "type": "active",
+          "desc": "Raise your blade. If struck in time, answer with a circular riposte that hits everything around you.",
+          "icon_hint": "sword_cross",
+          "shape": {
+            "type": "counter",
+            "window": 0.35,
+            "on_success": {
+              "stagger_duration": 1.0,
+              "mp_restore": 8
+            }
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 18,
+            "scale": "atk",
+            "ratio": 1.5,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 15,
+          "cooldown": 6,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "riposte_sweep"
+        },
+        {
+          "id": "bl_iron_whirl",
+          "name": "Iron Whirl",
+          "type": "active",
+          "desc": "Spin for over a second, dragging nearby enemies into the blades. You can keep moving while spinning.",
+          "icon_hint": "sword_spin",
+          "shape": {
+            "type": "aoe_self",
+            "radius": 2.8
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 16,
+            "scale": "atk",
+            "ratio": 1.2,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 1.5,
+          "pull": 0,
+          "mp_cost": 16,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "echo",
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "bl_crescent_cut"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "vortex"
+        },
+        {
+          "id": "bl_skyward_sever",
+          "name": "Skyward Sever",
+          "type": "active",
+          "desc": "An upward cut that throws enemies into the air. Airborne enemies are helpless and take +30% damage.",
+          "icon_hint": "sword_up",
+          "shape": {
+            "type": "melee_arc",
+            "range": 2.6,
+            "angle": 70
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 20,
+            "scale": "atk",
+            "ratio": 1.6,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 40,
+              "duration": 1.0,
+              "stacks": 1
+            }
+          ],
+          "knockback": 1,
+          "pull": 0,
+          "mp_cost": 18,
+          "stamina_cost": 0,
+          "cooldown": 9,
+          "cast_time": 0,
+          "combo_tags": [
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "bl_piercing_lunge"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "launch"
+        },
+        {
+          "id": "bl_headsmans_fall",
+          "name": "Headsman's Fall",
+          "type": "active",
+          "desc": "A falling chop. Double damage to enemies below half health; kills outright under 15%. Killing refunds the cooldown.",
+          "icon_hint": "sword_down",
+          "shape": {
+            "type": "melee_arc",
+            "range": 3.0,
+            "angle": 70
+          },
+          "weapon_req": [
+            "sword",
+            "greatsword"
+          ],
+          "damage": {
+            "base": 30,
+            "scale": "atk",
+            "ratio": 2.2,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 2.5,
+          "pull": 0,
+          "mp_cost": 28,
+          "stamina_cost": 0,
+          "cooldown": 14,
+          "cast_time": 0.6,
+          "combo_tags": [
+            "finisher"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "bl_skyward_sever"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "execute"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "fantasy": "The shield wall of one: stop the blow, punish the opening, keep others standing.",
+      "weapon_bound": [
+        "shield"
+      ],
+      "skills": [
+        {
+          "id": "gd_shield_bash",
+          "name": "Shield Bash",
+          "type": "active",
+          "desc": "Bash an enemy 4 m back. If it crashes into another enemy or a wall, both are stunned.",
+          "icon_hint": "shield_hit",
+          "shape": {
+            "type": "thrust",
+            "range": 1.8,
+            "width": 1.2
+          },
+          "weapon_req": [
+            "shield"
+          ],
+          "damage": {
+            "base": 8,
+            "scale": "atk",
+            "ratio": 0.8,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 50,
+              "duration": 1.2,
+              "stacks": 1
+            }
+          ],
+          "knockback": 1,
+          "pull": 0,
+          "mp_cost": 6,
+          "stamina_cost": 15,
+          "cooldown": 7,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "slam_back"
+        },
+        {
+          "id": "gd_bulwark",
+          "name": "Bulwark",
+          "type": "passive",
+          "desc": "Blocking with a shield stops more damage and costs less stamina.",
+          "icon_hint": "shield_plus",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "block_dmg_reduction_pct": 4,
+              "block_stamina_cost_pct": -5
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "shield"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "gd_iron_skin",
+          "name": "Iron Skin",
+          "type": "passive",
+          "desc": "Raises defense no matter what you carry.",
+          "icon_hint": "plate",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "def_pct": 4
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "gd_challenge",
+          "name": "Challenge",
+          "type": "active",
+          "desc": "A challenge that yanks enemies within 7 m toward you and makes them fight only you.",
+          "icon_hint": "horn",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "threat_pct": 300,
+              "def_pct": 15
+            },
+            "duration": 6
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 14,
+          "cast_time": 0,
+          "combo_tags": [
+            "ward",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "taunt_pull"
+        },
+        {
+          "id": "gd_mirror_guard",
+          "name": "Mirror Guard",
+          "type": "active",
+          "desc": "Brace your shield. A blow caught in time is turned back on the attacker at double strength.",
+          "icon_hint": "shield_shine",
+          "shape": {
+            "type": "counter",
+            "window": 0.3,
+            "on_success": {
+              "stagger_duration": 1.5,
+              "mp_restore": 6
+            }
+          },
+          "weapon_req": [
+            "shield"
+          ],
+          "damage": {
+            "base": 10,
+            "scale": "atk",
+            "ratio": 1.0,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 12,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "gd_shield_bash"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "reflect"
+        },
+        {
+          "id": "gd_bulwark_charge",
+          "name": "Bulwark Charge",
+          "type": "active",
+          "desc": "Charge behind your shield, carrying every enemy in your path to the end, then stunning them.",
+          "icon_hint": "shield_dash",
+          "shape": {
+            "type": "dash",
+            "distance": 6,
+            "hit_width": 1.6
+          },
+          "weapon_req": [
+            "shield"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "atk",
+            "ratio": 1.0,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 30,
+              "duration": 0.8,
+              "stacks": 1
+            }
+          ],
+          "knockback": 3,
+          "pull": 0,
+          "mp_cost": 12,
+          "stamina_cost": 20,
+          "cooldown": 10,
+          "cast_time": 0,
+          "combo_tags": [
+            "ward",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "gd_shield_bash"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "bulldoze"
+        },
+        {
+          "id": "gd_rampart_stance",
+          "name": "Rampart Stance",
+          "type": "active",
+          "desc": "Plant your feet: much higher defense and no knockback, but you move slowly. Drains MP.",
+          "icon_hint": "shield_wall",
+          "shape": {
+            "type": "toggle",
+            "stats": {
+              "def_pct": 30,
+              "knockback_resist_pct": 100,
+              "move_speed_pct": -25
+            },
+            "mp_drain": 2
+          },
+          "weapon_req": [
+            "shield"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 3,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 2
+          }
+        },
+        {
+          "id": "gd_lantern_aegis",
+          "name": "Lantern Aegis",
+          "type": "active",
+          "desc": "Plant a dome of lantern light: inside it you take less damage and enemies are slowed.",
+          "icon_hint": "shield_halo",
+          "shape": {
+            "type": "buff_area",
+            "radius": 5,
+            "stats": {
+              "dmg_taken_pct": -25
+            },
+            "duration": 6
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 24,
+          "stamina_cost": 0,
+          "cooldown": 30,
+          "cast_time": 0,
+          "combo_tags": [
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "gd_challenge"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "aegis_dome"
+        }
+      ]
+    },
+    {
+      "id": "shot",
+      "name": "Shot",
+      "fantasy": "Archery from the tree line: mark the target, control the ground, loose the one arrow that matters.",
+      "weapon_bound": [
+        "bow"
+      ],
+      "skills": [
+        {
+          "id": "sh_marked_shot",
+          "name": "Marked Shot",
+          "type": "active",
+          "desc": "Hold to draw longer: damage grows up to +150% over 1.2 s; a full draw pierces.",
+          "icon_hint": "arrow",
+          "shape": {
+            "type": "projectile",
+            "speed": 34,
+            "range": 26,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "atk",
+            "ratio": 1.3,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 8,
+          "stamina_cost": 0,
+          "cooldown": 3,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "charged",
+          "look": "arrow"
+        },
+        {
+          "id": "sh_fan_volley",
+          "name": "Fan Volley",
+          "type": "active",
+          "desc": "Five arrows in a fan. The closer the target, the harder they hit and the further they knock back.",
+          "icon_hint": "arrow_fan",
+          "shape": {
+            "type": "projectile",
+            "speed": 30,
+            "range": 16,
+            "pierce": 0,
+            "count": 5,
+            "spread": 40,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 7,
+            "scale": "atk",
+            "ratio": 0.55,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 7,
+          "cast_time": 0,
+          "combo_tags": [
+            "echo"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "pointblank",
+          "look": "arrow"
+        },
+        {
+          "id": "sh_eagle_eye",
+          "name": "Eagle Eye",
+          "type": "passive",
+          "desc": "Bow shots fly farther and crit more often. A quiver also adds MP per basic hit.",
+          "icon_hint": "eye",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "range_pct": 4,
+              "crit_pct": 2
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "bow",
+            "quiver"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "sh_pinning_arrow",
+          "name": "Pinning Arrow",
+          "type": "active",
+          "desc": "Pins the target to the ground and stitches nearby enemies to it: all are rooted.",
+          "icon_hint": "arrow_pin",
+          "shape": {
+            "type": "projectile",
+            "speed": 32,
+            "range": 22,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 10,
+            "scale": "atk",
+            "ratio": 0.9,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "slowed",
+              "chance": 100,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup",
+            "quick"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "pin",
+          "look": "arrow"
+        },
+        {
+          "id": "sh_hunters_calm",
+          "name": "Hunter's Calm",
+          "type": "passive",
+          "desc": "Arrows, spells and thrown items all fly faster and crit harder.",
+          "icon_hint": "feather",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "crit_dmg_pct": 5,
+              "projectile_speed_pct": 4
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "sh_vault",
+          "name": "Vault",
+          "type": "active",
+          "desc": "Backflip away, scattering caltrops where you stood that slow and bleed.",
+          "icon_hint": "leap_back",
+          "shape": {
+            "type": "dash",
+            "distance": -4.5,
+            "hit_width": 0
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 14,
+          "cooldown": 7,
+          "cast_time": 0,
+          "combo_tags": [
+            "quick",
+            "flow",
+            "ghost"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "vault_caltrops"
+        },
+        {
+          "id": "sh_arrowfall",
+          "name": "Arrowfall",
+          "type": "active",
+          "desc": "Arrows keep falling on the area for 3 seconds, slowing everything inside.",
+          "icon_hint": "arrow_rain",
+          "shape": {
+            "type": "aoe_target",
+            "radius": 3.5,
+            "delay": 0.5,
+            "cast_range": 18
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 22,
+            "scale": "atk",
+            "ratio": 1.5,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 22,
+          "stamina_cost": 0,
+          "cooldown": 12,
+          "cast_time": 0.4,
+          "combo_tags": [
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "sh_fan_volley"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "rain"
+        },
+        {
+          "id": "sh_lancing_bolt",
+          "name": "Lancing Bolt",
+          "type": "active",
+          "desc": "A bolt that punches through enemies, hitting each next one 35% harder.",
+          "icon_hint": "arrow_pierce",
+          "shape": {
+            "type": "projectile",
+            "speed": 40,
+            "range": 28,
+            "pierce": 4,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 20,
+            "scale": "atk",
+            "ratio": 1.7,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 18,
+          "stamina_cost": 0,
+          "cooldown": 9,
+          "cast_time": 0.5,
+          "combo_tags": [
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "sh_marked_shot"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "growing_pierce",
+          "look": "arrow"
+        },
+        {
+          "id": "sh_comet_arrow",
+          "name": "Comet Arrow",
+          "type": "active",
+          "desc": "The arrow lodges in the first enemy, drags everything around it inward, then explodes.",
+          "icon_hint": "arrow_comet",
+          "shape": {
+            "type": "projectile",
+            "speed": 46,
+            "range": 32,
+            "pierce": 1,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "bow"
+          ],
+          "damage": {
+            "base": 34,
+            "scale": "atk",
+            "ratio": 2.4,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 3,
+          "pull": 0,
+          "mp_cost": 30,
+          "stamina_cost": 0,
+          "cooldown": 15,
+          "cast_time": 0.7,
+          "combo_tags": [
+            "finisher"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "sh_lancing_bolt"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "implode",
+          "look": "arrow"
+        }
+      ]
+    },
+    {
+      "id": "arcana",
+      "name": "Arcana",
+      "fantasy": "Wizardry of fire, frost and storm. Spells lend their element to whatever you do next.",
+      "weapon_bound": [
+        "staff",
+        "tome"
+      ],
+      "skills": [
+        {
+          "id": "ar_ember_dart",
+          "name": "Ember Dart",
+          "type": "active",
+          "desc": "A quick dart that adds Heat. The third Heat on a target detonates a fire burst.",
+          "icon_hint": "flame_dart",
+          "shape": {
+            "type": "projectile",
+            "speed": 26,
+            "range": 20,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "matk",
+            "ratio": 1.2,
+            "element": "fire"
+          },
+          "status": [
+            {
+              "id": "burning",
+              "chance": 30,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 8,
+          "stamina_cost": 0,
+          "cooldown": 1.5,
+          "cast_time": 0.3,
+          "combo_tags": [
+            "opener",
+            "imbue"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "heat_stack",
+          "look": "bolt"
+        },
+        {
+          "id": "ar_rime_lance",
+          "name": "Rime Lance",
+          "type": "active",
+          "desc": "An ice lance that shatters on impact into 3 shards spraying behind the target.",
+          "icon_hint": "ice_lance",
+          "shape": {
+            "type": "projectile",
+            "speed": 24,
+            "range": 20,
+            "pierce": 1,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 13,
+            "scale": "matk",
+            "ratio": 1.1,
+            "element": "frost"
+          },
+          "status": [
+            {
+              "id": "chilled",
+              "chance": 100,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 4,
+          "cast_time": 0.3,
+          "combo_tags": [
+            "imbue",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "split",
+          "look": "lance"
+        },
+        {
+          "id": "ar_open_mind",
+          "name": "Open Mind",
+          "type": "passive",
+          "desc": "More max MP and faster MP recovery for any build.",
+          "icon_hint": "mind_eye",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "max_mp_pct": 4,
+              "mp_regen_per_s": 0.2
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "ar_spell_focus",
+          "name": "Spell Focus",
+          "type": "passive",
+          "desc": "Raises magic attack and casting speed while holding a staff or tome.",
+          "icon_hint": "staff_star",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "matk_pct": 3,
+              "cspd_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "ar_fade_step",
+          "name": "Fade Step",
+          "type": "active",
+          "desc": "Blink to the cursor instantly, leaving a frost decoy that bursts and chills.",
+          "icon_hint": "blink",
+          "shape": {
+            "type": "aoe_target",
+            "distance": 6,
+            "hit_width": 0,
+            "radius": 1.2,
+            "cast_range": 7,
+            "delay": 0
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 12,
+          "stamina_cost": 0,
+          "cooldown": 9,
+          "cast_time": 0,
+          "combo_tags": [
+            "quick",
+            "flow",
+            "ghost"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "blink_decoy"
+        },
+        {
+          "id": "ar_spellbrand",
+          "name": "Spellbrand",
+          "type": "active",
+          "desc": "Your basic attacks take the element of the last spell or item you used.",
+          "icon_hint": "rune_blade",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "basic_element": "last_used",
+              "status_chance_pct": 10
+            },
+            "duration": 12
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 20,
+          "cast_time": 0,
+          "combo_tags": [
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "ar_storm_lash",
+          "name": "Storm Lash",
+          "type": "active",
+          "desc": "Lightning that leaps between up to 5 enemies, striking wet ones even harder.",
+          "icon_hint": "lightning_beam",
+          "shape": {
+            "type": "projectile",
+            "length": 9,
+            "width": 0.8,
+            "duration": 1.2,
+            "tick": 0.3,
+            "range": 10,
+            "speed": 60,
+            "count": 1,
+            "spread": 0,
+            "pierce": 0
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 4,
+            "scale": "matk",
+            "ratio": 0.4,
+            "element": "storm"
+          },
+          "status": [
+            {
+              "id": "shocked",
+              "chance": 15,
+              "duration": 3,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 16,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "imbue",
+            "echo"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "chain"
+        },
+        {
+          "id": "ar_pyre_bloom",
+          "name": "Pyre Bloom",
+          "type": "active",
+          "desc": "Ignite the ground: the fire spreads outward for 4 seconds, burning anything inside.",
+          "icon_hint": "fire_bloom",
+          "shape": {
+            "type": "aoe_target",
+            "radius": 3,
+            "delay": 0.7,
+            "cast_range": 14
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 26,
+            "scale": "matk",
+            "ratio": 1.8,
+            "element": "fire"
+          },
+          "status": [
+            {
+              "id": "burning",
+              "chance": 60,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 24,
+          "stamina_cost": 0,
+          "cooldown": 11,
+          "cast_time": 0.6,
+          "combo_tags": [
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "ar_ember_dart"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "spreading_fire"
+        },
+        {
+          "id": "ar_winters_grasp",
+          "name": "Winter's Grasp",
+          "type": "active",
+          "desc": "A ring of frost rolls outward from you, freezing enemies as it passes.",
+          "icon_hint": "ice_ring",
+          "shape": {
+            "type": "aoe_self",
+            "radius": 6
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "matk",
+            "ratio": 1.0,
+            "element": "frost"
+          },
+          "status": [
+            {
+              "id": "frozen",
+              "chance": 50,
+              "duration": 2.5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 22,
+          "stamina_cost": 0,
+          "cooldown": 14,
+          "cast_time": 0.4,
+          "combo_tags": [
+            "setup",
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "ar_rime_lance"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "nova_ring"
+        },
+        {
+          "id": "ar_thunder_verdict",
+          "name": "Thunder Verdict",
+          "type": "active",
+          "desc": "Call a storm: bolts strike enemies in the area one after another, the last one stunning.",
+          "icon_hint": "lightning_strike",
+          "shape": {
+            "type": "aoe_target",
+            "radius": 5,
+            "delay": 0.4,
+            "cast_range": 16
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 36,
+            "scale": "matk",
+            "ratio": 2.4,
+            "element": "storm"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 40,
+              "duration": 1.5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 34,
+          "stamina_cost": 0,
+          "cooldown": 18,
+          "cast_time": 0.9,
+          "combo_tags": [
+            "finisher"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "ar_storm_lash"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "storm_call"
+        }
+      ]
+    },
+    {
+      "id": "faith",
+      "name": "Faith",
+      "fantasy": "Lantern-light against the dark: mend the living, bless the brave, burn the restless dead.",
+      "weapon_bound": [
+        "staff",
+        "tome"
+      ],
+      "skills": [
+        {
+          "id": "fa_mending_light",
+          "name": "Mending Light",
+          "type": "active",
+          "desc": "A pulse of light that heals you and your allies and sears the undead around you.",
+          "icon_hint": "heal_hands",
+          "shape": {
+            "type": "heal",
+            "amount": 30,
+            "radius": 4
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 16,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0.6,
+          "combo_tags": [
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "radiant_pulse"
+        },
+        {
+          "id": "fa_sunlance",
+          "name": "Sunlance",
+          "type": "active",
+          "desc": "A spear of light that flies out and returns, striking on both passes and blinding.",
+          "icon_hint": "sun_bolt",
+          "shape": {
+            "type": "projectile",
+            "speed": 28,
+            "range": 22,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 13,
+            "scale": "matk",
+            "ratio": 1.2,
+            "element": "holy"
+          },
+          "status": [
+            {
+              "id": "blinded",
+              "chance": 25,
+              "duration": 3,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 9,
+          "stamina_cost": 0,
+          "cooldown": 2,
+          "cast_time": 0.3,
+          "combo_tags": [
+            "opener",
+            "imbue"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "boomerang",
+          "look": "spear"
+        },
+        {
+          "id": "fa_benediction",
+          "name": "Benediction",
+          "type": "active",
+          "desc": "Bless yourself and allies: more damage, holy basic attacks, and curses are lifted.",
+          "icon_hint": "blessing",
+          "shape": {
+            "type": "buff_area",
+            "radius": 5,
+            "stats": {
+              "atk_pct": 8,
+              "matk_pct": 8
+            },
+            "duration": 10
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [
+            {
+              "id": "blessed",
+              "chance": 100,
+              "duration": 10,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 18,
+          "stamina_cost": 0,
+          "cooldown": 25,
+          "cast_time": 0.5,
+          "combo_tags": [
+            "setup",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "fa_devotion",
+          "name": "Devotion",
+          "type": "passive",
+          "desc": "Stronger healing and holy damage for any build.",
+          "icon_hint": "candle",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "heal_power_pct": 6,
+              "element_dmg_holy_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "fa_lantern_soul",
+          "name": "Lantern Soul",
+          "type": "passive",
+          "desc": "Extra damage to wraiths and better resistance to harmful statuses.",
+          "icon_hint": "lantern_heart",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "dmg_vs_wraith_pct": 5,
+              "status_resist_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "fa_purge",
+          "name": "Purge",
+          "type": "active",
+          "desc": "Cleanse your ailments and blast every nearby enemy away from you.",
+          "icon_hint": "holy_ring",
+          "shape": {
+            "type": "aoe_self",
+            "radius": 3.5
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 10,
+            "scale": "both",
+            "ratio": 0.9,
+            "element": "holy"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 10,
+          "cast_time": 0,
+          "combo_tags": [
+            "rewind",
+            "echo"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "repel"
+        },
+        {
+          "id": "fa_consecrate_arms",
+          "name": "Consecrate Arms",
+          "type": "active",
+          "desc": "Bless your weapon: basic attacks deal holy damage and hit wraiths harder.",
+          "icon_hint": "holy_sword",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "basic_element": "holy",
+              "dmg_vs_wraith_pct": 15
+            },
+            "duration": 15
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 22,
+          "cast_time": 0,
+          "combo_tags": [
+            "imbue",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "fa_benediction"
+            ],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "fa_hallowed_ground",
+          "name": "Hallowed Ground",
+          "type": "active",
+          "desc": "Hallow the ground at your feet: allies inside regenerate and take less damage.",
+          "icon_hint": "holy_floor",
+          "shape": {
+            "type": "buff_area",
+            "radius": 4,
+            "stats": {
+              "hp_regen_per_s": 4,
+              "dmg_taken_pct": -10
+            },
+            "duration": 8
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 22,
+          "stamina_cost": 0,
+          "cooldown": 24,
+          "cast_time": 0.6,
+          "combo_tags": [
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "fa_mending_light"
+            ],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "fa_dawn_verdict",
+          "name": "Dawn Verdict",
+          "type": "active",
+          "desc": "Channel a beam of dawn that follows your cursor.",
+          "icon_hint": "holy_beam",
+          "shape": {
+            "type": "beam",
+            "length": 12,
+            "width": 1.4,
+            "duration": 1.5,
+            "tick": 0.25
+          },
+          "weapon_req": [
+            "staff",
+            "tome"
+          ],
+          "damage": {
+            "base": 6,
+            "scale": "matk",
+            "ratio": 0.5,
+            "element": "holy"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 32,
+          "stamina_cost": 0,
+          "cooldown": 18,
+          "cast_time": 0.7,
+          "combo_tags": [
+            "finisher"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "fa_sunlance"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "steer_beam"
+        }
+      ]
+    },
+    {
+      "id": "martial",
+      "name": "Martial",
+      "fantasy": "Spell-forged gauntlets: fast hands, storm in the palm, and chains that never stop.",
+      "weapon_bound": [
+        "gauntlet"
+      ],
+      "skills": [
+        {
+          "id": "ma_twin_jab",
+          "name": "Twin Jab",
+          "type": "active",
+          "desc": "Two lightning-fast jabs. Land both and the cooldown resets.",
+          "icon_hint": "fist_double",
+          "shape": {
+            "type": "melee_arc",
+            "range": 1.6,
+            "angle": 60
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": {
+            "base": 9,
+            "scale": "both",
+            "ratio": 0.9,
+            "element": "neutral"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 5,
+          "stamina_cost": 0,
+          "cooldown": 1.5,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "quick",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "double_tap"
+        },
+        {
+          "id": "ma_thunder_palm",
+          "name": "Thunder Palm",
+          "type": "active",
+          "desc": "A palm strike that blasts the enemy away like a cannonball, shocking whatever it crashes into.",
+          "icon_hint": "palm_spark",
+          "shape": {
+            "type": "thrust",
+            "range": 2.0,
+            "width": 1.0
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": {
+            "base": 12,
+            "scale": "both",
+            "ratio": 1.0,
+            "element": "storm"
+          },
+          "status": [
+            {
+              "id": "shocked",
+              "chance": 40,
+              "duration": 3,
+              "stacks": 1
+            }
+          ],
+          "knockback": 2.5,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 5,
+          "cast_time": 0,
+          "combo_tags": [
+            "imbue",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "human_cannon"
+        },
+        {
+          "id": "ma_flowing_hands",
+          "name": "Flowing Hands",
+          "type": "passive",
+          "desc": "Faster attacks and more MP per basic hit while wearing gauntlets.",
+          "icon_hint": "fist_wave",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "aspd_pct": 3,
+              "mp_on_basic_hit": 0.4
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "ma_sway",
+          "name": "Sway",
+          "type": "active",
+          "desc": "Read the blow: slip behind your attacker, and your next hit within 2 s is a guaranteed critical.",
+          "icon_hint": "sway",
+          "shape": {
+            "type": "counter",
+            "window": 0.3,
+            "on_success": {
+              "stagger_duration": 0.8,
+              "mp_restore": 5
+            }
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 12,
+          "cooldown": 5,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "quick"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "slip_behind"
+        },
+        {
+          "id": "ma_inner_furnace",
+          "name": "Inner Furnace",
+          "type": "active",
+          "desc": "Stoke your inner fire: faster, harder strikes with any weapon while MP lasts.",
+          "icon_hint": "furnace",
+          "shape": {
+            "type": "toggle",
+            "stats": {
+              "aspd_pct": 15,
+              "atk_pct": 8
+            },
+            "mp_drain": 2.5
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 3,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 2
+          }
+        },
+        {
+          "id": "ma_rising_heel",
+          "name": "Rising Heel",
+          "type": "active",
+          "desc": "A rising kick that launches the enemy. Kick an airborne enemy to spike it down for double damage and a stun.",
+          "icon_hint": "kick_up",
+          "shape": {
+            "type": "melee_arc",
+            "range": 1.8,
+            "angle": 80
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": {
+            "base": 12,
+            "scale": "both",
+            "ratio": 1.1,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "stunned",
+              "chance": 35,
+              "duration": 1.0,
+              "stacks": 1
+            }
+          ],
+          "knockback": 1,
+          "pull": 0,
+          "mp_cost": 12,
+          "stamina_cost": 0,
+          "cooldown": 7,
+          "cast_time": 0,
+          "combo_tags": [
+            "surge",
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "ma_twin_jab"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "juggle"
+        },
+        {
+          "id": "ma_earthbreaker",
+          "name": "Earthbreaker",
+          "type": "active",
+          "desc": "Punch the ground: a fissure tears forward, erupting under everything along its path.",
+          "icon_hint": "fist_ground",
+          "shape": {
+            "type": "beam",
+            "radius": 3.5,
+            "range": 9,
+            "width": 1.6,
+            "length": 9,
+            "duration": 0.6
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": {
+            "base": 22,
+            "scale": "both",
+            "ratio": 1.6,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "slowed",
+              "chance": 80,
+              "duration": 3,
+              "stacks": 1
+            }
+          ],
+          "knockback": 2,
+          "pull": 0,
+          "mp_cost": 20,
+          "stamina_cost": 0,
+          "cooldown": 11,
+          "cast_time": 0,
+          "combo_tags": [
+            "echo"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "ma_thunder_palm"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "fissure"
+        },
+        {
+          "id": "ma_meteor_fist",
+          "name": "Meteor Fist",
+          "type": "active",
+          "desc": "Leap to the target spot and crash down, leaving a burning crater.",
+          "icon_hint": "fist_meteor",
+          "shape": {
+            "type": "aoe_target",
+            "distance": 5,
+            "hit_width": 1.4,
+            "radius": 3,
+            "delay": 0,
+            "cast_range": 9
+          },
+          "weapon_req": [
+            "gauntlet"
+          ],
+          "damage": {
+            "base": 30,
+            "scale": "both",
+            "ratio": 2.2,
+            "element": "fire"
+          },
+          "status": [
+            {
+              "id": "burning",
+              "chance": 50,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 3,
+          "pull": 0,
+          "mp_cost": 30,
+          "stamina_cost": 0,
+          "cooldown": 15,
+          "cast_time": 0,
+          "combo_tags": [
+            "finisher",
+            "grit"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "ma_rising_heel"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "meteor_leap"
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "fantasy": "Thief and assassin craft with an off-hand dagger: strike what is already hurting, then vanish.",
+      "weapon_bound": [
+        "dagger"
+      ],
+      "skills": [
+        {
+          "id": "sd_gutting_strike",
+          "name": "Gutting Strike",
+          "type": "active",
+          "desc": "A gutting stab. From behind it deals x2.5 damage.",
+          "icon_hint": "dagger_stab",
+          "shape": {
+            "type": "thrust",
+            "range": 1.8,
+            "width": 0.8
+          },
+          "weapon_req": [
+            "dagger"
+          ],
+          "damage": {
+            "base": 12,
+            "scale": "atk",
+            "ratio": 1.2,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "bleeding",
+              "chance": 60,
+              "duration": 6,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 8,
+          "stamina_cost": 0,
+          "cooldown": 4,
+          "cast_time": 0,
+          "combo_tags": [
+            "quick",
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "backstab"
+        },
+        {
+          "id": "sd_throwing_knives",
+          "name": "Throwing Knives",
+          "type": "active",
+          "desc": "Three knives that stick in their targets, then rip back out toward you a moment later, cutting again and dragging them closer.",
+          "icon_hint": "knives",
+          "shape": {
+            "type": "projectile",
+            "speed": 30,
+            "range": 14,
+            "pierce": 0,
+            "count": 3,
+            "spread": 18,
+            "gravity": 0,
+            "homing": 0
+          },
+          "weapon_req": [
+            "dagger"
+          ],
+          "damage": {
+            "base": 6,
+            "scale": "atk",
+            "ratio": 0.5,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "bleeding",
+              "chance": 25,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 5,
+          "cast_time": 0,
+          "combo_tags": [
+            "echo",
+            "quick"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "knife_rip",
+          "look": "knife"
+        },
+        {
+          "id": "sd_opportunist",
+          "name": "Opportunist",
+          "type": "passive",
+          "desc": "More damage to any foe suffering a status effect, whatever weapon or spell you use.",
+          "icon_hint": "eye_dagger",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "dmg_vs_statused_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "sd_cutpurse_grace",
+          "name": "Cutpurse Grace",
+          "type": "passive",
+          "desc": "Hits from behind deal more damage and crit more often with any weapon.",
+          "icon_hint": "mask",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "backstab_dmg_pct": 6,
+              "crit_pct": 1.5
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "sd_veilstep",
+          "name": "Veilstep",
+          "type": "active",
+          "desc": "Slip out of sight and move faster. Your first hit from hiding strikes much harder.",
+          "icon_hint": "cloak",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "stealth": 1,
+              "move_speed_pct": 20,
+              "stealth_strike_dmg_pct": 40
+            },
+            "duration": 4
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 16,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "ghost",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "sd_pocket_dust",
+          "name": "Pocket Dust",
+          "type": "active",
+          "desc": "Throw a cloud of dust: enemies inside are blinded and lose track of you.",
+          "icon_hint": "dust",
+          "shape": {
+            "type": "aoe_target",
+            "speed": 18,
+            "range": 6,
+            "pierce": 0,
+            "count": 3,
+            "spread": 30,
+            "gravity": 0,
+            "homing": 0,
+            "radius": 2.6,
+            "delay": 0,
+            "cast_range": 7
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [
+            {
+              "id": "blinded",
+              "chance": 100,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 10,
+          "cooldown": 12,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "smoke"
+        },
+        {
+          "id": "sd_crippling_cut",
+          "name": "Crippling Cut",
+          "type": "active",
+          "desc": "Hamstring the target: slowed, weakened and unable to attack for 2.5 seconds.",
+          "icon_hint": "dagger_low",
+          "shape": {
+            "type": "melee_arc",
+            "range": 1.8,
+            "angle": 90
+          },
+          "weapon_req": [
+            "dagger"
+          ],
+          "damage": {
+            "base": 10,
+            "scale": "atk",
+            "ratio": 0.9,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "weakened",
+              "chance": 100,
+              "duration": 5,
+              "stacks": 1
+            },
+            {
+              "id": "slowed",
+              "chance": 60,
+              "duration": 4,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 12,
+          "stamina_cost": 0,
+          "cooldown": 9,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "sd_gutting_strike"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "disarm"
+        },
+        {
+          "id": "sd_umbral_lunge",
+          "name": "Umbral Lunge",
+          "type": "active",
+          "desc": "Step through the shadows to appear behind the enemy nearest your cursor and stab. Resets on kill.",
+          "icon_hint": "shadow_dash",
+          "shape": {
+            "type": "aoe_target",
+            "distance": 7,
+            "hit_width": 1.0,
+            "radius": 1.4,
+            "delay": 0,
+            "cast_range": 9
+          },
+          "weapon_req": [
+            "dagger"
+          ],
+          "damage": {
+            "base": 14,
+            "scale": "atk",
+            "ratio": 1.2,
+            "element": "shadow"
+          },
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 14,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "quick",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "sd_veilstep"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "shadow_step"
+        },
+        {
+          "id": "sd_nightfall",
+          "name": "Nightfall",
+          "type": "active",
+          "desc": "Cut, then drop a dome of darkness: enemies inside are cursed and drained, healing you.",
+          "icon_hint": "dagger_moon",
+          "shape": {
+            "type": "melee_arc",
+            "range": 2.2,
+            "angle": 100
+          },
+          "weapon_req": [
+            "dagger"
+          ],
+          "damage": {
+            "base": 28,
+            "scale": "atk",
+            "ratio": 2.0,
+            "element": "shadow"
+          },
+          "status": [
+            {
+              "id": "cursed",
+              "chance": 50,
+              "duration": 6,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 26,
+          "stamina_cost": 0,
+          "cooldown": 14,
+          "cast_time": 0,
+          "combo_tags": [
+            "finisher",
+            "leech"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "sd_crippling_cut"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "night_dome"
+        }
+      ]
+    },
+    {
+      "id": "conjury",
+      "name": "Conjury",
+      "fantasy": "Bell, totem and sigil: call spirits to fight beside you and direct them like a pack.",
+      "weapon_bound": [
+        "summon_focus"
+      ],
+      "skills": [
+        {
+          "id": "cj_call_wisp",
+          "name": "Call Wisp",
+          "type": "active",
+          "desc": "Summon a wisp that floats beside you and fires holy sparks at your target.",
+          "icon_hint": "wisp",
+          "shape": {
+            "type": "summon",
+            "entity": "familiar_wisp",
+            "count": 1,
+            "duration": 30
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 18,
+          "stamina_cost": 0,
+          "cooldown": 20,
+          "cast_time": 0.5,
+          "combo_tags": [
+            "opener",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_raise_squire",
+          "name": "Raise Squire",
+          "type": "active",
+          "desc": "Raise a loyal skeleton squire that draws enemy attention and blocks for you.",
+          "icon_hint": "skull_shield",
+          "shape": {
+            "type": "summon",
+            "entity": "skeleton_squire",
+            "count": 1,
+            "duration": 40
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 26,
+          "stamina_cost": 0,
+          "cooldown": 30,
+          "cast_time": 0.8,
+          "combo_tags": [
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_ward_totem",
+          "name": "Ward Totem",
+          "type": "active",
+          "desc": "Plant a totem that pulses, slowing nearby foes and feeding you MP. Any weapon.",
+          "icon_hint": "totem",
+          "shape": {
+            "type": "summon",
+            "entity": "totem_ward",
+            "count": 1,
+            "duration": 20
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 20,
+          "stamina_cost": 0,
+          "cooldown": 25,
+          "cast_time": 0.4,
+          "combo_tags": [
+            "ward",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_spirit_bond",
+          "name": "Spirit Bond",
+          "type": "passive",
+          "desc": "Your summons hit harder and have more HP, however you called them.",
+          "icon_hint": "chain_spirit",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "summon_dmg_pct": 5,
+              "summon_hp_pct": 5
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_sic",
+          "name": "Sic",
+          "type": "active",
+          "desc": "Point at a spot: your summons leap there and strike, weakening enemies.",
+          "icon_hint": "pointing_hand",
+          "shape": {
+            "type": "aoe_target",
+            "radius": 2.5,
+            "delay": 0.2,
+            "cast_range": 16
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 8,
+            "scale": "matk",
+            "ratio": 0.8,
+            "element": "shadow"
+          },
+          "status": [
+            {
+              "id": "weakened",
+              "chance": 60,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 8,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup",
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "command"
+        },
+        {
+          "id": "cj_spirit_wolf",
+          "name": "Spirit Wolf",
+          "type": "active",
+          "desc": "Call a swift spirit wolf whose bites make foes bleed.",
+          "icon_hint": "wolf",
+          "shape": {
+            "type": "summon",
+            "entity": "spirit_wolf",
+            "count": 1,
+            "duration": 25
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 24,
+          "stamina_cost": 0,
+          "cooldown": 28,
+          "cast_time": 0.5,
+          "combo_tags": [
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "cj_call_wisp"
+            ],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_spirit_tide",
+          "name": "Spirit Tide",
+          "type": "active",
+          "desc": "Rouse your summons and allies nearby: they attack faster and harder for a while.",
+          "icon_hint": "spirit_wave",
+          "shape": {
+            "type": "buff_area",
+            "radius": 8,
+            "stats": {
+              "atk_pct": 25,
+              "aspd_pct": 20
+            },
+            "duration": 8
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 20,
+          "stamina_cost": 0,
+          "cooldown": 26,
+          "cast_time": 0,
+          "combo_tags": [
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "cj_raise_squire"
+            ],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "cj_soul_tether",
+          "name": "Soul Tether",
+          "type": "passive",
+          "desc": "Summons last longer, and each level lets you keep one more summon active.",
+          "icon_hint": "tether",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "summon_duration_pct": 15,
+              "summon_cap": 1
+            },
+            "duration": -1
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 2,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 3
+          }
+        },
+        {
+          "id": "cj_graveyard_muster",
+          "name": "Graveyard Muster",
+          "type": "active",
+          "desc": "Call three squires at once for a short time. Costs nothing until the chain ends.",
+          "icon_hint": "skull_trio",
+          "shape": {
+            "type": "summon",
+            "entity": "skeleton_squire",
+            "count": 3,
+            "duration": 15
+          },
+          "weapon_req": [
+            "summon_focus"
+          ],
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 40,
+          "stamina_cost": 0,
+          "cooldown": 45,
+          "cast_time": 1.0,
+          "combo_tags": [
+            "reserve",
+            "grit"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 3,
+            "prereq": [
+              "cj_spirit_tide"
+            ],
+            "sp_per_level": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "battle",
+      "name": "Battle",
+      "fantasy": "Hard-won fundamentals that make every weapon, spell and chain a little better.",
+      "weapon_bound": [],
+      "skills": [
+        {
+          "id": "bt_hard_training",
+          "name": "Hard Training",
+          "type": "passive",
+          "desc": "Raises both attack and magic attack.",
+          "icon_hint": "dumbbell",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "atk_pct": 2,
+              "matk_pct": 2
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_chain_sense",
+          "name": "Chain Sense",
+          "type": "passive",
+          "desc": "A longer window to continue chains and stronger finishers.",
+          "icon_hint": "chain_link",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "chain_window_s": 0.08,
+              "finisher_dmg_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_killers_eye",
+          "name": "Killer's Eye",
+          "type": "passive",
+          "desc": "Raises critical chance with everything you do.",
+          "icon_hint": "eye_red",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "crit_pct": 2
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_deep_reserves",
+          "name": "Deep Reserves",
+          "type": "passive",
+          "desc": "More max HP and max stamina.",
+          "icon_hint": "heart_plus",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "max_hp_pct": 2,
+              "max_stamina_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_battle_trance",
+          "name": "Battle Trance",
+          "type": "passive",
+          "desc": "Basic attacks and kills restore extra MP.",
+          "icon_hint": "mp_spark",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "mp_on_basic_hit": 0.5,
+              "mp_on_kill": 1
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_armor_breaker",
+          "name": "Armor Breaker",
+          "type": "passive",
+          "desc": "Ignore part of enemy defense and hit armored revenants harder.",
+          "icon_hint": "cracked_plate",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "armor_pierce_pct": 4,
+              "dmg_vs_revenant_pct": 3
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_reaction_lore",
+          "name": "Reaction Lore",
+          "type": "passive",
+          "desc": "Element reactions hit harder and your statuses land more often.",
+          "icon_hint": "alchemy",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "reaction_dmg_pct": 5,
+              "status_chance_pct": 2
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "bt_war_cry",
+          "name": "War Cry",
+          "type": "active",
+          "desc": "A roar that empowers you and your allies and staggers nearby enemies back, weakened.",
+          "icon_hint": "roar",
+          "shape": {
+            "type": "buff_area",
+            "radius": 6,
+            "stats": {
+              "atk_pct": 12,
+              "matk_pct": 12
+            },
+            "duration": 8
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 16,
+          "stamina_cost": 0,
+          "cooldown": 28,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup",
+            "flow"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "bt_hard_training"
+            ],
+            "sp_per_level": 1
+          },
+          "mech": "war_cry"
+        }
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "fantasy": "Prepare the ground before the fight: snares, pitch, salt and fire waiting in the dark.",
+      "weapon_bound": [],
+      "skills": [
+        {
+          "id": "hu_iron_snare",
+          "name": "Iron Snare",
+          "type": "active",
+          "desc": "Set a snare at your feet. The first foe to step in is held, slowed and bleeding.",
+          "icon_hint": "snare",
+          "shape": {
+            "type": "trap",
+            "radius": 1.2,
+            "arm_time": 0.8,
+            "duration": 30
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 10,
+            "scale": "both",
+            "ratio": 0.8,
+            "element": "neutral"
+          },
+          "status": [
+            {
+              "id": "slowed",
+              "chance": 100,
+              "duration": 4,
+              "stacks": 1
+            },
+            {
+              "id": "bleeding",
+              "chance": 50,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 8,
+          "stamina_cost": 10,
+          "cooldown": 10,
+          "cast_time": 0,
+          "combo_tags": [
+            "opener",
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "hu_pitch_trap",
+          "name": "Pitch Trap",
+          "type": "active",
+          "desc": "Spill a hidden pool of pitch. Foes that cross it are oiled and slowed. Burns fiercely.",
+          "icon_hint": "pitch",
+          "shape": {
+            "type": "trap",
+            "radius": 2.5,
+            "arm_time": 0.6,
+            "duration": 30
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [
+            {
+              "id": "oiled",
+              "chance": 100,
+              "duration": 12,
+              "stacks": 1
+            },
+            {
+              "id": "slowed",
+              "chance": 50,
+              "duration": 3,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 10,
+          "cooldown": 14,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "hu_trail_reader",
+          "name": "Trail Reader",
+          "type": "passive",
+          "desc": "Extra damage to ghouls and to bosses.",
+          "icon_hint": "footprint",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "dmg_vs_ghoul_pct": 4,
+              "dmg_vs_boss_pct": 2
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "hu_trapwright",
+          "name": "Trapwright",
+          "type": "passive",
+          "desc": "Traps hit harder; at level 2 and level 4 you can keep one more trap armed.",
+          "icon_hint": "gear_trap",
+          "shape": {
+            "type": "buff_self",
+            "stats": {
+              "trap_dmg_pct": 6,
+              "trap_cap": 0.5
+            },
+            "duration": -1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 0,
+          "stamina_cost": 0,
+          "cooldown": 0,
+          "cast_time": 0,
+          "combo_tags": [],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "hu_quarry_mark",
+          "name": "Quarry Mark",
+          "type": "active",
+          "desc": "Mark your quarry: it takes +25% damage from everything. Killing it restores HP and MP.",
+          "icon_hint": "mark",
+          "shape": {
+            "type": "projectile",
+            "speed": 20,
+            "range": 20,
+            "pierce": 0,
+            "count": 1,
+            "spread": 0,
+            "gravity": 0,
+            "homing": 1
+          },
+          "weapon_req": "any",
+          "damage": null,
+          "status": [
+            {
+              "id": "cursed",
+              "chance": 100,
+              "duration": 8,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 10,
+          "stamina_cost": 0,
+          "cooldown": 12,
+          "cast_time": 0,
+          "combo_tags": [
+            "setup",
+            "rewind"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 1,
+            "prereq": [],
+            "sp_per_level": 1
+          },
+          "mech": "mark",
+          "look": "bolt"
+        },
+        {
+          "id": "hu_cinder_mine",
+          "name": "Cinder Mine",
+          "type": "active",
+          "desc": "Bury a firepot that bursts when stepped on. Deadly on oiled foes.",
+          "icon_hint": "mine",
+          "shape": {
+            "type": "trap",
+            "radius": 2.5,
+            "arm_time": 1.0,
+            "duration": 30
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 24,
+            "scale": "both",
+            "ratio": 1.4,
+            "element": "fire"
+          },
+          "status": [
+            {
+              "id": "burning",
+              "chance": 80,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 1.5,
+          "pull": 0,
+          "mp_cost": 18,
+          "stamina_cost": 10,
+          "cooldown": 16,
+          "cast_time": 0,
+          "combo_tags": [
+            "surge"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "hu_pitch_trap"
+            ],
+            "sp_per_level": 1
+          }
+        },
+        {
+          "id": "hu_salt_circle",
+          "name": "Salt Circle",
+          "type": "active",
+          "desc": "Pour a ring of blessed salt. Undead that cross it are seared, slowed and weakened.",
+          "icon_hint": "salt_ring",
+          "shape": {
+            "type": "trap",
+            "radius": 3.0,
+            "arm_time": 0.5,
+            "duration": 15
+          },
+          "weapon_req": "any",
+          "damage": {
+            "base": 8,
+            "scale": "both",
+            "ratio": 0.6,
+            "element": "holy"
+          },
+          "status": [
+            {
+              "id": "slowed",
+              "chance": 100,
+              "duration": 4,
+              "stacks": 1
+            },
+            {
+              "id": "weakened",
+              "chance": 60,
+              "duration": 5,
+              "stacks": 1
+            }
+          ],
+          "knockback": 0,
+          "pull": 0,
+          "mp_cost": 16,
+          "stamina_cost": 10,
+          "cooldown": 20,
+          "cast_time": 0,
+          "combo_tags": [
+            "ward"
+          ],
+          "level_max": 5,
+          "unlock": {
+            "tree_rank": 2,
+            "prereq": [
+              "hu_iron_snare"
+            ],
+            "sp_per_level": 1
+          }
+        }
+      ]
+    }
+  ],
+  "hotbar_items": [
+    {
+      "id": "it_oil_flask",
+      "name": "Oil Flask",
+      "type": "item",
+      "desc": "Throw to drench foes in lamp oil. Oiled foes burn far worse.",
+      "icon_hint": "flask_oil",
+      "shape": {
+        "type": "aoe_target",
+        "radius": 2.5,
+        "delay": 0.4,
+        "cast_range": 12
+      },
+      "weapon_req": "any",
+      "damage": null,
+      "status": [
+        {
+          "id": "oiled",
+          "chance": 100,
+          "duration": 10,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 6,
+      "cast_time": 0,
+      "combo_tags": [
+        "setup",
+        "quick"
+      ],
+      "max_stack": 5,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_holy_water",
+      "name": "Holy Water",
+      "type": "item",
+      "desc": "Throw to sear and soak the undead. Lends holy light to your next chain step.",
+      "icon_hint": "flask_holy",
+      "shape": {
+        "type": "aoe_target",
+        "radius": 2.5,
+        "delay": 0.4,
+        "cast_range": 12
+      },
+      "weapon_req": "any",
+      "damage": {
+        "base": 12,
+        "scale": "both",
+        "ratio": 0.5,
+        "element": "holy"
+      },
+      "status": [
+        {
+          "id": "wet",
+          "chance": 100,
+          "duration": 8,
+          "stacks": 1
+        },
+        {
+          "id": "weakened",
+          "chance": 60,
+          "duration": 5,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 8,
+      "cast_time": 0,
+      "combo_tags": [
+        "imbue",
+        "setup"
+      ],
+      "max_stack": 5,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_smoke_bomb",
+      "name": "Smoke Bomb",
+      "type": "item",
+      "desc": "Burst of smoke around you blinds foes. Later in a chain it also makes you untouchable.",
+      "icon_hint": "bomb_smoke",
+      "shape": {
+        "type": "aoe_self",
+        "radius": 4
+      },
+      "weapon_req": "any",
+      "damage": null,
+      "status": [
+        {
+          "id": "blinded",
+          "chance": 100,
+          "duration": 4,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 14,
+      "cast_time": 0,
+      "combo_tags": [
+        "opener",
+        "setup",
+        "ghost"
+      ],
+      "max_stack": 4,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_cinder_pot",
+      "name": "Cinder Pot",
+      "type": "item",
+      "desc": "Throw a clay firepot. Lends fire to your next chain step.",
+      "icon_hint": "pot_fire",
+      "shape": {
+        "type": "aoe_target",
+        "radius": 2.5,
+        "delay": 0.5,
+        "cast_range": 12
+      },
+      "weapon_req": "any",
+      "damage": {
+        "base": 18,
+        "scale": "both",
+        "ratio": 0.6,
+        "element": "fire"
+      },
+      "status": [
+        {
+          "id": "burning",
+          "chance": 70,
+          "duration": 5,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 10,
+      "cast_time": 0,
+      "combo_tags": [
+        "imbue",
+        "surge"
+      ],
+      "max_stack": 4,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_rime_vial",
+      "name": "Rime Vial",
+      "type": "item",
+      "desc": "Throw a vial of bottled winter to chill foes. Lends frost to your next chain step.",
+      "icon_hint": "vial_frost",
+      "shape": {
+        "type": "aoe_target",
+        "radius": 2.5,
+        "delay": 0.4,
+        "cast_range": 12
+      },
+      "weapon_req": "any",
+      "damage": {
+        "base": 6,
+        "scale": "both",
+        "ratio": 0.3,
+        "element": "frost"
+      },
+      "status": [
+        {
+          "id": "chilled",
+          "chance": 100,
+          "duration": 5,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 8,
+      "cast_time": 0,
+      "combo_tags": [
+        "imbue",
+        "setup"
+      ],
+      "max_stack": 4,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_storm_jar",
+      "name": "Storm Jar",
+      "type": "item",
+      "desc": "Smash a jar of caught lightning. Shocks foes; brutal in the rain.",
+      "icon_hint": "jar_storm",
+      "shape": {
+        "type": "aoe_target",
+        "radius": 2.5,
+        "delay": 0.4,
+        "cast_range": 12
+      },
+      "weapon_req": "any",
+      "damage": {
+        "base": 10,
+        "scale": "both",
+        "ratio": 0.5,
+        "element": "storm"
+      },
+      "status": [
+        {
+          "id": "shocked",
+          "chance": 80,
+          "duration": 3,
+          "stacks": 1
+        }
+      ],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 10,
+      "cast_time": 0,
+      "combo_tags": [
+        "imbue",
+        "echo"
+      ],
+      "max_stack": 4,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_summon_bell",
+      "name": "Summoning Bell",
+      "type": "item",
+      "desc": "Ring to call a spirit wolf for a short time. Anyone can use it.",
+      "icon_hint": "bell",
+      "shape": {
+        "type": "summon",
+        "entity": "spirit_wolf",
+        "count": 1,
+        "duration": 15
+      },
+      "weapon_req": "any",
+      "damage": null,
+      "status": [],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 45,
+      "cast_time": 0.5,
+      "combo_tags": [
+        "flow"
+      ],
+      "max_stack": 2,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_healing_draught",
+      "name": "Healing Draught",
+      "type": "item",
+      "desc": "Drink to restore HP. You are braced against hits while drinking.",
+      "icon_hint": "potion_red",
+      "shape": {
+        "type": "heal",
+        "amount": 45,
+        "radius": 0
+      },
+      "weapon_req": "any",
+      "damage": null,
+      "status": [],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 20,
+      "cast_time": 0.8,
+      "combo_tags": [
+        "ward"
+      ],
+      "max_stack": 5,
+      "consumed_on_use": true
+    },
+    {
+      "id": "it_ether_tonic",
+      "name": "Ether Tonic",
+      "type": "item",
+      "desc": "Drink to recover MP quickly for a few seconds. Your next chain step costs less.",
+      "icon_hint": "potion_blue",
+      "shape": {
+        "type": "buff_self",
+        "stats": {
+          "mp_regen_per_s": 6
+        },
+        "duration": 5
+      },
+      "weapon_req": "any",
+      "damage": null,
+      "status": [],
+      "knockback": 0,
+      "pull": 0,
+      "mp_cost": 0,
+      "stamina_cost": 0,
+      "cooldown": 25,
+      "cast_time": 0.5,
+      "combo_tags": [
+        "flow"
+      ],
+      "max_stack": 4,
+      "consumed_on_use": true
+    }
+  ],
+  "combo": {
+    "name": "Chain",
+    "max_length": 6,
+    "tags": [
+      {
+        "id": "opener",
+        "rule": "Only works as step 1.",
+        "effect": "The chain window after this step is +0.4 s longer and the chain's MP discount starts at step 2 with one extra stage (-16% instead of -8%)."
+      },
+      {
+        "id": "surge",
+        "rule": "Modifies THIS and the NEXT step.",
+        "effect": "This step deals +40% damage. The next step deals -20% damage (a finisher ignores this penalty)."
+      },
+      {
+        "id": "quick",
+        "rule": "Only works as step 2 or later.",
+        "effect": "This step's cast_time x0.5 and its animation plays 30% faster."
+      },
+      {
+        "id": "flow",
+        "rule": "Modifies the NEXT step.",
+        "effect": "The next step costs 50% less MP and stamina."
+      },
+      {
+        "id": "setup",
+        "rule": "Modifies the NEXT step.",
+        "effect": "The next step gets +30 status chance (additive, cap 100) and any reaction it triggers deals +20% damage."
+      },
+      {
+        "id": "imbue",
+        "rule": "Modifies the NEXT step. Needs an element on this step (damage.element or basic_element).",
+        "effect": "If the next step's damage is neutral it takes this step's element (and can trigger that element's reactions) and deals +10% damage."
+      },
+      {
+        "id": "echo",
+        "rule": "Uses the PREVIOUS step.",
+        "effect": "Every target hit by this step also gets the previous step's status entries at 50% of their chance, full duration."
+      },
+      {
+        "id": "rewind",
+        "rule": "Modifies the PREVIOUS step. Needs this step to hit at least one enemy.",
+        "effect": "The previous step's skill or item loses 40% of its remaining cooldown."
+      },
+      {
+        "id": "ward",
+        "rule": "Covers THIS step until the next step starts or the window closes.",
+        "effect": "Damage taken -30% and you cannot be staggered, so hits do not break the chain."
+      },
+      {
+        "id": "ghost",
+        "rule": "Only works as step 3 or later, once per chain.",
+        "effect": "0.5 s of invulnerability from the start of this step."
+      },
+      {
+        "id": "leech",
+        "rule": "Scales with chain position.",
+        "effect": "Heals 3% of the damage this step deals per earlier step in the chain (max 12%)."
+      },
+      {
+        "id": "grit",
+        "rule": "Only triggers when MP is short.",
+        "effect": "Missing MP is paid with HP at 1.5 HP per MP. Cannot drop you below 1 HP; if HP is not enough the step fails and the chain ends."
+      },
+      {
+        "id": "reserve",
+        "rule": "Defers THIS step's cost to the end of the chain.",
+        "effect": "Costs 0 MP now. When the chain ends the full MP cost is charged; any MP you cannot pay applies weakened to you for 4 s."
+      },
+      {
+        "id": "finisher",
+        "rule": "Ends the chain. Needs at least 1 earlier step for the bonus.",
+        "effect": "+15% damage per earlier step (max +75%, plus finisher_dmg_pct). The chain ends immediately and afterglow triggers."
+      }
+    ],
+    "rules": [
+      "A step is any hotbar slot use (skill OR item) that is not a toggle. Basic attacks, block, dodge and sprint are never steps.",
+      "A chain starts with step 1 when a hotbar slot is used while no chain is active.",
+      "The chain window opens when a step RESOLVES: first hit lands, or for no-damage shapes (buff, heal, summon, trap, dash with hit_width 0) when the cast completes. It lasts 1.6 s (+chain_window_s bonuses, +0.4 s after an opener).",
+      "Using a different hotbar slot inside the window makes it the next step. From 60% of the previous step's animation onward the rest of that animation is cancelled into the new step.",
+      "Each slot can be used once per chain, so max_length is 6. Pressing a slot already used in this chain while the window is open does nothing; after the chain ends it works normally.",
+      "Landing a basic attack inside the window extends it by 0.5 s, once per step. This is how MP is topped up mid-chain.",
+      "Dodge-rolling does not end the chain but does not pause the window. Being staggered, stunned or frozen ends the chain at once (ward prevents stagger).",
+      "A damaging step that hits nothing still counts as a step, but 'rewind', 'echo' and 'leech' do nothing and the window is only 0.8 s.",
+      "Chain MP discount: step N (N >= 2) costs 8% less MP per earlier step, max -40%. It multiplies with 'flow'. Stamina costs are only reduced by 'flow'.",
+      "Cooldowns start when a step is used and run normally during the chain. A slot on cooldown or with unmet weapon_req cannot be used as a step.",
+      "Tag order on one step: (1) incoming modifiers from the previous step: flow, setup, imbue, surge penalty; (2) this step's own tags: quick, ward, ghost, grit, reserve, surge bonus, finisher; (3) on hit: echo, rewind, leech.",
+      "Damage multipliers from tags add together before applying: e.g. surge +40% and imbue +10% = x1.5; finisher +45% with a surge penalty ignored = x1.45.",
+      "Forward modifiers (flow, setup, imbue, surge penalty) last for exactly one step and vanish if the window closes.",
+      "Afterglow: when a chain of 3 or more steps ends (finisher used or window closed), restore 4 MP per step and reduce the remaining cooldown of every skill used in it by 1 s per step. Items are not refreshed by afterglow.",
+      "Reactions (see 'reactions') are checked on every hit of every step, so a status from step N can be consumed by step N+1.",
+      "Slot sigils: at levels 4, 8, 12, 16 and 20 the player earns 1 sigil point (max 5). One point engraves one extra tag on one hotbar SLOT (not the skill): choose from quick, flow, ward, leech, rewind, grit. Max 1 sigil per slot; it applies to whatever skill or item sits there.",
+      "Touch: the six slots sit in an arc by the right thumb; slots usable as the next step pulse during the window, so chains need taps only."
+    ],
+    "examples": [
+      {
+        "name": "Lamplighter's Trick (Arcana + Shadow + item)",
+        "build": "tome + dagger",
+        "steps": [
+          "it_oil_flask",
+          "ar_ember_dart",
+          "sd_throwing_knives",
+          "sd_nightfall"
+        ],
+        "outcome": "Flask oils the pack and 'setup' boosts the dart. Ember Dart hits an oiled foe: Blaze reaction (+50% burst, +20% from setup, burning 8 s) and 'imbue' passes fire on. Throwing Knives become fire (+10%), trigger Blaze on other oiled foes and 'echo' spreads burning at 15% per knife. Nightfall finishes at +45% and 'leech' heals 9% of its damage. Afterglow: +16 MP."
+      },
+      {
+        "name": "Frozen Guillotine (item + Arcana via sub tome + Blade)",
+        "build": "sword + tome",
+        "steps": [
+          "it_rime_vial",
+          "ar_winters_grasp",
+          "bl_skyward_sever",
+          "bl_headsmans_fall"
+        ],
+        "outcome": "Vial chills and imbues. Winter's Grasp on chilled foes freezes them for sure (Deep Freeze) while 'ward' covers the cast. Skyward Sever with 'surge' shatters the first frozen foe (+40% surge, +60% Shatter). Headsman's Fall ignores the surge penalty and lands at +45%, shattering anything still frozen."
+      },
+      {
+        "name": "Rain Conductor (Martial + Arcana + Wanderer)",
+        "build": "gauntlet + tome",
+        "steps": [
+          "ma_twin_jab",
+          "ma_thunder_palm",
+          "ar_storm_lash",
+          "ma_earthbreaker",
+          "ma_meteor_fist"
+        ],
+        "outcome": "Outdoors everyone is wet. Twin Jab opens and halves Thunder Palm's cost. Thunder Palm hits a wet foe: Conduct arcs to 3 more wet foes and shocks them. Storm Lash keeps arcing each tick and imbues storm. Earthbreaker becomes a storm shockwave (+10%) that Conducts through every wet foe in reach and slows them. Meteor Fist finishes at +60%, paying with HP through 'grit' if MP is gone; indoors, where nothing is wet, its fire hits at full strength."
+      },
+      {
+        "name": "Saint's Ambush (Faith + Shadow + Hunter)",
+        "build": "sword + dagger",
+        "steps": [
+          "hu_quarry_mark",
+          "fa_consecrate_arms",
+          "sd_umbral_lunge",
+          "sd_gutting_strike",
+          "fa_purge"
+        ],
+        "outcome": "Quarry Mark curses the wraith. Consecrate Arms makes basics holy and imbues the next step. Umbral Lunge is shadow already so it keeps its element, gains +20% from cursed and ends behind the target. Gutting Strike backstabs (+25%) and rewinds the lunge. Purge hits the cursed wraith with holy: +50% wraith bonus and the Purify reaction (+30%, heals you 5% max HP)."
+      },
+      {
+        "name": "Pack Tactics (Conjury + Battle + Arcana)",
+        "build": "tome + summon_focus",
+        "steps": [
+          "cj_call_wisp",
+          "cj_spirit_wolf",
+          "cj_sic",
+          "bt_war_cry",
+          "ar_rime_lance",
+          "cj_graveyard_muster"
+        ],
+        "outcome": "Wisp opens and halves the wolf's cost. Wolf 'setup' lifts Sic's weakened chance to 90%. Sic sends every summon at the marked spot and rewinds the wolf's cooldown. War Cry buffs the whole pack. Rime Lance chills the group. Graveyard Muster costs nothing up front ('reserve'); the 6-step afterglow returns 24 MP to help pay its 40 MP bill."
+      },
+      {
+        "name": "Tar and Feathers (Hunter + Shot + item)",
+        "build": "bow + quiver",
+        "steps": [
+          "hu_pitch_trap",
+          "sh_pinning_arrow",
+          "it_cinder_pot",
+          "sh_fan_volley",
+          "sh_comet_arrow"
+        ],
+        "outcome": "Pitch Trap is laid at your feet as the pack closes; Pinning Arrow holds the leader in the pitch. Cinder Pot ignites every oiled foe (Blaze, surge +40%) and imbues fire. Fan Volley becomes five fire arrows (imbue +10%, surge penalty -20%) and 'echo'es burning to stragglers at 35%. Comet Arrow finishes at +60%."
+      },
+      {
+        "name": "Bell and Bulwark (Guard + Faith + items, no magic weapon needed)",
+        "build": "sword + shield",
+        "steps": [
+          "gd_shield_bash",
+          "it_holy_water",
+          "bl_crescent_cut",
+          "gd_bulwark_charge",
+          "it_summon_bell"
+        ],
+        "outcome": "Shield Bash stuns and sets up. Holy Water lands weakened at 90% (60+30), soaks the group and imbues holy. Crescent Cut becomes a holy sweep that does full damage to phasing wraiths. Bulwark Charge shrugs off hits under 'ward' and halves the next cost. The bell's wolf arrives to chew on the weakened, stunned line."
+      },
+      {
+        "name": "Smoke and Mirrors (Shadow + Arcana, solo boss opener)",
+        "build": "tome + dagger",
+        "steps": [
+          "sd_veilstep",
+          "sd_pocket_dust",
+          "it_smoke_bomb",
+          "ar_pyre_bloom",
+          "sd_nightfall"
+        ],
+        "outcome": "Veilstep opens from stealth. Pocket Dust blinds. Smoke Bomb as step 3 triggers 'ghost' (0.5 s untouchable) and sets up Pyre Bloom. Pyre Bloom surges for +40% on a blinded target with burning at 90%. Nightfall, shadow against a blinded foe, gets Ambush +25% and finisher +60%."
+      }
+    ]
+  },
+  "reactions": [
+    {
+      "id": "conduct",
+      "if": [
+        "target:wet",
+        "hit:storm"
+      ],
+      "then": "Target is shocked for sure and the hit arcs to nearby wet enemies. Arcs do not arc again. Does not consume wet.",
+      "numbers": {
+        "shocked_chance": 100,
+        "shocked_duration": 3,
+        "arc_targets": 3,
+        "arc_radius": 4,
+        "arc_damage_pct": 50
+      }
+    },
+    {
+      "id": "blaze",
+      "if": [
+        "target:oiled",
+        "hit:fire"
+      ],
+      "then": "Oil ignites: bonus fire burst around the target, guaranteed long burning with double tick damage. Consumes oiled.",
+      "numbers": {
+        "burst_damage_pct_of_hit": 50,
+        "burst_radius": 2.5,
+        "burning_chance": 100,
+        "burning_duration": 8,
+        "burning_tick_multiplier": 2
+      }
+    },
+    {
+      "id": "steam",
+      "if": [
+        "target:wet",
+        "hit:fire"
+      ],
+      "then": "Fire is dampened (already in wet: -25%) and a puff of steam blinds enemies near the target. Does not consume wet outdoors in rain.",
+      "numbers": {
+        "blinded_duration": 2,
+        "radius": 2,
+        "internal_cooldown_per_target": 4
+      }
+    },
+    {
+      "id": "flash_freeze",
+      "if": [
+        "target:wet",
+        "hit:frost"
+      ],
+      "then": "Chilled applied by this hit lasts longer, and any frozen chance on the hit is raised.",
+      "numbers": {
+        "chilled_duration_multiplier": 1.5,
+        "frozen_chance_add": 25
+      }
+    },
+    {
+      "id": "deep_freeze",
+      "if": [
+        "target:chilled",
+        "hit:frost"
+      ],
+      "then": "A second frost hit on a chilled target freezes it. Consumes chilled. Bosses are chilled again instead.",
+      "numbers": {
+        "frozen_chance": 100,
+        "frozen_duration": 2.5,
+        "internal_cooldown_per_target": 6
+      }
+    },
+    {
+      "id": "shatter",
+      "if": [
+        "target:frozen",
+        "hit:heavy"
+      ],
+      "then": "A heavy hit breaks the ice for big damage and a frost splash. Heavy = step tagged surge or finisher, any greatsword hit, or knockback >= 2. Consumes frozen.",
+      "numbers": {
+        "damage_bonus_pct": 60,
+        "splash_damage_pct_of_hit": 30,
+        "splash_radius": 2,
+        "splash_element": "frost"
+      }
+    },
+    {
+      "id": "thaw",
+      "if": [
+        "target:frozen",
+        "hit:fire"
+      ],
+      "then": "Fire melts the ice: frozen ends and the target becomes wet (ready for storm). No bonus damage.",
+      "numbers": {
+        "wet_duration": 6
+      }
+    },
+    {
+      "id": "quench",
+      "if": [
+        "target:burning",
+        "hit:frost"
+      ],
+      "then": "Flames go out in a hiss: both burning and chilled are removed and the target is weakened.",
+      "numbers": {
+        "weakened_duration": 4
+      }
+    },
+    {
+      "id": "discharge",
+      "if": [
+        "target:shocked",
+        "hit:neutral_atk"
+      ],
+      "then": "A physical (scale 'atk' or 'both', neutral) hit grounds the charge: bonus damage and a flinch. Consumes shocked.",
+      "numbers": {
+        "damage_bonus_pct": 20,
+        "stunned_duration": 0.5
+      }
+    },
+    {
+      "id": "sunder_phase",
+      "if": [
+        "target:wraith",
+        "hit:holy"
+      ],
+      "then": "Holy ignores phasing, deals bonus damage and stops the wraith phasing for a short time, so physical hits work.",
+      "numbers": {
+        "damage_bonus_pct": 50,
+        "no_phase_duration": 3
+      }
+    },
+    {
+      "id": "purify",
+      "if": [
+        "target:cursed",
+        "hit:holy"
+      ],
+      "then": "Holy burns the curse away for bonus damage and heals the attacker. Consumes cursed.",
+      "numbers": {
+        "damage_bonus_pct": 30,
+        "heal_attacker_pct_max_hp": 5
+      }
+    },
+    {
+      "id": "ambush",
+      "if": [
+        "target:blinded",
+        "hit:shadow"
+      ],
+      "then": "Shadow strikes a foe that cannot see for bonus damage. Also applies when the attacker is in stealth.",
+      "numbers": {
+        "damage_bonus_pct": 25
+      }
+    },
+    {
+      "id": "hemorrhage",
+      "if": [
+        "target:bleeding",
+        "hit:shadow"
+      ],
+      "then": "Shadow rips open the wounds: instant damage per bleeding stack. Consumes all stacks.",
+      "numbers": {
+        "damage_per_stack_flat": 8,
+        "damage_per_stack_atk_ratio": 0.3
+      }
+    },
+    {
+      "id": "dark_harvest",
+      "if": [
+        "target:cursed",
+        "hit:shadow"
+      ],
+      "then": "Shadow feeds on the curse: bonus damage (already +20% from cursed) and MP for the attacker. Does not consume cursed.",
+      "numbers": {
+        "mp_restore": 4,
+        "internal_cooldown_per_target": 2
+      }
+    },
+    {
+      "id": "exposed",
+      "if": [
+        "target:stunned",
+        "hit:thrust_or_backstab"
+      ],
+      "then": "A thrust-shaped skill or any backstab on a stunned target always crits.",
+      "numbers": {
+        "crit_chance": 100
+      }
+    },
+    {
+      "id": "break_armor",
+      "if": [
+        "target:revenant",
+        "target:weakened",
+        "hit:finisher"
+      ],
+      "then": "A finisher on a weakened revenant cracks its plate: bonus damage and its DEF stays halved longer.",
+      "numbers": {
+        "damage_bonus_pct": 20,
+        "weakened_extend": 4
+      }
+    },
+    {
+      "id": "rain_rules",
+      "if": [
+        "weather:rain",
+        "location:outdoors"
+      ],
+      "then": "Wet is re-applied to every actor each 2 s. Oiled duration x0.6. Burning duration x0.5. Roofs, interiors and Hallowed Ground do not block rain; only being indoors does.",
+      "numbers": {
+        "wet_refresh_s": 2,
+        "oiled_duration_multiplier": 0.6,
+        "burning_duration_multiplier": 0.5
+      }
+    }
+  ],
+  "builds": [
+    {
+      "name": "Cinder Thief",
+      "main": "tome",
+      "sub": "dagger",
+      "slots": [
+        "it_oil_flask",
+        "ar_ember_dart",
+        "sd_throwing_knives",
+        "sd_gutting_strike",
+        "sd_veilstep",
+        "sd_nightfall"
+      ],
+      "key_passives": [
+        "sd_opportunist",
+        "ar_open_mind",
+        "bt_reaction_lore"
+      ],
+      "attributes": "mind and focus",
+      "playstyle": "Mage-thief. Oil them, light them, then cut what is burning. Opportunist makes every status a damage buff; Veilstep is the escape."
+    },
+    {
+      "name": "Lantern Paladin",
+      "main": "sword",
+      "sub": "shield",
+      "slots": [
+        "gd_shield_bash",
+        "it_holy_water",
+        "bl_crescent_cut",
+        "fa_mending_light",
+        "fa_consecrate_arms",
+        "bl_headsmans_fall"
+      ],
+      "key_passives": [
+        "gd_bulwark",
+        "fa_lantern_soul",
+        "gd_iron_skin"
+      ],
+      "attributes": "might and vigor",
+      "playstyle": "Front-line wraith hunter with no magic weapon: holy comes from items and weapon-free Faith skills, imbued into sword arcs."
+    },
+    {
+      "name": "Storm Monk",
+      "main": "gauntlet",
+      "sub": "tome",
+      "slots": [
+        "ma_twin_jab",
+        "ma_thunder_palm",
+        "ar_storm_lash",
+        "ar_fade_step",
+        "ma_earthbreaker",
+        "ma_meteor_fist"
+      ],
+      "key_passives": [
+        "ma_flowing_hands",
+        "bt_chain_sense",
+        "bt_battle_trance"
+      ],
+      "attributes": "might, mind and agility",
+      "playstyle": "Lives in the rain. Fast basics refill MP, storm arcs between wet foes, long five-step chains end in Meteor Fist."
+    },
+    {
+      "name": "Pitch Poacher",
+      "main": "bow",
+      "sub": "quiver",
+      "slots": [
+        "sh_marked_shot",
+        "sh_pinning_arrow",
+        "hu_pitch_trap",
+        "hu_cinder_mine",
+        "sh_vault",
+        "sh_comet_arrow"
+      ],
+      "key_passives": [
+        "sh_eagle_eye",
+        "hu_trapwright",
+        "sh_hunters_calm"
+      ],
+      "attributes": "focus and agility",
+      "playstyle": "Prepares the street before the fight: pitch and mines at chokepoints, pin the leader, vault away, finish with Comet Arrow."
+    },
+    {
+      "name": "Winter Executioner",
+      "main": "greatsword",
+      "sub": "none",
+      "slots": [
+        "it_rime_vial",
+        "wd_shoulder_rush",
+        "bl_iron_whirl",
+        "bt_war_cry",
+        "bl_skyward_sever",
+        "bl_headsmans_fall"
+      ],
+      "key_passives": [
+        "bl_edge_mastery",
+        "bt_armor_breaker",
+        "bl_keen_edge"
+      ],
+      "attributes": "might and vigor",
+      "playstyle": "No spells at all. Rime Vial chills, the imbued next swing freezes, and every greatsword hit counts as heavy to shatter. Revenant killer."
+    },
+    {
+      "name": "Bone Shepherd",
+      "main": "tome",
+      "sub": "summon_focus",
+      "slots": [
+        "cj_call_wisp",
+        "cj_raise_squire",
+        "cj_sic",
+        "cj_spirit_tide",
+        "fa_mending_light",
+        "ar_rime_lance"
+      ],
+      "key_passives": [
+        "cj_spirit_bond",
+        "cj_soul_tether",
+        "fa_devotion"
+      ],
+      "attributes": "mind and vigor",
+      "playstyle": "Commander. Squire holds the line, wisp and wolf do the damage, Sic focuses them, Mending Light keeps the pack alive."
+    }
+  ]
+}

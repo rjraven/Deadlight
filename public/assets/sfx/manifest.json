@@ -1,0 +1,339 @@
+{
+ "rain_loop": [
+  "rain_loop.ogg"
+ ],
+ "rain_indoor_loop": [
+  "rain_indoor_loop.ogg"
+ ],
+ "night_loop": [
+  "night_loop.ogg"
+ ],
+ "day_loop": [
+  "day_loop.ogg"
+ ],
+ "thunder": [
+  "thunder.ogg"
+ ],
+ "step_stone": [
+  "step_stone_1.ogg",
+  "step_stone_2.ogg",
+  "step_stone_3.ogg",
+  "step_stone_4.ogg",
+  "step_stone_5.ogg",
+  "step_stone_6.ogg"
+ ],
+ "step_wet": [
+  "step_wet_1.ogg",
+  "step_wet_2.ogg",
+  "step_wet_3.ogg",
+  "step_wet_4.ogg",
+  "step_wet_5.ogg",
+  "step_wet_6.ogg"
+ ],
+ "step_wood": [
+  "step_wood_1.ogg",
+  "step_wood_2.ogg",
+  "step_wood_3.ogg",
+  "step_wood_4.ogg",
+  "step_wood_5.ogg"
+ ],
+ "step_metal": [
+  "step_metal_1.ogg",
+  "step_metal_2.ogg",
+  "step_metal_3.ogg",
+  "step_metal_4.ogg"
+ ],
+ "swing": [
+  "swing_1.ogg",
+  "swing_2.ogg",
+  "swing_3.ogg",
+  "swing_4.ogg",
+  "swing_5.ogg",
+  "swing_6.ogg"
+ ],
+ "swing_heavy": [
+  "swing_heavy_1.ogg",
+  "swing_heavy_2.ogg",
+  "swing_heavy_3.ogg",
+  "swing_heavy_4.ogg"
+ ],
+ "hit_flesh": [
+  "hit_flesh_1.ogg",
+  "hit_flesh_2.ogg",
+  "hit_flesh_3.ogg",
+  "hit_flesh_4.ogg",
+  "hit_flesh_5.ogg",
+  "hit_flesh_6.ogg",
+  "hit_flesh_7.ogg",
+  "hit_flesh_8.ogg"
+ ],
+ "hit_metal": [
+  "hit_metal_1.ogg",
+  "hit_metal_2.ogg",
+  "hit_metal_3.ogg",
+  "hit_metal_4.ogg",
+  "hit_metal_5.ogg",
+  "hit_metal_6.ogg"
+ ],
+ "block_metal": [
+  "block_metal_1.ogg",
+  "block_metal_2.ogg",
+  "block_metal_3.ogg",
+  "block_metal_4.ogg"
+ ],
+ "parry": [
+  "parry_1.ogg",
+  "parry_2.ogg",
+  "parry_3.ogg"
+ ],
+ "block_shield": [
+  "block_shield_1.ogg",
+  "block_shield_2.ogg",
+  "block_shield_3.ogg",
+  "block_shield_4.ogg"
+ ],
+ "arrow_hit": [
+  "arrow_hit_1.ogg",
+  "arrow_hit_2.ogg",
+  "arrow_hit_3.ogg"
+ ],
+ "bow_release": [
+  "bow_release_1.ogg",
+  "bow_release_2.ogg",
+  "bow_release_3.ogg"
+ ],
+ "roll": [
+  "roll_1.ogg",
+  "roll_2.ogg",
+  "roll_3.ogg"
+ ],
+ "cast": [
+  "cast_1.ogg",
+  "cast_2.ogg",
+  "cast_3.ogg"
+ ],
+ "cast_fire": [
+  "cast_fire.ogg"
+ ],
+ "cast_frost": [
+  "cast_frost.ogg"
+ ],
+ "cast_holy": [
+  "cast_holy.ogg"
+ ],
+ "cast_shadow": [
+  "cast_shadow.ogg"
+ ],
+ "cast_storm": [
+  "cast_storm.ogg"
+ ],
+ "hurt": [
+  "hurt_1.ogg",
+  "hurt_2.ogg",
+  "hurt_3.ogg",
+  "hurt_4.ogg",
+  "hurt_5.ogg"
+ ],
+ "ghoul_groan": [
+  "ghoul_groan_1.ogg",
+  "ghoul_groan_2.ogg",
+  "ghoul_groan_3.ogg",
+  "ghoul_groan_4.ogg",
+  "ghoul_groan_5.ogg",
+  "ghoul_groan_6.ogg",
+  "ghoul_groan_7.ogg",
+  "ghoul_groan_8.ogg",
+  "ghoul_groan_9.ogg",
+  "ghoul_groan_10.ogg",
+  "ghoul_groan_11.ogg",
+  "ghoul_groan_12.ogg",
+  "ghoul_groan_13.ogg",
+  "ghoul_groan_14.ogg"
+ ],
+ "undead_death": [
+  "undead_death_1.ogg",
+  "undead_death_2.ogg",
+  "undead_death_3.ogg",
+  "undead_death_4.ogg",
+  "undead_death_5.ogg",
+  "undead_death_6.ogg"
+ ],
+ "revenant_groan": [
+  "revenant_groan_1.ogg",
+  "revenant_groan_2.ogg",
+  "revenant_groan_3.ogg",
+  "revenant_groan_4.ogg",
+  "revenant_groan_5.ogg",
+  "revenant_groan_6.ogg"
+ ],
+ "wraith_wail": [
+  "wraith_wail_1.ogg",
+  "wraith_wail_2.ogg",
+  "wraith_wail_3.ogg",
+  "wraith_wail_4.ogg",
+  "wraith_wail_5.ogg"
+ ],
+ "door": [
+  "door_1.ogg",
+  "door_2.ogg",
+  "door_3.ogg"
+ ],
+ "pickup": [
+  "pickup_1.ogg",
+  "pickup_2.ogg",
+  "pickup_3.ogg"
+ ],
+ "rummage": [
+  "rummage_1.ogg",
+  "rummage_2.ogg",
+  "rummage_3.ogg"
+ ],
+ "equip_metal": [
+  "equip_metal_1.ogg",
+  "equip_metal_2.ogg",
+  "equip_metal_3.ogg"
+ ],
+ "equip_cloth": [
+  "equip_cloth_1.ogg",
+  "equip_cloth_2.ogg",
+  "equip_cloth_3.ogg"
+ ],
+ "whoosh_light": [
+  "whoosh_light_1.ogg",
+  "whoosh_light_2.ogg",
+  "whoosh_light_3.ogg"
+ ],
+ "whoosh_heavy": [
+  "whoosh_heavy_1.ogg",
+  "whoosh_heavy_2.ogg",
+  "whoosh_heavy_3.ogg"
+ ],
+ "impact_heavy": [
+  "impact_heavy_1.ogg",
+  "impact_heavy_2.ogg",
+  "impact_heavy_3.ogg"
+ ],
+ "impact_magic": [
+  "impact_magic_1.ogg",
+  "impact_magic_2.ogg",
+  "impact_magic_3.ogg"
+ ],
+ "slam_earth": [
+  "slam_earth_1.ogg",
+  "slam_earth_2.ogg",
+  "slam_earth_3.ogg"
+ ],
+ "dash_burst": [
+  "dash_burst_1.ogg",
+  "dash_burst_2.ogg",
+  "dash_burst_3.ogg"
+ ],
+ "fire_cast": [
+  "fire_cast_1.ogg",
+  "fire_cast_2.ogg",
+  "fire_cast_3.ogg"
+ ],
+ "fire_impact": [
+  "fire_impact_1.ogg",
+  "fire_impact_2.ogg",
+  "fire_impact_3.ogg"
+ ],
+ "frost_cast": [
+  "frost_cast_1.ogg",
+  "frost_cast_2.ogg",
+  "frost_cast_3.ogg"
+ ],
+ "frost_shatter": [
+  "frost_shatter_1.ogg",
+  "frost_shatter_2.ogg",
+  "frost_shatter_3.ogg"
+ ],
+ "storm_cast": [
+  "storm_cast_1.ogg",
+  "storm_cast_2.ogg",
+  "storm_cast_3.ogg"
+ ],
+ "lightning_strike": [
+  "lightning_strike_1.ogg",
+  "lightning_strike_2.ogg",
+  "lightning_strike_3.ogg"
+ ],
+ "holy_cast": [
+  "holy_cast_1.ogg",
+  "holy_cast_2.ogg",
+  "holy_cast_3.ogg"
+ ],
+ "holy_impact": [
+  "holy_impact_1.ogg",
+  "holy_impact_2.ogg",
+  "holy_impact_3.ogg"
+ ],
+ "shadow_cast": [
+  "shadow_cast_1.ogg",
+  "shadow_cast_2.ogg",
+  "shadow_cast_3.ogg"
+ ],
+ "shadow_impact": [
+  "shadow_impact_1.ogg",
+  "shadow_impact_2.ogg",
+  "shadow_impact_3.ogg"
+ ],
+ "nature_cast": [
+  "nature_cast_1.ogg",
+  "nature_cast_2.ogg",
+  "nature_cast_3.ogg"
+ ],
+ "buff_up": [
+  "buff_up_1.ogg",
+  "buff_up_2.ogg",
+  "buff_up_3.ogg"
+ ],
+ "heal_glow": [
+  "heal_glow_1.ogg",
+  "heal_glow_2.ogg",
+  "heal_glow_3.ogg"
+ ],
+ "summon_rise": [
+  "summon_rise_1.ogg",
+  "summon_rise_2.ogg",
+  "summon_rise_3.ogg"
+ ],
+ "trap_set": [
+  "trap_set_1.ogg",
+  "trap_set_2.ogg",
+  "trap_set_3.ogg"
+ ],
+ "arrow_volley": [
+  "arrow_volley_1.ogg",
+  "arrow_volley_2.ogg",
+  "arrow_volley_3.ogg"
+ ],
+ "beam_loop": [
+  "beam_loop_1.ogg"
+ ],
+ "charge_up": [
+  "charge_up_1.ogg",
+  "charge_up_2.ogg",
+  "charge_up_3.ogg"
+ ],
+ "boss_warn": [
+  "boss_warn_1.ogg",
+  "boss_warn_2.ogg",
+  "boss_warn_3.ogg"
+ ],
+ "boss_slam": [
+  "boss_slam_1.ogg",
+  "boss_slam_2.ogg",
+  "boss_slam_3.ogg"
+ ],
+ "chain_finisher": [
+  "chain_finisher_1.ogg",
+  "chain_finisher_2.ogg",
+  "chain_finisher_3.ogg"
+ ],
+ "counter_parry": [
+  "counter_parry_1.ogg",
+  "counter_parry_2.ogg",
+  "counter_parry_3.ogg"
+ ]
+}

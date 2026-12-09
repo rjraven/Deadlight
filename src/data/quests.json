@@ -1,0 +1,144 @@
+{
+  "npcs": [
+    { "id": "wenna", "name": "Old Wenna", "role": "Mire hermit", "region": "mire", "sex": "female", "outfit": ["patched_tunic", "worn_trousers", "worn_boots"],
+      "lines": ["The bog keeps what it swallows, dearie. Lanterns, bells, people.", "Mind the green lights. They're not lamps.", "My hut's on stilts for a reason."] },
+    { "id": "edda", "name": "Edda Hale", "role": "Ranger of the old road", "region": "deepwood", "sex": "female", "outfit": ["leather_jerkin", "traveler_breeches", "traveler_boots"],
+      "lines": ["The trees moved last night. Trees don't move.", "Walk soft. The wraiths here listen.", "I've tracked worse. Not much worse."] },
+    { "id": "caddoc", "name": "Brother Caddoc", "role": "Pilgrim of the Quiet Flame", "region": "cathedral", "sex": "male", "outfit": ["priest_vestments", "priest_circlet"],
+      "lines": ["I came to pray here once. Now I only keep watch.", "The Bishop still says mass. To the dead.", "Osric sent you? Then there's hope yet."] },
+    { "id": "tobin", "name": "Tobin Greyhand", "role": "Quarry foreman (mostly dead)", "region": "quarry", "sex": "male", "outfit": ["smith_apron", "worn_trousers", "worn_boots"],
+      "lines": ["Don't mind the pallor. Occupational hazard.", "We dug too deep. Every quarry story ends that way.", "Forty men went down. I'm the one who came back. Partly."] },
+    { "id": "harl", "name": "Harl the Burnt", "role": "Last farmer of the Ashen Fields", "region": "ashen", "sex": "male", "outfit": ["patched_tunic", "worn_trousers", "straw_hat"],
+      "lines": ["Fire came from the ground, not the sky. Remember that.", "My barn's still smoking. Three weeks now.", "If you're heading in, mind the windmill. Something nests there."] }
+  ],
+  "quests": [
+    { "id": "q_lanterns", "title": "The Lantern's Call", "giver": "brother_osric", "main": true, "lvl": 1,
+      "intro": "The dead walk again, traveller. Before you go chasing shadows, learn to stand against them — and lay a few of them to rest in the old graveyard.",
+      "steps": [
+        { "type": "talk", "npc": "brother_osric", "text": "Speak with Brother Osric at the chapel" },
+        { "type": "learn", "text": "Learn a skill (K)" },
+        { "type": "kill", "n": 6, "text": "Lay 6 of the restless dead to rest" },
+        { "type": "talk", "npc": "brother_osric", "text": "Return to Brother Osric" }
+      ],
+      "done": "Good. Your hands are steady. Now — the barrow.", "reward": { "xp": 200, "coins": 40, "items": [{ "id": "minor_hp_potion", "qty": 3 }] } },
+
+    { "id": "q_barrow", "title": "The Cracked Seal", "giver": "brother_osric", "main": true, "lvl": 4, "requires": ["q_lanterns"],
+      "intro": "The sealing stone of the barrow split from inside. Whatever guards it now was a man once — a warden. Put him down, and bring me what's left of the seal.",
+      "steps": [
+        { "type": "goto", "at": [-46, -42], "r": 10, "text": "Travel to Barrow Hill (south-west of the graveyard)" },
+        { "type": "warden", "text": "Defeat the Barrow Warden" },
+        { "type": "examine", "at": [-52, -46], "label": "Broken seal", "say": "The seal is scored with burn marks — but they run outward, as if fire came up from below.", "text": "Examine the broken sealing stone" },
+        { "type": "talk", "npc": "brother_osric", "text": "Bring word to Brother Osric" }
+      ],
+      "done": "Fire from below... The old farms to the east burned the same way. Harl still lives out there, if anyone does.", "reward": { "xp": 600, "coins": 90, "gear": { "minTier": 2 } } },
+
+    { "id": "q_ash", "title": "Ash on the Wind", "giver": "brother_osric", "main": true, "lvl": 6, "requires": ["q_barrow"],
+      "intro": "Go east through the Ashen Fields. Find Harl the farmer — he saw the fire start.",
+      "steps": [
+        { "type": "discover", "region": "ashen", "text": "Reach the Ashen Fields (east)" },
+        { "type": "talk", "npc": "harl", "text": "Find Harl the Burnt" },
+        { "type": "examine", "at": { "region": "ashen", "landmark": 0 }, "label": "Scorched ground", "say": "The soil is glassy, fused from beneath. Something burrowed up here — and left a trail of cinders toward the windmill.", "text": "Look for where the fire started" },
+        { "type": "named", "at": { "region": "ashen", "landmark": 1 }, "name": "The Cinder Deacon", "type2": "revenant", "lvl": 10, "affixes": ["burning", "armored"], "text": "Destroy the Cinder Deacon" },
+        { "type": "talk", "npc": "harl", "text": "Tell Harl it's done" }
+      ],
+      "done": "The Deacon wore a bishop's ring. Same as the ones from the cathedral in the west... but the fire spread south first. The mire took the rest.", "reward": { "xp": 1100, "coins": 150, "gear": { "minTier": 2 } } },
+
+    { "id": "q_mire", "title": "What the Mire Keeps", "giver": "harl", "main": true, "lvl": 10, "requires": ["q_ash"],
+      "intro": "Old Wenna lives on stilts in the Drowned Mire. She rings the bells that keep the bog quiet. The bells stopped. Go see why.",
+      "steps": [
+        { "type": "discover", "region": "mire", "text": "Reach the Drowned Mire (south)" },
+        { "type": "talk", "npc": "wenna", "text": "Find Old Wenna" },
+        { "type": "collect", "n": 3, "item": "Bell clapper", "at": [{ "region": "mire", "landmark": 0 }, { "region": "mire", "landmark": 2 }, { "region": "mire", "chest": 1 }], "text": "Recover the drowned bell clappers" },
+        { "type": "named", "at": { "region": "mire", "landmark": 1 }, "name": "The Drowned Reeve", "type2": "revenant", "lvl": 15, "affixes": ["frozen", "vampiric"], "text": "Silence the Drowned Reeve" },
+        { "type": "talk", "npc": "wenna", "text": "Return to Old Wenna" }
+      ],
+      "done": "The bells will ring again. Listen — the dead are drifting north, into the pines. Edda's up there. Stubborn girl. Help her.", "reward": { "xp": 1800, "coins": 220, "gear": { "minTier": 2 } } },
+
+    { "id": "q_deep", "title": "Beneath the Pines", "giver": "wenna", "main": true, "lvl": 14, "requires": ["q_mire"],
+      "intro": "Edda Hale keeps watch at the edge of the Deepwood. The wraiths gather at the old standing stones.",
+      "steps": [
+        { "type": "discover", "region": "deepwood", "text": "Enter the Hollowpine Deepwood (north)" },
+        { "type": "talk", "npc": "edda", "text": "Meet Edda Hale" },
+        { "type": "goto", "at": { "region": "deepwood", "landmark": 2 }, "r": 6, "text": "Follow the wraith trail" },
+        { "type": "examine", "at": { "region": "deepwood", "landmark": 0 }, "label": "Standing stones", "say": "Three stones hum. Each bears a sigil of the Quiet Flame — inverted.", "text": "Inspect the standing stones" },
+        { "type": "named", "at": { "region": "deepwood", "landmark": 1 }, "name": "The Hollow Matron", "type2": "wraith", "lvl": 20, "affixes": ["warded", "frenzied"], "text": "Banish the Hollow Matron" },
+        { "type": "talk", "npc": "edda", "text": "Report back to Edda" }
+      ],
+      "done": "Inverted flames. That's cathedral work. Brother Caddoc waits at its gate — he's been waiting a long time.", "reward": { "xp": 2800, "coins": 320, "gear": { "minTier": 3 } } },
+
+    { "id": "q_bishop", "title": "The Ashen Bishop", "giver": "edda", "main": true, "lvl": 20, "requires": ["q_deep"],
+      "intro": "The Cathedral of Ash lies west. Caddoc knows the way in. End this.",
+      "steps": [
+        { "type": "discover", "region": "cathedral", "text": "Reach the Cathedral of Ash (west)" },
+        { "type": "talk", "npc": "caddoc", "text": "Speak with Brother Caddoc" },
+        { "type": "collect", "n": 3, "item": "Reliquary shard", "at": [{ "region": "cathedral", "landmark": 1 }, { "region": "cathedral", "landmark": 2 }, { "region": "cathedral", "chest": 0 }], "text": "Gather the reliquary shards" },
+        { "type": "named", "at": { "region": "cathedral", "boss": true }, "name": "The Ashen Bishop", "type2": "revenant", "lvl": 30, "affixes": ["burning", "giant", "warded"], "boss": true, "hp": 6, "text": "Defeat the Ashen Bishop" },
+        { "type": "talk", "npc": "caddoc", "text": "Return to Brother Caddoc" }
+      ],
+      "done": "It's quiet. For the first time in years... But the Bishop's fire was fed from below. From the quarry. Tobin knows.", "reward": { "xp": 5000, "coins": 600, "gear": { "minTier": 3, "luck": 1 } } },
+
+    { "id": "q_quarry", "title": "The Bottom of the Pale", "giver": "caddoc", "main": true, "lvl": 28, "requires": ["q_bishop"],
+      "intro": "Tobin Greyhand was foreman of the Pale Quarry. Whatever the miners woke is still down there.",
+      "steps": [
+        { "type": "discover", "region": "quarry", "text": "Descend into the Pale Quarry (far north-east)" },
+        { "type": "talk", "npc": "tobin", "text": "Find Tobin Greyhand" },
+        { "type": "collect", "n": 4, "item": "Miner's tag", "at": [{ "region": "quarry", "landmark": 0 }, { "region": "quarry", "landmark": 1 }, { "region": "quarry", "chest": 0 }, { "region": "quarry", "chest": 1 }], "text": "Recover the lost miners' tags" },
+        { "type": "named", "at": { "region": "quarry", "landmark": 2 }, "name": "The Bone Engine", "type2": "revenant", "lvl": 36, "affixes": ["giant", "armored", "splitting"], "boss": true, "hp": 7, "text": "Stop the Bone Engine" },
+        { "type": "talk", "npc": "tobin", "text": "Give Tobin the tags" }
+      ],
+      "done": "Forty names. You brought them home. Rest now, if you can — the lanterns are yours to keep lit.", "reward": { "xp": 9000, "coins": 1200, "gear": { "minTier": 4 } } },
+
+    { "id": "s_forge", "title": "Iron for the Forge", "giver": "marta_kolvar", "lvl": 2,
+      "intro": "Bring me scrap and I'll show you what a forge is for. Salvage the junk you find out there — anything with a bit of iron in it.",
+      "steps": [
+        { "type": "have", "item": "scrap_iron", "n": 6, "text": "Collect 6 Scrap Iron (salvage gear in your bag)" },
+        { "type": "upgrade", "lvl": 2, "text": "Upgrade any piece of gear to +2 at Marta's forge" },
+        { "type": "talk", "npc": "marta_kolvar", "text": "Show Marta your work" }
+      ],
+      "done": "Not bad. Not good either. Keep bringing me iron.", "reward": { "xp": 250, "coins": 60, "items": [{ "id": "arcane_dust", "qty": 3 }] } },
+
+    { "id": "s_cat", "title": "Soot Is Missing", "giver": "pim", "lvl": 1,
+      "intro": "Soot ran off when the bells rang! She hides in the barn sometimes, or by the mill. Please find her?",
+      "steps": [
+        { "type": "examine", "at": [16, -26], "label": "Mill shadows", "say": "Pawprints in the flour dust, heading south-east toward the barn.", "text": "Search by the mill" },
+        { "type": "examine", "at": [41, 31], "label": "Hay loft", "say": "A small black cat glares at you from the hay. She allows herself to be carried. Barely.", "text": "Search the barn" },
+        { "type": "talk", "npc": "pim", "text": "Bring Soot home to Pim" }
+      ],
+      "done": "SOOT! Thank you thank you. Here — it's my lucky charm. It's mostly lucky.", "reward": { "xp": 180, "coins": 15, "gear": { "minTier": 1, "slot": "charm" } } },
+
+    { "id": "s_map", "title": "The Cartographer's Errand", "giver": "pim", "lvl": 5, "requires": ["q_lanterns"],
+      "intro": "Brother Osric says nobody's drawn a proper map since the Pale Tide. Could you walk to all the far places? I'll draw them!",
+      "steps": [
+        { "type": "discover_all", "regions": ["ashen", "mire", "deepwood", "cathedral", "quarry"], "text": "Visit every region of the Lantern Marches" },
+        { "type": "talk", "npc": "pim", "text": "Tell Pim what you saw" }
+      ],
+      "done": "There! Wickhollow's in the middle and everything else is scary. It's perfect.", "reward": { "xp": 3000, "coins": 300, "gear": { "minTier": 3 } } },
+
+    { "id": "s_wenna_lights", "title": "Green Lights", "giver": "wenna", "lvl": 11, "requires": ["q_mire"],
+      "intro": "Those green lights in the bog — wisps of drowned folk. Lay a few to rest, and look for the little shrine. I left an offering there years ago.",
+      "steps": [
+        { "type": "kill", "n": 8, "region": "mire", "text": "Lay 8 of the drowned to rest in the Mire" },
+        { "type": "examine", "at": { "region": "mire", "landmark": 3 }, "label": "Mossy shrine", "say": "Behind the moss: a tin box with a child's ribbon and a silver coin. Wenna's offering.", "text": "Find Wenna's old shrine" },
+        { "type": "talk", "npc": "wenna", "text": "Return to Wenna" }
+      ],
+      "done": "Keep the coin. Keep the ribbon too — I've no one left to give it.", "reward": { "xp": 1200, "coins": 140, "gear": { "minTier": 2 } } },
+
+    { "id": "s_edda_hunt", "title": "The Hunter's Camp", "giver": "edda", "lvl": 15, "requires": ["q_deep"],
+      "intro": "My old hunting party camped deeper in. None came back. If their gear's still there, it's yours — I can't look at it.",
+      "steps": [
+        { "type": "goto", "at": { "region": "deepwood", "landmark": 3 }, "r": 6, "text": "Find the hunters' old camp" },
+        { "type": "collect", "n": 2, "item": "Hunter's token", "at": [{ "region": "deepwood", "chest": 0 }, { "region": "deepwood", "chest": 2 }], "text": "Recover the hunters' tokens" },
+        { "type": "talk", "npc": "edda", "text": "Give Edda the tokens" }
+      ],
+      "done": "Two tokens. That's two I can bury properly. Thank you.", "reward": { "xp": 1600, "coins": 200, "gear": { "minTier": 3 } } },
+
+    { "id": "s_harl_barn", "title": "Smoke in the Barn", "giver": "harl", "lvl": 7, "requires": ["q_ash"],
+      "intro": "My barn's still smouldering and I hear scratching inside. If it's my dog, bring him back. If it isn't... don't.",
+      "steps": [
+        { "type": "examine", "at": { "region": "ashen", "landmark": 2 }, "label": "Smouldering barn", "say": "Not the dog. Something with too many joints has made a nest of the hay — and it's waking up.", "text": "Look inside Harl's barn" },
+        { "type": "named", "at": { "region": "ashen", "landmark": 2 }, "name": "The Hay-Thing", "type2": "ghoul", "lvl": 9, "affixes": ["frenzied", "splitting"], "text": "Kill whatever nests in the barn" },
+        { "type": "talk", "npc": "harl", "text": "Tell Harl the truth" }
+      ],
+      "done": "...Right. I'll burn it the rest of the way down, then.", "reward": { "xp": 700, "coins": 90, "gear": { "minTier": 2 } } }
+  ]
+}

@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Retired files and local cleanup lists
+_TRASH/
+trash_list.txt
+
+# Raw AI art sources (processed results are in public/assets)
+art_src/
+
+# OS / editor files
+Thumbs.db
+.DS_Store
+*.log
+.vscode/

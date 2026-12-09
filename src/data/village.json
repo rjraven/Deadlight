@@ -1,0 +1,2454 @@
+{
+ "name": "Wickhollow",
+ "region": "The Lantern Marches, Hallowmere",
+ "tagline": "Where the lanterns are kept lit for those who never came home.",
+ "splatPrompt": "Small half-abandoned medieval storybook village at night in light rain, seen from a high south-east vantage looking north-west. A wet cobblestone road runs west to east through a round central market square with a stone well and empty stalls, then over an arched stone bridge crossing a narrow stream that flows north to south on the east side. Half-timbered houses, a two-storey tavern and a stone smithy ring the square; a stone chapel with a fenced graveyard and a dark barrow mound sit in the north-west; a manor at the north end; a timber watermill on the stream; a barn, paddock and haystacks in the south-east; a stone watchtower at the east edge. Warm glowing lantern posts line the roads against cool purple night, pine forest all around, puddles, mist, flower boxes, anime-storybook realism, no people.",
+ "playerSpawn": {
+  "x": 3,
+  "z": 4
+ },
+ "terrain": {
+  "grassColor": "#3f5a45",
+  "edges": "Dense pine forest on the north and west with the barrow hill rising in the north-west corner; low misty hills and meadow to the south; a broken log palisade and the East Watch tower close the east road."
+ },
+ "stream": {
+  "points": [
+   [
+    15,
+    -60
+   ],
+   [
+    18,
+    -46
+   ],
+   [
+    24,
+    -32
+   ],
+   [
+    23,
+    -20
+   ],
+   [
+    20,
+    -8
+   ],
+   [
+    20,
+    6
+   ],
+   [
+    23,
+    14
+   ],
+   [
+    27,
+    20
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    40
+   ],
+   [
+    28,
+    50
+   ],
+   [
+    32,
+    60
+   ]
+  ],
+  "width": 4.5
+ },
+ "bridges": [
+  {
+   "x": 20,
+   "z": 0,
+   "rot": 0,
+   "length": 9,
+   "width": 5.5
+  },
+  {
+   "x": 27,
+   "z": 24,
+   "rot": 0,
+   "length": 8,
+   "width": 3.2
+  }
+ ],
+ "roads": [
+  {
+   "points": [
+    [
+     -60,
+     4
+    ],
+    [
+     -40,
+     2
+    ],
+    [
+     -20,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     40,
+     -2
+    ],
+    [
+     60,
+     -4
+    ]
+   ],
+   "width": 5,
+   "kind": "cobble"
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -14
+    ],
+    [
+     -2,
+     -32
+    ]
+   ],
+   "width": 4,
+   "kind": "cobble"
+  },
+  {
+   "points": [
+    [
+     0,
+     -16
+    ],
+    [
+     6,
+     -22
+    ],
+    [
+     9,
+     -29
+    ]
+   ],
+   "width": 3,
+   "kind": "dirt"
+  },
+  {
+   "points": [
+    [
+     -20,
+     0
+    ],
+    [
+     -26,
+     -10
+    ],
+    [
+     -34,
+     -14
+    ],
+    [
+     -50,
+     -17
+    ],
+    [
+     -56,
+     -30
+    ],
+    [
+     -55,
+     -44
+    ]
+   ],
+   "width": 3,
+   "kind": "dirt"
+  },
+  {
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     42,
+     24
+    ]
+   ],
+   "width": 3,
+   "kind": "dirt"
+  },
+  {
+   "points": [
+    [
+     32,
+     -1.2
+    ],
+    [
+     37,
+     10
+    ],
+    [
+     42,
+     24
+    ]
+   ],
+   "width": 3,
+   "kind": "dirt"
+  }
+ ],
+ "plaza": {
+  "x": 0,
+  "z": 0,
+  "radius": 9
+ },
+ "buildings": [
+  {
+   "id": "chapel",
+   "name": "Chapel of the Quiet Flame",
+   "type": "chapel",
+   "x": -26,
+   "z": -24,
+   "w": 9,
+   "d": 12,
+   "floors": 2,
+   "style": "stone",
+   "wallColor": "#8c8a94",
+   "timberColor": "#4a3b32",
+   "roofColor": "#3d4660",
+   "door": "s",
+   "sign": null,
+   "enterable": true,
+   "lit": 0.6,
+   "chimney": false
+  },
+  {
+   "id": "tavern",
+   "name": "The Drowned Lantern",
+   "type": "tavern",
+   "x": -13,
+   "z": -11.5,
+   "w": 12,
+   "d": 9,
+   "floors": 2,
+   "style": "timber",
+   "wallColor": "#d9c9a3",
+   "timberColor": "#4a3324",
+   "roofColor": "#7a3b2e",
+   "door": "s",
+   "sign": {
+    "text": "TAVERN",
+    "color": "#e8b15a"
+   },
+   "enterable": true,
+   "lit": 0.9,
+   "chimney": true
+  },
+  {
+   "id": "smithy",
+   "name": "Kolvar's Forge",
+   "type": "smithy",
+   "x": 11,
+   "z": -10,
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "style": "stone",
+   "wallColor": "#7d766f",
+   "timberColor": "#3b2a20",
+   "roofColor": "#4b4a55",
+   "door": "s",
+   "sign": {
+    "text": "FORGE",
+    "color": "#e07a3a"
+   },
+   "enterable": true,
+   "lit": 0.8,
+   "chimney": true
+  },
+  {
+   "id": "apothecary",
+   "name": "The Feverfew",
+   "type": "apothecary",
+   "x": -13,
+   "z": 10,
+   "w": 8,
+   "d": 7,
+   "floors": 2,
+   "style": "plaster",
+   "wallColor": "#cfd6c4",
+   "timberColor": "#4f3a2a",
+   "roofColor": "#40604f",
+   "door": "n",
+   "sign": {
+    "text": "REMEDIES",
+    "color": "#9fd4a0"
+   },
+   "enterable": true,
+   "lit": 0.5,
+   "chimney": true
+  },
+  {
+   "id": "shop",
+   "name": "Marsh & Daughter, Sundries",
+   "type": "shop",
+   "x": 11,
+   "z": 10,
+   "w": 7,
+   "d": 7,
+   "floors": 2,
+   "style": "timber",
+   "wallColor": "#d6c2a0",
+   "timberColor": "#5a3d2a",
+   "roofColor": "#6b4a3a",
+   "door": "n",
+   "sign": {
+    "text": "CLOSED",
+    "color": "#b9a98c"
+   },
+   "enterable": false,
+   "lit": 0.0,
+   "chimney": false
+  },
+  {
+   "id": "house_weaver",
+   "name": "Weaver's Cottage",
+   "type": "house",
+   "x": -30,
+   "z": 11,
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "style": "timber",
+   "wallColor": "#e0d2b4",
+   "timberColor": "#4a3324",
+   "roofColor": "#8a4a34",
+   "door": "n",
+   "sign": null,
+   "enterable": true,
+   "lit": 0.3,
+   "chimney": true
+  },
+  {
+   "id": "house_west",
+   "name": "Thatcher's House",
+   "type": "house",
+   "x": -44,
+   "z": 12,
+   "w": 7,
+   "d": 8,
+   "floors": 2,
+   "style": "plaster",
+   "wallColor": "#c9c2b2",
+   "timberColor": "#51392a",
+   "roofColor": "#5d5a48",
+   "door": "n",
+   "sign": null,
+   "enterable": false,
+   "lit": 0.0,
+   "chimney": true
+  },
+  {
+   "id": "house_orchard",
+   "name": "Vane House",
+   "type": "house",
+   "x": -42,
+   "z": -7,
+   "w": 8,
+   "d": 7,
+   "floors": 2,
+   "style": "timber",
+   "wallColor": "#d4c6a8",
+   "timberColor": "#4a3324",
+   "roofColor": "#6e3f33",
+   "door": "s",
+   "sign": null,
+   "enterable": false,
+   "lit": 0.15,
+   "chimney": true
+  },
+  {
+   "id": "house_lamplighter",
+   "name": "Lamplighter's Cottage",
+   "type": "house",
+   "x": 32,
+   "z": -10,
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "style": "timber",
+   "wallColor": "#dccfae",
+   "timberColor": "#4f3626",
+   "roofColor": "#7d4433",
+   "door": "s",
+   "sign": null,
+   "enterable": true,
+   "lit": 0.7,
+   "chimney": true
+  },
+  {
+   "id": "house_south",
+   "name": "Ferrier's House",
+   "type": "house",
+   "x": 0,
+   "z": 24,
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "style": "plaster",
+   "wallColor": "#c4bfb4",
+   "timberColor": "#4a3324",
+   "roofColor": "#5a4f5e",
+   "door": "n",
+   "sign": null,
+   "enterable": false,
+   "lit": 0.0,
+   "chimney": false
+  },
+  {
+   "id": "manor",
+   "name": "Elder's Manor",
+   "type": "manor",
+   "x": -2,
+   "z": -40,
+   "w": 14,
+   "d": 10,
+   "floors": 2,
+   "style": "stone",
+   "wallColor": "#9a948c",
+   "timberColor": "#3f2d22",
+   "roofColor": "#3a3f58",
+   "door": "s",
+   "sign": {
+    "text": "ELDER",
+    "color": "#c9b26a"
+   },
+   "enterable": true,
+   "lit": 0.4,
+   "chimney": true
+  },
+  {
+   "id": "mill",
+   "name": "Greywater Mill",
+   "type": "mill",
+   "x": 16,
+   "z": -30,
+   "w": 8,
+   "d": 9,
+   "floors": 2,
+   "style": "timber",
+   "wallColor": "#cbbd9c",
+   "timberColor": "#3f2d22",
+   "roofColor": "#5c3a2e",
+   "door": "w",
+   "sign": {
+    "text": "MILL",
+    "color": "#d8cfa8"
+   },
+   "enterable": true,
+   "lit": 0.2,
+   "chimney": false
+  },
+  {
+   "id": "watchtower",
+   "name": "East Watch",
+   "type": "watchtower",
+   "x": 52,
+   "z": -10,
+   "w": 6,
+   "d": 6,
+   "floors": 2,
+   "style": "stone",
+   "wallColor": "#77757c",
+   "timberColor": "#3b2a20",
+   "roofColor": "#3c3a44",
+   "door": "s",
+   "sign": null,
+   "enterable": false,
+   "lit": 0.3,
+   "chimney": false
+  },
+  {
+   "id": "barn",
+   "name": "Harrow Barn",
+   "type": "barn",
+   "x": 44,
+   "z": 34,
+   "w": 12,
+   "d": 10,
+   "floors": 1,
+   "style": "timber",
+   "wallColor": "#8a5a40",
+   "timberColor": "#3a261c",
+   "roofColor": "#5a4a3c",
+   "door": "n",
+   "sign": null,
+   "enterable": true,
+   "lit": 0.2,
+   "chimney": false
+  }
+ ],
+ "props": [
+  {
+   "t": "well",
+   "x": -4.5,
+   "z": -4.5,
+   "rot": 0,
+   "label": "The Wishing Well",
+   "examine": "Coins glint at the bottom. Nobody here has wished for anything small in a long while."
+  },
+  {
+   "t": "market_stall",
+   "x": -5.5,
+   "z": 5.2,
+   "rot": 0,
+   "loot": "market",
+   "label": "Greengrocer's Stall",
+   "examine": "Turnips, gone soft. The slate still reads 'two for a copper, three if you smile'."
+  },
+  {
+   "t": "market_stall",
+   "x": 5.2,
+   "z": -5,
+   "rot": 1.57,
+   "loot": "market"
+  },
+  {
+   "t": "market_stall",
+   "x": 6,
+   "z": 5.5,
+   "rot": 0,
+   "loot": "market",
+   "label": "Fishmonger's Stall",
+   "examine": "The smell left with the fishmonger. The cat still comes by every morning to check."
+  },
+  {
+   "t": "noticeboard",
+   "x": -7.6,
+   "z": -3.2,
+   "rot": 0,
+   "label": "Notice Board",
+   "examine": "MISSING: one lamplighter. Answers to 'Papa'. The portrait is drawn by a child."
+  },
+  {
+   "t": "bench",
+   "x": -3.4,
+   "z": 8.2,
+   "rot": 3.14
+  },
+  {
+   "t": "barrel",
+   "x": -7.8,
+   "z": 7.6,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "crate",
+   "x": 7.4,
+   "z": 3.9,
+   "rot": 0.3,
+   "loot": "market"
+  },
+  {
+   "t": "flowerbed",
+   "x": -10.5,
+   "z": 5.3,
+   "rot": 0,
+   "label": "Herb Bed",
+   "examine": "Foxglove and feverfew, still weeded. Someone refuses to let the herbs give up first."
+  },
+  {
+   "t": "barrel",
+   "x": -9.6,
+   "z": -5.9,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "cart",
+   "x": -20.7,
+   "z": -10.2,
+   "rot": 0.4,
+   "loot": "village",
+   "label": "Brewer's Cart",
+   "examine": "Loaded for a harvest fair in Carrow Ford. The fair was cancelled. So was Carrow Ford."
+  },
+  {
+   "t": "anvil_outside",
+   "x": 9,
+   "z": -5.4,
+   "rot": 0,
+   "loot": "smith",
+   "label": "Street Anvil",
+   "examine": "Rung flat by forty years of horseshoes. Lately it only makes spearheads."
+  },
+  {
+   "t": "barrel",
+   "x": 16,
+   "z": -11.5,
+   "rot": 0,
+   "loot": "smith"
+  },
+  {
+   "t": "wagon_wheel",
+   "x": 6.1,
+   "z": -9.5,
+   "rot": 0,
+   "label": "Cracked Wheel",
+   "examine": "Waiting on a cartwright who took the east road and never wrote."
+  },
+  {
+   "t": "banner",
+   "x": 13.6,
+   "z": -5.6,
+   "rot": 0
+  },
+  {
+   "t": "statue",
+   "x": 25.8,
+   "z": 3.8,
+   "rot": -0.6,
+   "label": "Saint of Lanterns",
+   "examine": "Her stone lamp holds a real candle stub. Someone climbs up to light it. Someone small."
+  },
+  {
+   "t": "signpost",
+   "x": 56,
+   "z": -0.2,
+   "rot": 0,
+   "label": "East Road",
+   "examine": "East: Carrow Ford, 9 leagues. Someone has scratched out the 9 and carved 'don't'."
+  },
+  {
+   "t": "signpost",
+   "x": -56,
+   "z": 7.4,
+   "rot": 0,
+   "label": "West Road",
+   "examine": "West: the Greywater ferry. The paint is fresh. Hope is cheap; paint is not."
+  },
+  {
+   "t": "cart_broken",
+   "x": -52,
+   "z": -0.6,
+   "rot": 0.5,
+   "loot": "village",
+   "label": "Overturned Cart",
+   "examine": "Tipped mid-flight. The family saved the children and left the good chairs. Fair trade."
+  },
+  {
+   "t": "cart",
+   "x": 36.4,
+   "z": 21.4,
+   "rot": 1.2,
+   "loot": "farm"
+  },
+  {
+   "t": "torch",
+   "x": 50.4,
+   "z": -6.3,
+   "rot": 0
+  },
+  {
+   "t": "torch",
+   "x": 53.6,
+   "z": -6.3,
+   "rot": 0
+  },
+  {
+   "t": "campfire",
+   "x": 46.8,
+   "z": -9.6,
+   "rot": 0,
+   "label": "Cold Watchfire",
+   "examine": "Ashes, three bedrolls, a half-played game of knucklebones. The watch simply stopped."
+  },
+  {
+   "t": "crate",
+   "x": 46.9,
+   "z": -11.8,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "haystack",
+   "x": 40,
+   "z": 41.6,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "haystack",
+   "x": 53,
+   "z": 31.5,
+   "rot": 0
+  },
+  {
+   "t": "haystack",
+   "x": 51.5,
+   "z": 20.5,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "hay",
+   "x": 36.6,
+   "z": 31.8,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "hay",
+   "x": 36.3,
+   "z": 33.3,
+   "rot": 0
+  },
+  {
+   "t": "scarecrow",
+   "x": 33.6,
+   "z": 35.5,
+   "rot": 0.3,
+   "label": "Scarecrow",
+   "examine": "It wears a watchman's cloak. From the road, at night, it has fooled worse than crows."
+  },
+  {
+   "t": "barrel",
+   "x": 47,
+   "z": 28.1,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "crate",
+   "x": 40.5,
+   "z": 28.1,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "fence",
+   "x": 46,
+   "z": 8,
+   "rot": 0.0,
+   "x2": 57,
+   "z2": 8
+  },
+  {
+   "t": "fence",
+   "x": 57,
+   "z": 8,
+   "rot": 1.57,
+   "x2": 57,
+   "z2": 24
+  },
+  {
+   "t": "fence",
+   "x": 57,
+   "z": 24,
+   "rot": 3.14,
+   "x2": 48.5,
+   "z2": 24
+  },
+  {
+   "t": "fence",
+   "x": 46,
+   "z": 8,
+   "rot": 1.57,
+   "x2": 46,
+   "z2": 21.5
+  },
+  {
+   "t": "fence",
+   "x": -48,
+   "z": -40,
+   "rot": 0.0,
+   "x2": -33,
+   "z2": -40
+  },
+  {
+   "t": "fence",
+   "x": -33,
+   "z": -40,
+   "rot": 1.57,
+   "x2": -33,
+   "z2": -21
+  },
+  {
+   "t": "fence",
+   "x": -33,
+   "z": -21,
+   "rot": 3.14,
+   "x2": -38.5,
+   "z2": -21
+  },
+  {
+   "t": "fence",
+   "x": -42,
+   "z": -21,
+   "rot": 3.14,
+   "x2": -48,
+   "z2": -21
+  },
+  {
+   "t": "fence",
+   "x": -48,
+   "z": -21,
+   "rot": -1.57,
+   "x2": -48,
+   "z2": -28
+  },
+  {
+   "t": "fence",
+   "x": -48,
+   "z": -33,
+   "rot": -1.57,
+   "x2": -48,
+   "z2": -40,
+   "label": "Broken Fence",
+   "examine": "The rails lie flattened outward. Whatever broke this fence was leaving, not arriving."
+  },
+  {
+   "t": "grave",
+   "x": -45,
+   "z": -37,
+   "rot": -0.1,
+   "loot": "grave"
+  },
+  {
+   "t": "grave",
+   "x": -41,
+   "z": -37,
+   "rot": 0.0,
+   "label": "Opened Grave",
+   "examine": "'Edda Vane, beloved, 61 winters.' The earth is turned from below. Edda has gone out."
+  },
+  {
+   "t": "grave",
+   "x": -36.5,
+   "z": -37,
+   "rot": 0.1
+  },
+  {
+   "t": "grave",
+   "x": -45,
+   "z": -32.5,
+   "rot": -0.1,
+   "loot": "grave"
+  },
+  {
+   "t": "grave",
+   "x": -36.5,
+   "z": -32.5,
+   "rot": 0.0,
+   "loot": "grave"
+  },
+  {
+   "t": "grave",
+   "x": -45,
+   "z": -28,
+   "rot": 0.1
+  },
+  {
+   "t": "grave",
+   "x": -36.5,
+   "z": -28,
+   "rot": -0.1,
+   "label": "Small Grave",
+   "examine": "Child-sized, undisturbed, ringed with fresh daisies. Even the Pale Tide passed it by."
+  },
+  {
+   "t": "grave",
+   "x": -44.5,
+   "z": -24.3,
+   "rot": 0.0
+  },
+  {
+   "t": "grave",
+   "x": -36,
+   "z": -24.3,
+   "rot": 0.1,
+   "loot": "grave"
+  },
+  {
+   "t": "tombstone_big",
+   "x": -40.6,
+   "z": -28.8,
+   "rot": 0,
+   "loot": "grave",
+   "label": "Founders' Stone",
+   "examine": "Nine names of those who first lit lanterns here. A tenth has been scratched in, badly."
+  },
+  {
+   "t": "torch",
+   "x": -27.6,
+   "z": -17.2,
+   "rot": 0
+  },
+  {
+   "t": "torch",
+   "x": -24.4,
+   "z": -17.2,
+   "rot": 0
+  },
+  {
+   "t": "flowerbed",
+   "x": -20.6,
+   "z": -21.5,
+   "rot": 0
+  },
+  {
+   "t": "bench",
+   "x": -22.6,
+   "z": -15.3,
+   "rot": 0
+  },
+  {
+   "t": "tombstone_big",
+   "x": -52,
+   "z": -51,
+   "rot": 0.2,
+   "loot": "grave",
+   "label": "The Old Barrow",
+   "examine": "A king's cairn older than the village. Its sealing stone lies in two, cracked from within."
+  },
+  {
+   "t": "torch",
+   "x": -52.6,
+   "z": -46.4,
+   "rot": 0,
+   "label": "Warding Torch",
+   "examine": "Still burning. Nobody in the village will admit to climbing up here to feed it."
+  },
+  {
+   "t": "grave",
+   "x": -48.6,
+   "z": -48.6,
+   "rot": 0.3,
+   "loot": "grave"
+  },
+  {
+   "t": "barrel",
+   "x": 11.2,
+   "z": -26.3,
+   "rot": 0,
+   "loot": "farm"
+  },
+  {
+   "t": "woodpile",
+   "x": 14.2,
+   "z": -24.5,
+   "rot": 0
+  },
+  {
+   "t": "cart",
+   "x": 7.6,
+   "z": -33.6,
+   "rot": 0.9,
+   "loot": "farm",
+   "label": "Miller's Cart",
+   "examine": "Flour sacks, rained to paste. The miller ground the last harvest; the wheel kept turning."
+  },
+  {
+   "t": "flowerbed",
+   "x": 3.2,
+   "z": -33.8,
+   "rot": 0
+  },
+  {
+   "t": "banner",
+   "x": -5.3,
+   "z": -33.4,
+   "rot": 0
+  },
+  {
+   "t": "woodpile",
+   "x": -25.2,
+   "z": 12.2,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "flowerbed",
+   "x": -32.8,
+   "z": 6.5,
+   "rot": 0
+  },
+  {
+   "t": "crate",
+   "x": -39.6,
+   "z": 10.2,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "barrel",
+   "x": -37.2,
+   "z": -6,
+   "rot": 0,
+   "loot": "village"
+  },
+  {
+   "t": "bench",
+   "x": -44.6,
+   "z": -2.5,
+   "rot": 0
+  },
+  {
+   "t": "flowerbed",
+   "x": 29.4,
+   "z": -5.7,
+   "rot": 0,
+   "label": "Window Box",
+   "examine": "Marigolds, watered. A stool stands beneath, so short arms can reach the can."
+  },
+  {
+   "t": "crate",
+   "x": -5,
+   "z": 22.4,
+   "rot": 0.4,
+   "loot": "village"
+  },
+  {
+   "t": "pine",
+   "x": -57,
+   "z": -56,
+   "rot": 3.0
+  },
+  {
+   "t": "pine",
+   "x": -45,
+   "z": -56,
+   "rot": 3.0
+  },
+  {
+   "t": "pine",
+   "x": -36,
+   "z": -52,
+   "rot": 0.0
+  },
+  {
+   "t": "pine",
+   "x": -22,
+   "z": -54,
+   "rot": 2.0
+  },
+  {
+   "t": "pine",
+   "x": 27,
+   "z": -52,
+   "rot": 3.0
+  },
+  {
+   "t": "pine",
+   "x": 40,
+   "z": -50,
+   "rot": 4.0
+  },
+  {
+   "t": "pine",
+   "x": 52,
+   "z": -42,
+   "rot": 4.0
+  },
+  {
+   "t": "pine",
+   "x": 56,
+   "z": -28,
+   "rot": 2.0
+  },
+  {
+   "t": "pine",
+   "x": -57,
+   "z": -9,
+   "rot": 0.0
+  },
+  {
+   "t": "pine",
+   "x": -58,
+   "z": 24,
+   "rot": 2.0
+  },
+  {
+   "t": "tree",
+   "x": -52,
+   "z": 46,
+   "rot": 2.0
+  },
+  {
+   "t": "tree",
+   "x": -6,
+   "z": 52,
+   "rot": 4.0
+  },
+  {
+   "t": "tree",
+   "x": 20,
+   "z": 46,
+   "rot": 2.0
+  },
+  {
+   "t": "tree",
+   "x": 44,
+   "z": 52,
+   "rot": 2.0
+  },
+  {
+   "t": "tree",
+   "x": 56,
+   "z": 46,
+   "rot": 2.0
+  },
+  {
+   "t": "tree",
+   "x": 34,
+   "z": -32,
+   "rot": 0.0
+  },
+  {
+   "t": "tree",
+   "x": -18,
+   "z": 34,
+   "rot": 4.0
+  },
+  {
+   "t": "tree",
+   "x": -12,
+   "z": -28,
+   "rot": 2.0
+  },
+  {
+   "t": "bush",
+   "x": -23,
+   "z": 5.6,
+   "rot": 0
+  },
+  {
+   "t": "bush",
+   "x": 17,
+   "z": 12.5,
+   "rot": 0
+  },
+  {
+   "t": "bush",
+   "x": 28.6,
+   "z": -18.5,
+   "rot": 0
+  },
+  {
+   "t": "bush",
+   "x": 26,
+   "z": 9.5,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -55.4,
+   "z": 0.1,
+   "rot": 0,
+   "label": "Guttering Lantern",
+   "examine": "Trimmed wick, fresh oil, a small sooty handprint on the glass at about waist height."
+  },
+  {
+   "t": "lantern_post",
+   "x": -43.4,
+   "z": -1.1,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -30.8,
+   "z": 4.5,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -19.2,
+   "z": -3.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -7.2,
+   "z": 3.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 4.8,
+   "z": -3.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 16.8,
+   "z": 3.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 28.4,
+   "z": -4.3,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 41.0,
+   "z": 1.3,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 53.0,
+   "z": 0.1,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 2.9,
+   "z": -9.0,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -3.5,
+   "z": -19.6,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 1.0,
+   "z": -31.2,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 5.9,
+   "z": -18.5,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 11.2,
+   "z": -28.0,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -21.0,
+   "z": -6.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -33.6,
+   "z": -11.1,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -44.8,
+   "z": -18.5,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -55.6,
+   "z": -23.4,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": -1.0,
+   "z": 10.2,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 9.6,
+   "z": 17.0,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 18.7,
+   "z": 25.3,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 31.2,
+   "z": 22.0,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 33.5,
+   "z": 8.0,
+   "rot": 0
+  },
+  {
+   "t": "lantern_post",
+   "x": 42.5,
+   "z": 18.4,
+   "rot": 0
+  }
+ ],
+ "enemySpawns": [
+  {
+   "x": -41,
+   "z": -31,
+   "type": "ghoul",
+   "count": 3,
+   "radius": 6,
+   "night_only": false
+  },
+  {
+   "x": -37,
+   "z": -35,
+   "type": "wraith",
+   "count": 2,
+   "radius": 5,
+   "night_only": true
+  },
+  {
+   "x": -52,
+   "z": -48,
+   "type": "revenant",
+   "count": 1,
+   "radius": 3,
+   "night_only": false
+  },
+  {
+   "x": -55,
+   "z": -53,
+   "type": "wraith",
+   "count": 2,
+   "radius": 4,
+   "night_only": true
+  },
+  {
+   "x": -54,
+   "z": -34,
+   "type": "ghoul",
+   "count": 2,
+   "radius": 4,
+   "night_only": false
+  },
+  {
+   "x": -20,
+   "z": -50,
+   "type": "ghoul",
+   "count": 2,
+   "radius": 6,
+   "night_only": true
+  },
+  {
+   "x": 40,
+   "z": -42,
+   "type": "wraith",
+   "count": 2,
+   "radius": 7,
+   "night_only": true
+  },
+  {
+   "x": 54,
+   "z": -26,
+   "type": "ghoul",
+   "count": 2,
+   "radius": 5,
+   "night_only": false
+  },
+  {
+   "x": -50,
+   "z": 44,
+   "type": "ghoul",
+   "count": 3,
+   "radius": 7,
+   "night_only": false
+  },
+  {
+   "x": 12,
+   "z": 51,
+   "type": "wraith",
+   "count": 1,
+   "radius": 6,
+   "night_only": true
+  },
+  {
+   "x": 52,
+   "z": 50,
+   "type": "revenant",
+   "count": 1,
+   "radius": 4,
+   "night_only": true
+  },
+  {
+   "x": 17,
+   "z": 17,
+   "type": "ghoul",
+   "count": 1,
+   "radius": 2,
+   "night_only": true
+  }
+ ],
+ "horseSpawns": [
+  {
+   "x": 52,
+   "z": 15,
+   "chance": 0.2,
+   "note": "The Harrow family's plough mare, still waiting in the paddock for someone to open the gate."
+  },
+  {
+   "x": 52.5,
+   "z": 27,
+   "chance": 0.12,
+   "note": "Sheltering under the barn eaves beside the old stable door, out of the rain."
+  },
+  {
+   "x": -24,
+   "z": 40,
+   "chance": 0.07,
+   "note": "A courier's horse, saddled and riderless, grazing the south meadow with a sealed satchel."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "brother_osric",
+   "name": "Brother Osric",
+   "role": "Old priest of the Quiet Flame",
+   "x": -26,
+   "z": -15.8,
+   "lines": [
+    "Rain again. Good. The dead dislike it almost as much as my knees do.",
+    "I buried every soul in that yard myself. I did not expect to be introduced to them twice.",
+    "The barrow king woke first. The rest only followed, the way a village follows its elder.",
+    "Keep to the lanterns, Wanderer. Light is the one prayer that still gets answered here."
+   ]
+  },
+  {
+   "id": "marta_kolvar",
+   "name": "Marta Kolvar",
+   "role": "Blacksmith",
+   "x": 11,
+   "z": -5.0,
+   "lines": [
+    "You carry that sword like a walking stick. We'll fix the sword. The rest is on you.",
+    "I used to make ploughshares. Turns out the dead don't care how sharp your plough is.",
+    "The revenant at the barrow wears mail I mended once. Aim for the left shoulder. I cut corners.",
+    "Bring me iron and I'll bring you an edge. Nobody's paying in coin anymore anyway."
+   ]
+  },
+  {
+   "id": "pim",
+   "name": "Pim",
+   "role": "The lamplighter's child",
+   "x": -2.6,
+   "z": -7.2,
+   "lines": [
+    "Papa lights the lanterns. He's away, so I do it. I can't reach the tall ones yet.",
+    "The pale ones won't step into the lamplight. They just stand at the edge and look sad.",
+    "Papa went up to the barrow with his ladder. He said keep them burning till he's back.",
+    "Are you a knight? You don't look like one. That's all right. I don't look like a lamplighter."
+   ]
+  }
+ ],
+ "interiors": {
+  "chapel": {
+   "tagline": "Nine candles lit. There used to be ninety.",
+   "light": "candle",
+   "furniture": [
+    {
+     "t": "altar",
+     "x": 0,
+     "z": -4.8,
+     "rot": 0,
+     "w": 2.4,
+     "d": 1
+    },
+    {
+     "t": "candelabra",
+     "x": -2,
+     "z": -4.8,
+     "rot": 0
+    },
+    {
+     "t": "candelabra",
+     "x": 2,
+     "z": -4.8,
+     "rot": 0
+    },
+    {
+     "t": "pew",
+     "x": -2.2,
+     "z": -1.5,
+     "rot": 0,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "pew",
+     "x": 2.2,
+     "z": -1.5,
+     "rot": 0,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "pew",
+     "x": -2.2,
+     "z": 0.5,
+     "rot": 0,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "pew",
+     "x": 2.2,
+     "z": 0.5,
+     "rot": 0,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "pew",
+     "x": -2.2,
+     "z": 2.5,
+     "rot": 0,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "pew",
+     "x": 2.2,
+     "z": 2.5,
+     "rot": 0.25,
+     "w": 3,
+     "d": 0.8
+    },
+    {
+     "t": "bookshelf",
+     "x": -4,
+     "z": -2.9,
+     "rot": 1.57,
+     "loot": "chapel"
+    },
+    {
+     "t": "cabinet",
+     "x": -3.9,
+     "z": -5.3,
+     "rot": 0,
+     "loot": "chapel"
+    },
+    {
+     "t": "chest",
+     "x": 3.7,
+     "z": -5.2,
+     "rot": 0,
+     "loot": "chapel"
+    },
+    {
+     "t": "rug",
+     "x": 0,
+     "z": 1.2,
+     "rot": 0,
+     "w": 1.4,
+     "d": 7
+    }
+   ],
+   "examines": [
+    {
+     "label": "Altar Candles",
+     "text": "One candle per household still in Wickhollow. Brother Osric counts them each dusk, slowly.",
+     "x": 0,
+     "z": -3.8
+    },
+    {
+     "label": "Ledger of the Dead",
+     "text": "Forty years of burials in a careful hand. The last pages add a new column: 'Returned'.",
+     "x": -3.2,
+     "z": -2.9
+    },
+    {
+     "label": "Skewed Pew",
+     "text": "Dragged aside in a hurry. Someone slept here through the first night, and did not come back.",
+     "x": 2.2,
+     "z": 3.4
+    }
+   ]
+  },
+  "tavern": {
+   "tagline": "Twelve stools, two regulars, one stubborn fire.",
+   "light": "warm",
+   "furniture": [
+    {
+     "t": "hearth",
+     "x": -5.6,
+     "z": -1,
+     "rot": 1.57,
+     "w": 2.2,
+     "d": 0.9
+    },
+    {
+     "t": "counter",
+     "x": 2,
+     "z": -2.5,
+     "rot": 0,
+     "w": 5,
+     "d": 0.8
+    },
+    {
+     "t": "keg",
+     "x": 0.5,
+     "z": -4,
+     "rot": 0,
+     "loot": "tavern"
+    },
+    {
+     "t": "keg",
+     "x": 2,
+     "z": -4,
+     "rot": 0
+    },
+    {
+     "t": "keg",
+     "x": 3.5,
+     "z": -4,
+     "rot": 0
+    },
+    {
+     "t": "shelf",
+     "x": 5.1,
+     "z": -4.1,
+     "rot": 0
+    },
+    {
+     "t": "table",
+     "x": -2.5,
+     "z": 0.6,
+     "rot": 0,
+     "w": 1.6,
+     "d": 1
+    },
+    {
+     "t": "chair",
+     "x": -3.7,
+     "z": 0.6,
+     "rot": 1.57
+    },
+    {
+     "t": "chair",
+     "x": -1.3,
+     "z": 0.6,
+     "rot": -1.57
+    },
+    {
+     "t": "table",
+     "x": 2.6,
+     "z": 1.1,
+     "rot": 0,
+     "w": 2.2,
+     "d": 1
+    },
+    {
+     "t": "bench",
+     "x": 2.6,
+     "z": 2.2,
+     "rot": 0,
+     "w": 2.2,
+     "d": 0.5
+    },
+    {
+     "t": "chest",
+     "x": -5.3,
+     "z": -3.8,
+     "rot": 0,
+     "loot": "tavern"
+    },
+    {
+     "t": "barrel",
+     "x": 5.3,
+     "z": -1.8,
+     "rot": 0,
+     "loot": "tavern"
+    },
+    {
+     "t": "rug",
+     "x": -3.4,
+     "z": -1.2,
+     "rot": 0,
+     "w": 2,
+     "d": 1.4
+    }
+   ],
+   "examines": [
+    {
+     "label": "Tally Slate",
+     "text": "Tabs for the whole village, chalked in rows. Most are struck through with 'forgiven'.",
+     "x": 2,
+     "z": -1.6
+    },
+    {
+     "label": "Lantern in a Jar",
+     "text": "The tavern's namesake: a brass lamp fished from the Greywater, still half full of river.",
+     "x": 5.1,
+     "z": -3.2
+    },
+    {
+     "label": "Corner Table",
+     "text": "Five mugs set out, four of them dusty. The innkeeper pours for the full table anyway.",
+     "x": 2.6,
+     "z": 0.2
+    }
+   ]
+  },
+  "smithy": {
+   "tagline": "The only fire in Wickhollow that never sleeps.",
+   "light": "warm",
+   "furniture": [
+    {
+     "t": "forge",
+     "x": -2.5,
+     "z": -2.8,
+     "rot": 0,
+     "w": 2,
+     "d": 1.2
+    },
+    {
+     "t": "anvil",
+     "x": -0.6,
+     "z": -0.9,
+     "rot": 0
+    },
+    {
+     "t": "weapon_rack",
+     "x": 1.4,
+     "z": -3.1,
+     "rot": 0,
+     "loot": "smith"
+    },
+    {
+     "t": "shelf",
+     "x": 3.3,
+     "z": -3.1,
+     "rot": 0
+    },
+    {
+     "t": "barrel",
+     "x": -3.5,
+     "z": -0.6,
+     "rot": 0
+    },
+    {
+     "t": "crate",
+     "x": 3.3,
+     "z": -0.9,
+     "rot": 0,
+     "loot": "smith"
+    },
+    {
+     "t": "table",
+     "x": 2.5,
+     "z": 0.9,
+     "rot": 0,
+     "w": 1.8,
+     "d": 0.9
+    },
+    {
+     "t": "chest",
+     "x": -3.4,
+     "z": 1.2,
+     "rot": 1.57,
+     "loot": "smith"
+    }
+   ],
+   "examines": [
+    {
+     "label": "Quench Barrel",
+     "text": "Black water and a film of oil. Your reflection looks more like a knight than you feel.",
+     "x": -2.6,
+     "z": -0.2
+    },
+    {
+     "label": "Unfinished Blade",
+     "text": "A longsword, half ground, tagged 'for the watch'. The watch won't be collecting it.",
+     "x": 2.5,
+     "z": 0.1
+    },
+    {
+     "label": "Horseshoe Nail Jar",
+     "text": "Counted nightly. Marta says a smith who loses count of nails loses count of everything.",
+     "x": 3.3,
+     "z": -2.2
+    }
+   ]
+  },
+  "apothecary": {
+   "tagline": "Dried herbs, bitter tinctures, a kettle still warm.",
+   "light": "candle",
+   "furniture": [
+    {
+     "t": "counter",
+     "x": 0,
+     "z": 0.6,
+     "rot": 0,
+     "w": 4,
+     "d": 0.8
+    },
+    {
+     "t": "shelf",
+     "x": -3.6,
+     "z": -1,
+     "rot": 1.57,
+     "loot": "apothecary"
+    },
+    {
+     "t": "shelf",
+     "x": -3.6,
+     "z": 1.2,
+     "rot": 1.57
+    },
+    {
+     "t": "cabinet",
+     "x": -2.8,
+     "z": -3.1,
+     "rot": 0,
+     "loot": "apothecary"
+    },
+    {
+     "t": "bookshelf",
+     "x": 2.8,
+     "z": -3.1,
+     "rot": 0
+    },
+    {
+     "t": "cauldron",
+     "x": 3.1,
+     "z": 0.2,
+     "rot": 0
+    },
+    {
+     "t": "bed",
+     "x": 2.4,
+     "z": 2.7,
+     "rot": 1.57,
+     "w": 2,
+     "d": 1
+    },
+    {
+     "t": "barrel",
+     "x": -3.4,
+     "z": 2.9,
+     "rot": 0,
+     "loot": "apothecary"
+    },
+    {
+     "t": "table",
+     "x": -1,
+     "z": 2.6,
+     "rot": 0,
+     "w": 1.4,
+     "d": 0.8
+    },
+    {
+     "t": "rug",
+     "x": 0,
+     "z": -1.5,
+     "rot": 0,
+     "w": 2,
+     "d": 1.4
+    }
+   ],
+   "examines": [
+    {
+     "label": "Remedy Book",
+     "text": "Open at 'Grave-chill: no cure known.' Beneath, in newer ink: 'warm soup, company, daylight'.",
+     "x": 0,
+     "z": 1.5
+    },
+    {
+     "label": "Sickbed",
+     "text": "Kept made for patients. The last one was a watchman who talked all night about pale eyes.",
+     "x": 2.4,
+     "z": 1.8
+    },
+    {
+     "label": "Unlabelled Jars",
+     "text": "Every jar is labelled except three. The apothecary knew which; the apothecary is in Carrow Ford.",
+     "x": -2.7,
+     "z": -0.2
+    }
+   ]
+  },
+  "manor": {
+   "tagline": "Maps of a wider world, gathering dust.",
+   "light": "candle",
+   "furniture": [
+    {
+     "t": "hearth",
+     "x": 0,
+     "z": -4.6,
+     "rot": 0,
+     "w": 2.4,
+     "d": 0.9
+    },
+    {
+     "t": "bookshelf",
+     "x": -4.2,
+     "z": -4.6,
+     "rot": 0,
+     "loot": "manor"
+    },
+    {
+     "t": "bookshelf",
+     "x": 4.2,
+     "z": -4.6,
+     "rot": 0
+    },
+    {
+     "t": "weapon_rack",
+     "x": -2.1,
+     "z": -4.6,
+     "rot": 0,
+     "loot": "manor"
+    },
+    {
+     "t": "table",
+     "x": 0,
+     "z": -0.4,
+     "rot": 0,
+     "w": 4,
+     "d": 1.6
+    },
+    {
+     "t": "chair",
+     "x": -2.7,
+     "z": -0.4,
+     "rot": 1.57
+    },
+    {
+     "t": "chair",
+     "x": 2.7,
+     "z": -0.4,
+     "rot": -1.57
+    },
+    {
+     "t": "chair",
+     "x": 0,
+     "z": -1.9,
+     "rot": 0
+    },
+    {
+     "t": "wardrobe",
+     "x": -6.5,
+     "z": -1.8,
+     "rot": 1.57
+    },
+    {
+     "t": "bed",
+     "x": -5.6,
+     "z": 1.6,
+     "rot": 1.57,
+     "w": 2.2,
+     "d": 1.4
+    },
+    {
+     "t": "chest",
+     "x": -6.3,
+     "z": -4.2,
+     "rot": 0,
+     "loot": "manor"
+    },
+    {
+     "t": "cabinet",
+     "x": 6.4,
+     "z": -4.3,
+     "rot": 0,
+     "loot": "manor"
+    },
+    {
+     "t": "candelabra",
+     "x": 2.2,
+     "z": 1.6,
+     "rot": 0
+    },
+    {
+     "t": "rug",
+     "x": 0,
+     "z": 2,
+     "rot": 0,
+     "w": 4,
+     "d": 2
+    }
+   ],
+   "examines": [
+    {
+     "label": "Map of Hallowmere",
+     "text": "The whole continent in faded ink. Wickhollow is a dot. Somebody has circled the dot twice.",
+     "x": 0,
+     "z": 0.8
+    },
+    {
+     "label": "Unsent Letters",
+     "text": "Six pleas to the Crown at Aurelon for soldiers. No rider would take the east road.",
+     "x": 2.7,
+     "z": -1.5
+    },
+    {
+     "label": "Elder's Sword",
+     "text": "Hung over the hearth since the Ashen War. The dust on the hilt has recent fingerprints.",
+     "x": -2.1,
+     "z": -3.7
+    }
+   ]
+  },
+  "mill": {
+   "tagline": "The wheel turns. There is nothing left to grind.",
+   "light": "cold",
+   "furniture": [
+    {
+     "t": "shelf",
+     "x": -1,
+     "z": -4.1,
+     "rot": 0
+    },
+    {
+     "t": "crate",
+     "x": 1.2,
+     "z": -3.8,
+     "rot": 0,
+     "loot": "barn"
+    },
+    {
+     "t": "barrel",
+     "x": 3.3,
+     "z": -3.8,
+     "rot": 0,
+     "loot": "barn"
+    },
+    {
+     "t": "barrel",
+     "x": 3.3,
+     "z": -2.6,
+     "rot": 0
+    },
+    {
+     "t": "table",
+     "x": 0.8,
+     "z": 0.6,
+     "rot": 0,
+     "w": 1.8,
+     "d": 1.8
+    },
+    {
+     "t": "crate",
+     "x": 3.3,
+     "z": 0,
+     "rot": 0
+    },
+    {
+     "t": "crate",
+     "x": 3.3,
+     "z": 1.2,
+     "rot": 0,
+     "loot": "house"
+    },
+    {
+     "t": "chest",
+     "x": -3.4,
+     "z": -3.8,
+     "rot": 0,
+     "loot": "house"
+    },
+    {
+     "t": "cabinet",
+     "x": -3.6,
+     "z": 2.4,
+     "rot": 1.57
+    },
+    {
+     "t": "bed",
+     "x": -2.4,
+     "z": 3.8,
+     "rot": 0,
+     "w": 2,
+     "d": 1
+    },
+    {
+     "t": "bench",
+     "x": 1.2,
+     "z": 3.8,
+     "rot": 0,
+     "w": 1.8,
+     "d": 0.5
+    }
+   ],
+   "examines": [
+    {
+     "label": "Grinding Stone",
+     "text": "Still creeping round, driven by the stream. It has milled the same handful of chaff for weeks.",
+     "x": 0.8,
+     "z": -0.6
+    },
+    {
+     "label": "Tally Marks",
+     "text": "Sacks counted in knife cuts on the beam. The count stops mid-stroke.",
+     "x": -1,
+     "z": -3.2
+    },
+    {
+     "label": "Miller's Bunk",
+     "text": "A bed by the door, boots still under it. He meant to be gone five minutes.",
+     "x": -2.4,
+     "z": 2.9
+    }
+   ]
+  },
+  "barn": {
+   "tagline": "Sweet hay, old leather, an empty stall.",
+   "light": "cold",
+   "furniture": [
+    {
+     "t": "barrel",
+     "x": -5.3,
+     "z": -4.3,
+     "rot": 0
+    },
+    {
+     "t": "barrel",
+     "x": -4.2,
+     "z": -4.3,
+     "rot": 0,
+     "loot": "barn"
+    },
+    {
+     "t": "crate",
+     "x": 5.2,
+     "z": -4.2,
+     "rot": 0,
+     "loot": "barn"
+    },
+    {
+     "t": "crate",
+     "x": 4,
+     "z": -4.2,
+     "rot": 0
+    },
+    {
+     "t": "cabinet",
+     "x": 2.5,
+     "z": -4.5,
+     "rot": 0
+    },
+    {
+     "t": "shelf",
+     "x": -5.6,
+     "z": -2,
+     "rot": 1.57
+    },
+    {
+     "t": "bench",
+     "x": -5.5,
+     "z": 0,
+     "rot": 1.57,
+     "w": 1.8,
+     "d": 0.5
+    },
+    {
+     "t": "weapon_rack",
+     "x": -5.6,
+     "z": 2.2,
+     "rot": 1.57,
+     "loot": "barn"
+    },
+    {
+     "t": "table",
+     "x": 3.4,
+     "z": 0.6,
+     "rot": 0,
+     "w": 1.8,
+     "d": 1
+    },
+    {
+     "t": "chest",
+     "x": 5.2,
+     "z": 3.8,
+     "rot": 0,
+     "loot": "barn"
+    }
+   ],
+   "examines": [
+    {
+     "label": "Empty Stall",
+     "text": "'BRAMBLE' burned into the gate. The feed trough is full; somebody keeps filling it.",
+     "x": 3.4,
+     "z": 3
+    },
+    {
+     "label": "Pitchfork Rack",
+     "text": "Four pegs, three forks. The fourth went up the barrow lane with old Harrow.",
+     "x": -4.7,
+     "z": 2.2
+    },
+    {
+     "label": "Saddle on a Rail",
+     "text": "Oiled and ready, far too fine for a plough mare. It has been waiting for a rider.",
+     "x": -4.6,
+     "z": 0
+    }
+   ]
+  },
+  "house_weaver": {
+   "tagline": "A half-woven cloak still on the loom.",
+   "light": "candle",
+   "furniture": [
+    {
+     "t": "loom",
+     "x": -2.5,
+     "z": 0.5,
+     "rot": 1.57
+    },
+    {
+     "t": "bed",
+     "x": 2.6,
+     "z": 2.7,
+     "rot": 0,
+     "w": 2,
+     "d": 1
+    },
+    {
+     "t": "wardrobe",
+     "x": -3.5,
+     "z": -1.9,
+     "rot": 1.57,
+     "loot": "house"
+    },
+    {
+     "t": "hearth",
+     "x": 2.6,
+     "z": -3.1,
+     "rot": 0,
+     "w": 1.8,
+     "d": 0.8
+    },
+    {
+     "t": "table",
+     "x": 0.3,
+     "z": 1.9,
+     "rot": 0,
+     "w": 1.2,
+     "d": 0.9
+    },
+    {
+     "t": "chair",
+     "x": -0.9,
+     "z": 1.9,
+     "rot": 1.57
+    },
+    {
+     "t": "chair",
+     "x": 1.5,
+     "z": 1.9,
+     "rot": -1.57
+    },
+    {
+     "t": "chest",
+     "x": 3.4,
+     "z": 0.5,
+     "rot": -1.57,
+     "loot": "house"
+    },
+    {
+     "t": "shelf",
+     "x": -2.6,
+     "z": -3.1,
+     "rot": 0
+    },
+    {
+     "t": "rug",
+     "x": 0,
+     "z": -0.8,
+     "rot": 0,
+     "w": 2,
+     "d": 1.4
+    },
+    {
+     "t": "cabinet",
+     "x": -3.5,
+     "z": 2.8,
+     "rot": 1.57,
+     "loot": "house"
+    }
+   ],
+   "examines": [
+    {
+     "label": "Unfinished Cloak",
+     "text": "Travelling grey, your size, near enough. The weaver left a note: 'for whoever stays'.",
+     "x": -1.6,
+     "z": 0.5
+    },
+    {
+     "label": "Two Bowls",
+     "text": "Set for supper, washed and set again. A habit can outlive the reason for it.",
+     "x": 0.3,
+     "z": 1
+    },
+    {
+     "label": "Spindle Basket",
+     "text": "Wool dyed lantern-yellow. In Wickhollow even the thread is meant to keep the dark off.",
+     "x": -2.6,
+     "z": -2.2
+    }
+   ]
+  },
+  "house_lamplighter": {
+   "tagline": "Lamp oil, wicks, and a very small pair of boots.",
+   "light": "warm",
+   "furniture": [
+    {
+     "t": "hearth",
+     "x": 0,
+     "z": -3.1,
+     "rot": 0,
+     "w": 1.8,
+     "d": 0.8
+    },
+    {
+     "t": "bed",
+     "x": -2.8,
+     "z": -2.7,
+     "rot": 0,
+     "w": 2,
+     "d": 1
+    },
+    {
+     "t": "bed",
+     "x": 2.9,
+     "z": -2.8,
+     "rot": 0,
+     "w": 1.5,
+     "d": 0.9
+    },
+    {
+     "t": "table",
+     "x": 0,
+     "z": 0,
+     "rot": 0,
+     "w": 1.4,
+     "d": 0.9
+    },
+    {
+     "t": "chair",
+     "x": -1.2,
+     "z": 0,
+     "rot": 1.57
+    },
+    {
+     "t": "chair",
+     "x": 1.2,
+     "z": 0,
+     "rot": -1.57
+    },
+    {
+     "t": "shelf",
+     "x": -3.6,
+     "z": 0,
+     "rot": 1.57,
+     "loot": "house"
+    },
+    {
+     "t": "chest",
+     "x": 3.4,
+     "z": -0.8,
+     "rot": -1.57,
+     "loot": "house"
+    },
+    {
+     "t": "wardrobe",
+     "x": -3.5,
+     "z": 1.5,
+     "rot": 1.57
+    },
+    {
+     "t": "rug",
+     "x": 0,
+     "z": 1.2,
+     "rot": 0,
+     "w": 2,
+     "d": 1.2
+    },
+    {
+     "t": "candelabra",
+     "x": 2.1,
+     "z": -1.5,
+     "rot": 0
+    }
+   ],
+   "examines": [
+    {
+     "label": "Lamp Oil Shelf",
+     "text": "Flasks ranked by size. The lowest row is nearly gone; the top row hasn't been touched.",
+     "x": -2.7,
+     "z": 0
+    },
+    {
+     "label": "Big Bed",
+     "text": "Made tight as a drum, corners squared. No one has slept in it. It is being kept ready.",
+     "x": -2.8,
+     "z": -1.8
+    },
+    {
+     "label": "Chalk Round",
+     "text": "A map of every lantern in the village, drawn on the floor, each one ticked off nightly.",
+     "x": 0,
+     "z": 1.2
+    }
+   ]
+  }
+ },
+ "lore": [
+  "Wickhollow was founded by nine lamplighters who swore the Greywater road would never go dark.",
+  "The Pale Tide came on a night of rain, when the sealing stone of the old barrow cracked from within.",
+  "The dead of Wickhollow will not cross into lamplight, and no one alive remembers why.",
+  "Half the village fled east to Carrow Ford; no word has come back along that road since.",
+  "The lamplighter climbed to the barrow with his ladder and a full flask of oil, and the top lanterns have been dark ever since.",
+  "Brother Osric keeps the Quiet Flame, a faith that asks only that you leave one light burning for the lost.",
+  "The king in the barrow ruled before Hallowmere had a name, and his knights still stand his watch.",
+  "Six letters begging the Crown at Aurelon for aid sit unsent on the elder's table.",
+  "Sailors on the Greywater say the Tide is rising in every old graveyard from the Lantern Marches to the Salt Coast.",
+  "They say a knight is only a wanderer who decided, one night, not to walk on."
+ ]
+}

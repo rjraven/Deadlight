@@ -1,0 +1,198 @@
+[
+ {
+  "sheet": 0,
+  "ids": [
+   "rusty_sword",
+   "iron_sword",
+   "gravesilver_blade",
+   "dawnbreaker",
+   "pitted_claymore",
+   "headsmans_blade",
+   "oathkeeper",
+   "hunting_bow",
+   "yew_longbow",
+   "rimewood_bow",
+   "leather_quiver",
+   "ember_quiver",
+   "rime_quiver",
+   "oak_staff",
+   "shepherds_crook",
+   "emberheart_staff"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Rusty Sword (one-handed sword) \u2014 Mostly rust, partly sword | 2) Iron Sword (one-handed sword) \u2014 Honest iron at an honest price | 3) Gravesilver Blade (one-handed sword) \u2014 Silvered steel | 4) Dawnbreaker (one-handed sword) \u2014 Forged in the first light after the long night Row 2: 1) Pitted Claymore (huge two-handed greatsword) \u2014 Heavy, pitted, and unsubtle | 2) Headsman's Blade (huge two-handed greatsword) \u2014 Retired from public service | 3) Oathkeeper (huge two-handed greatsword) \u2014 Sworn on a deathbed | 4) Hunting Bow (bow) \u2014 Has bagged more rabbits than reputations Row 3: 1) Yew Longbow (bow) \u2014 Taller than you, and it knows it | 2) Rimewood Bow (bow) \u2014 Strung with frozen sinew | 3) Leather Quiver (quiver full of arrows) \u2014 Twenty arrows and a faint smell of rain | 4) Ember Quiver (quiver full of arrows) \u2014 Pitch-dipped arrows Row 4: 1) Rime Quiver (quiver full of arrows) \u2014 Every shaft frosted over | 2) Oak Staff (wizard staff) \u2014 A walking stick with ambitions | 3) Shepherd's Crook (wizard staff) \u2014 For wayward sheep and wayward spirits | 4) Emberheart Staff (wizard staff) \u2014 The orb is warm"
+ },
+ {
+  "sheet": 1,
+  "ids": [
+   "apprentice_primer",
+   "ember_codex",
+   "rime_psalter",
+   "stormcaller_folio",
+   "litany_of_dawn",
+   "iron_knuckles",
+   "spellweave_glove",
+   "ember_gauntlet",
+   "tempest_gauntlet",
+   "wooden_buckler",
+   "round_shield",
+   "kite_shield",
+   "dawnward_aegis",
+   "butchers_knife",
+   "cutpurse_stiletto",
+   "nightrunners_fang"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Apprentice's Primer (spell book) \u2014 Chapter one: do not set the book on fire | 2) Ember Codex (spell book) \u2014 Pages smoulder on their own | 3) Rime Psalter (spell book) \u2014 Cold to the touch and colder in tone | 4) Stormcaller Folio (spell book) \u2014 Smells of ozone and bad decisions Row 2: 1) Litany of Dawn (spell book) \u2014 A prayer book that argues back at the dead | 2) Iron Knuckles (armored fist gauntlet) \u2014 Settles arguments | 3) Spellweave Glove (armored fist gauntlet) \u2014 Runes in the palm | 4) Ember Gauntlet (armored fist gauntlet) \u2014 Warm fingers, warmer spells Row 3: 1) Tempest Gauntlet (armored fist gauntlet) \u2014 Storms gather in the knuckles | 2) Wooden Buckler (shield) \u2014 A plank with delusions of protection | 3) Round Shield (shield) \u2014 Iron boss, oak heart | 4) Steel Kite Shield (shield) \u2014 Wide enough to hide a regret behind Row 4: 1) Dawnward Aegis (shield) \u2014 Gleams faintly | 2) Butcher's Knife (dagger) \u2014 Meant for pork | 3) Cutpurse Stiletto (dagger) \u2014 Thin, quick, and morally flexible | 4) Nightrunner's Fang (dagger) \u2014 Drinks the dark"
+ },
+ {
+  "sheet": 2,
+  "ids": [
+   "brass_handbell",
+   "chapel_handbell",
+   "bone_totem",
+   "wisp_lantern",
+   "patched_tunic",
+   "worn_trousers",
+   "worn_boots",
+   "straw_hat",
+   "frayed_cape",
+   "leather_jerkin",
+   "traveler_breeches",
+   "traveler_boots",
+   "traveler_hood",
+   "road_cloak",
+   "squire_gambeson",
+   "squire_hose"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Brass Handbell \u2014 Its chime summons something | 2) Chapel Handbell \u2014 Rung at funerals | 3) Bone Totem \u2014 Knucklebones on a cord | 4) Wisp Lantern \u2014 A bottled will-o'-wisp Row 2: 1) Patched Tunic (chest armor/torso garment) \u2014 More patch than tunic | 2) Worn Trousers (leg armor/trousers) \u2014 Knees gone shiny with honest toil | 3) Worn Boots (pair of boots) \u2014 Resoled so often they are mostly resoles | 4) Straw Hat (headgear) \u2014 Keeps off the rain Row 3: 1) Frayed Cape (cloak) \u2014 Frayed edges, firm opinions | 2) Leather Jerkin (chest armor/torso garment) \u2014 Boiled leather | 3) Traveler Breeches (leg armor/trousers) \u2014 Double-stitched at the knee | 4) Traveler Boots (pair of boots) \u2014 Broken in over three roads and one dispute Row 4: 1) Traveler Hood (headgear) \u2014 Deep enough to hide a frown, or a face | 2) Road Cloak (cloak) \u2014 Oiled wool | 3) Squire Gambeson (chest armor/torso garment) \u2014 Quilted, stuffed, mildly itchy | 4) Squire Hose (leg armor/trousers) \u2014 Parti-coloured to look dashing"
+ },
+ {
+  "sheet": 3,
+  "ids": [
+   "squire_boots",
+   "squire_kettle",
+   "mail_hauberk",
+   "mail_coif",
+   "dawn_cuirass",
+   "dawn_greaves",
+   "dawn_sabatons",
+   "dawn_gauntlets",
+   "dawn_helm",
+   "dawn_mantle",
+   "warden_coat",
+   "warden_leggings",
+   "warden_boots",
+   "warden_gloves",
+   "warden_bascinet",
+   "warden_cloak"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Squire Boots (pair of boots) \u2014 Sturdy, strapped, squeaky | 2) Squire Kettle Hat (headgear) \u2014 A wide brim to keep off rain and unsolicited advice | 3) Mail Hauberk (chest armor/torso garment) \u2014 Ten thousand rings | 4) Mail Coif (headgear) \u2014 Chain hood Row 2: 1) Dawn Cuirass (chest armor/torso garment) \u2014 Polished until the moon gave up | 2) Dawn Greaves (leg armor/trousers) \u2014 Articulated plate | 3) Dawn Sabatons (pair of boots) \u2014 Pointed toes, an affectation of the order | 4) Dawn Gauntlets (pair of gloves) \u2014 Gilt knuckles Row 3: 1) Dawnwatch Helm (headgear) \u2014 Open-faced, so the dawn can see who you are | 2) Dawn Mantle (cloak) \u2014 White wool, gold trim | 3) Warden Coat (chest armor/torso garment) \u2014 Blackened plates over oiled leather | 4) Warden Leggings (leg armor/trousers) \u2014 Leather cuisses, graveyard mud, and no regrets Row 4: 1) Warden Boots (pair of boots) \u2014 Tread softly | 2) Warden Gloves (pair of gloves) \u2014 Gravedigger's grip, reinforced with bone-white studs | 3) Warden Bascinet (headgear) \u2014 Pointed visor, no sense of humour | 4) Warden Cloak (cloak) \u2014 Grey wool sewn with grave-salt"
+ },
+ {
+  "sheet": 4,
+  "ids": [
+   "witch_robe",
+   "witch_skirt",
+   "witch_boots",
+   "witch_hat",
+   "wizard_robe",
+   "priest_vestments",
+   "priest_circlet",
+   "night_jerkin",
+   "night_leggings",
+   "night_boots",
+   "night_gloves",
+   "night_hood",
+   "night_cloak",
+   "hunter_coat",
+   "hunter_boots",
+   "ragged_shirt"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Hedge Witch Robe (chest armor/torso garment) \u2014 Mud-hemmed and moss-stitched | 2) Hedge Witch Skirt (leg armor/trousers) \u2014 Layered skirts, many pockets, most of them hexed | 3) Hedge Witch Boots (pair of boots) \u2014 Curled toes | 4) Hedge Witch Hat (headgear) \u2014 Floppy brim, secret pockets, a rumoured toad Row 2: 1) Wizard Robe (chest armor/torso garment) \u2014 Starry hem, patched elbows | 2) Priest Vestments (chest armor/torso garment) \u2014 White cassock, rust-red stole | 3) Priest Circlet (headgear) \u2014 A thin band of silver-gilt | 4) Nightrunner Jerkin (chest armor/torso garment) \u2014 Dark leather Row 3: 1) Nightrunner Leggings (leg armor/trousers) \u2014 Cut for climbing, sneaking, and sudden departures | 2) Nightrunner Boots (pair of boots) \u2014 Soles soft as a rumour | 3) Nightrunner Gloves (pair of gloves) \u2014 Fingertips bare | 4) Nightrunner Hood (headgear) \u2014 Hides the face, not the swagger Row 4: 1) Nightrunner Cloak (cloak) \u2014 Half cloak, half shadow, entirely rude | 2) Hunter's Coat (chest armor/torso garment) \u2014 Fur-trimmed | 3) Hunter's Boots (pair of boots) \u2014 Fur-lined for long vigils in short tempers | 4) Ragged Shirt (chest armor/torso garment) \u2014 Rotted through"
+ },
+ {
+  "sheet": 5,
+  "ids": [
+   "burial_shroud",
+   "sackcloth_hood",
+   "rusted_hauberk",
+   "rusted_cuirass",
+   "rusted_greaves",
+   "rusted_helm",
+   "pale_robe",
+   "tattered_shroud",
+   "wraith_hood",
+   "tin_signet",
+   "wolf_tooth",
+   "cinder_ring",
+   "winter_locket",
+   "stormglass_pin",
+   "saint_medal",
+   "warden_pendant"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Burial Shroud (chest armor/torso garment) \u2014 Wrapped for eternity | 2) Sackcloth Hood (headgear) \u2014 Eyeholes cut by a hurried hand | 3) Rusted Hauberk (chest armor/torso garment) \u2014 Chain of rust, with a little mail still holding on | 4) Rusted Cuirass (chest armor/torso garment) \u2014 Dented plate Row 2: 1) Rusted Greaves (leg armor/trousers) \u2014 Rust-red shin plates | 2) Rusted Great Helm (headgear) \u2014 Ruined hinge | 3) Pale Robe (chest armor/torso garment) \u2014 Cold as fog and not much heavier | 4) Tattered Shroud (chest armor/torso garment) \u2014 More tatters than shroud, more draught than tatter Row 3: 1) Wraith Hood (headgear) \u2014 Empty inside, which is rather the problem | 2) Tin Signet Ring (trinket) \u2014 Bears the crest of nobody in particular | 3) Wolf-Tooth Amulet (trinket) \u2014 A tooth on a cord | 4) Cinder Ring (trinket) \u2014 A coal that never goes out Row 4: 1) Winter Locket (trinket) \u2014 Holds a snowflake | 2) Stormglass Pin (trinket) \u2014 A shard of lightning, politely contained | 3) Saint's Medal (trinket) \u2014 Blessed by a saint of dubious paperwork | 4) Warden's Pendant (trinket) \u2014 Grave-iron on a bone chain"
+ },
+ {
+  "sheet": 6,
+  "ids": [
+   "dawn_signet",
+   "minor_hp_potion",
+   "hp_potion",
+   "grand_hp_potion",
+   "minor_mp_potion",
+   "mp_potion",
+   "stamina_tonic",
+   "antidote_tincture",
+   "purging_draught",
+   "ironhide_tonic",
+   "swiftfoot_tonic",
+   "holy_water",
+   "oil_flask",
+   "frost_bomb",
+   "smoke_bomb",
+   "flash_powder"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Dawn Signet (trinket) \u2014 A sunrise in ring form | 2) Minor Health Potion (potion bottle) \u2014 Tastes of cherries and bad news | 3) Health Potion (potion bottle) \u2014 Warm, red, and faintly medicinal | 4) Grand Health Potion (potion bottle) \u2014 Thick as syrup, loud as a trumpet Row 2: 1) Minor Mana Potion (potion bottle) \u2014 Blue and fizzy | 2) Mana Potion (potion bottle) \u2014 Bottled thought | 3) Stamina Tonic (potion bottle) \u2014 Bitter herbs and a kick | 4) Antidote Tincture (potion bottle) \u2014 Cures the lingering rot: weakness, sluggishness, bleeding Row 3: 1) Purging Draught (potion bottle) \u2014 Foul, effective, and best swallowed quickly | 2) Ironhide Tonic (potion bottle) \u2014 Tastes like a coin | 3) Swiftfoot Tonic (potion bottle) \u2014 Lighter feet, shorter excuses | 4) Holy Water (throwable flask/bomb) \u2014 Blessed, bottled, thrown Row 4: 1) Oil Flask (throwable flask/bomb) \u2014 Slick and flammable | 2) Frost Bomb (throwable flask/bomb) \u2014 Winter in a clay shell | 3) Smoke Bomb (throwable flask/bomb) \u2014 A cloud of grey | 4) Flash Powder (throwable flask/bomb) \u2014 A bright pop and a very bad day"
+ },
+ {
+  "sheet": 7,
+  "ids": [
+   "firepot",
+   "stormglass_jar",
+   "caltrop_pouch",
+   "summon_bell",
+   "horse_whistle",
+   "hand_lantern",
+   "lockpick_set",
+   "pitch_torch",
+   "hemp_rope",
+   "bone_shard",
+   "grave_dust",
+   "iron_ore",
+   "silver_ingot",
+   "linen_bolt",
+   "tanned_hide",
+   "grave_moss"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Firepot (throwable flask/bomb) \u2014 Pitch, rags and optimism | 2) Stormglass Jar (throwable flask/bomb) \u2014 Trapped lightning in a jar | 3) Caltrop Pouch (throwable flask/bomb) \u2014 Small, spiky and nasty | 4) Summoning Bell (tool) \u2014 Ring it and the spirits of the faithful come running Row 2: 1) Horse Whistle (tool) \u2014 One shrill note and your horse arrives, offended | 2) Hand Lantern (tool) \u2014 A horn-paned lantern | 3) Lockpick Set (tool) \u2014 Bent wire and patience | 4) Pitch Torch (tool) \u2014 A stick on fire Row 3: 1) Hemp Rope (tool) \u2014 Thirty feet of hope | 2) Bone Shard (crafting material) \u2014 A sliver of someone | 3) Grave Dust (crafting material) \u2014 Grey, fine, and everywhere | 4) Iron Ore (crafting material) \u2014 Rock with a good attitude Row 4: 1) Silver Ingot (crafting material) \u2014 Cold, bright and loathed by the dead | 2) Linen Bolt (crafting material) \u2014 Plain cloth for bandages, shrouds and patched tunics | 3) Tanned Hide (crafting material) \u2014 Cured leather | 4) Grave Moss (crafting material) \u2014 Grows where the ground is unhappy"
+ },
+ {
+  "sheet": 8,
+  "ids": [
+   "wraith_essence",
+   "rusted_scrap",
+   "ghoul_fang",
+   "tome_spark",
+   "tome_frost_nova",
+   "tome_mending",
+   "tome_whirlwind",
+   "tome_volley",
+   "tome_call_spirit",
+   "chapel_cellar_key",
+   "manor_gate_key",
+   "scrap_iron",
+   "arcane_dust",
+   "ember_core"
+  ],
+  "prompt": "Game asset sheet: a 4x4 grid of 16 separate fantasy RPG inventory item icons on a flat plain dark charcoal background, each item alone and centered in its own equal square cell with generous empty padding, items never touch or overlap, no text, no letters, no numbers, no labels, no frames. One consistent art style for all: hand-painted dark medieval fantasy item art, bold readable silhouette, painterly shading with crisp clean edges, soft light from the top-left, muted rich colors with small highlights, like a premium action RPG inventory. Row 1: 1) Wraith Essence (crafting material) \u2014 A cold wisp in a vial | 2) Rusted Scrap (crafting material) \u2014 Flaking iron from dead knights | 3) Ghoul Fang (crafting material) \u2014 Yellow, cracked, and still somehow sharp | 4) Primer of Sparks (old skill book) \u2014 Teaches a snap of lightning Row 2: 1) Rime Lecture (old skill book) \u2014 A cold lecture on a colder burst of frost | 2) Psalm of Mending (old skill book) \u2014 A short prayer that closes wounds, and occasionally ears | 3) Sellsword's Manual (old skill book) \u2014 Chapter four: spinning, and why it works | 4) Hunter's Almanac (old skill book) \u2014 Includes weather, moon phases, and a very rude volley Row 3: 1) Bell-Ringer's Notes (old skill book) \u2014 How to ring up an ally from beyond | 2) Chapel Cellar Key (iron key) \u2014 Heavy iron key, smelling of damp and old candles | 3) Manor Gate Key (iron key) \u2014 Ornate and ominous | 4) a pile of bent scrap iron bits Row 4: 1) a small heap of glittering blue magic dust | 2) a glowing orange molten core crystal Fill the remaining cells with nothing but the plain background."
+ }
+]

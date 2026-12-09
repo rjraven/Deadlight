@@ -1,0 +1,11 @@
+# Regions
+- Five outer regions around Wickhollow, same area as the village (no loading): Ashen Fields (east), Drowned Mire (south), Hollowpine Deepwood (north), Cathedral of Ash (west), Pale Quarry (north-east).
+- Data: `src/data/regions.json` (borders, camps, anchors, boss, gate, npc, landmarks) · builder: `src/world/regions.js` → `buildRegions(A, data)`, called right after `buildVillage` in main.js.
+- Playable world is ±218 m (`WORLD`); four box colliders close it, cliffs and thick growth hide the edge. Top map default covers ±236.
+- Fixed set pieces (cathedral, pits, mills, huts, shrine…) are placed by coordinates inside regions.js. Camps, anchors, npc and landmark points in the json are kept clear by the scatter, but move a set piece and you must move its json points too.
+- Ground: one big quad under the village plane; a painted colour map (canvas, per-region palette `PAL`) replaces the meadow outside the village and blends at borders. Quarry pits and the crypt stair are real holes in it.
+- Small props are instanced per kind and per 24 m cell (`Batch`); built pieces share a few materials and go through `mergeStatic`.
+- Tall props use a screen-door cut-out around the camera target (`occl`) instead of per-object fades.
+- Water (stream ends, mire pools) is walkable, tagged `userData.water` on mesh + material, and sits in `A.placeholder` (flagged `noPaint`) so its texture scrolls with the village stream. Pool circles: `A.waterAreas`.
+- Extras on the area: `A.regions`, `A.regionAt(x,z)`, `A.bounds`, `A.crypt` (spot in front of the crypt stair), `A.regionInfo` (counts).
+- Colliders use the village format; every actor tests all of them, so keep new props to boxes / one circle per clump.

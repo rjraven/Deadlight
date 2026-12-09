@@ -1,0 +1,11 @@
+# Controls
+- WASD move · double-tap W/A/S/D (or hold Shift) sprint
+- LMB attack (hold to keep swinging · bow: hold to draw, release to fire)
+- RMB block (sword/greatsword/gauntlet/shield) or aim (bow/staff/tome)
+- Space dash (1.1 s cooldown, dodge frames) · Q R F G consumable belt (drag potions/bombs onto it from the bag; bombs aim while held)
+- 1–6 skills: hold to aim (shows range ring + where it lands), release or LMB to cast, RMB/Esc cancels · potions, buffs, heals, summons, toggles fire instantly
+- E interact / mount / dismount · B bag · K skills · J journal · M map · Esc close (Esc with nothing open = settings) · O settings (master / ambience / effects volume, saved)
+- Mouse wheel zoom · F5 save (autosaves each minute and at doors) · F4 painted look on/off
+- Bag: click select · double-click / right-click equip or use · drag items to equipment slots, hotbar 1–6, or a chest
+- Testing: F8 test kit (LV15, +60 SP, every weapon type, potions, throwables, tomes, training undead) · F9 more training undead · F2 FPS + GPU name
+- Admin mode (dev only, `src/admin.js` → `ADMIN = false` to turn off): starts at LV20 with every skill maxed, all weapons and consumables. F10 / ADM button: god mode, infinite MP & stamina, no cooldowns, one-click weapon swap, spawn/clear enemies, go to boss, max stats, time and weather.

@@ -1,0 +1,16 @@
+# Skills (data: src/data/skills.json)
+- No classes. Everyone starts as a Wanderer; all 11 skill trees are open from level 1.
+- 2 skill points per level (+1 every 5 levels). Spend them in any tree; deeper ranks need 4 / 10 points in that tree.
+- Freedom of skill: every skill works with every weapon. `weapon_req` now means the skill's home weapon.
+- Mastery (home weapon in main or sub hand): +15% damage, -15% cooldown, and the skill's signature animation.
+- Off-weapon, the skill adapts to what you hold: projectiles become blade waves (sword/greatsword), spinning knives (dagger), ki orbs (fists), bolts (staff/tome) or arrows (bow); the move is picked per weapon + skill shape (`ADAPT` in skills.js, overridden by `SKILL_ANIMS_BY_WEAPON` in rig.js).
+- Every attack skill has its own mechanic (`mech` in skills.json, code in `src/game/mechanics.js`): ricochet, sweet spot, pass-through, vortex, launch/juggle, execute, wall-slam, taunt-pull, reflect, bulldoze, charged draw, point-blank, pin, rain zone, growing pierce, implosion, heat stacks, split, blink+decoy, chain lightning, spreading fire, frost nova ring, storm call, boomerang, repel, steerable beam, double-tap reset, human cannon, fissure, meteor leap, backstab, knife rip, smoke, disarm, shadow step, night dome, mark. The skill keeps its look (stone, arrow, knife, fire, ice lance…) whatever weapon is held; only the body animation adapts.
+- Passives are always on. Listed passive numbers are per skill level.
+- All skill numbers are level 1 values; `progression.skill_level_scaling` says how they grow.
+- MP mostly comes from landing basic attacks (LMB). Stamina is for dodge, sprint, block and a few skills.
+- Hotbar has 6 slots for skills or items (`hotbar_items`). Items use the same fields as skills.
+- Chain (combo): use a different slot within 1.6 s of the last one landing. Each slot once per chain, so max 6 steps.
+- Every skill and item carries combo tags. Tags change the next step (flow, setup, imbue, surge), the previous step (echo, rewind) or the step itself (quick, ward, ghost, leech, grit, reserve, finisher).
+- "imbue" is the cross-class glue: a fire spell or frost vial lends its element to the next neutral sword/dagger/arrow hit.
+- Reactions fire on any hit: wet+storm arcs, oiled+fire blazes, chilled+frost freezes, frozen+heavy hit shatters, holy breaks wraith phasing. Rain keeps everyone outdoors wet.
+- Chains of 3+ steps give MP and cooldown back when they end; sigil points (every 4 levels) add one extra tag to a slot.
